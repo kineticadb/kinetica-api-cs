@@ -99,6 +99,13 @@ public class CreateDatasinkRequest : KineticaData
 
         /// <summary>Amazon IAM Role ARN which has required S3 permissions that
         /// can be assumed for the given S3 IAM user.</summary>
+        /// <remarks><para>Assuming the role requires access keys, from the
+        /// <see
+        /// cref="CreateDatasinkRequest.Options.CREDENTIAL">CREDENTIAL</see>,
+        /// or <see
+        /// cref="CreateDatasinkRequest.Options.USE_MANAGED_CREDENTIALS">USE_MANAGED_CREDENTIALS</see>
+        /// set to true; with neither, connecting to the bucket fails.</para>
+        /// </remarks>
         public const string S3_AWS_ROLE_ARN = "s3_aws_role_arn";
 
         /// <summary>Customer encryption algorithm used encrypting data.
@@ -416,6 +423,11 @@ public class CreateDatasinkRequest : KineticaData
     ///         </term>
     ///         <description>Amazon IAM Role ARN which has required S3
     ///         permissions that can be assumed for the given S3 IAM user.
+    ///         Assuming the role requires access keys, from the <see
+    ///         cref="CreateDatasinkRequest.Options.CREDENTIAL">CREDENTIAL</see>,
+    ///         or <see
+    ///         cref="CreateDatasinkRequest.Options.USE_MANAGED_CREDENTIALS">USE_MANAGED_CREDENTIALS</see>
+    ///         set to true; with neither, connecting to the bucket fails.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -812,6 +824,11 @@ public class CreateDatasinkRequest : KineticaData
     ///         </term>
     ///         <description>Amazon IAM Role ARN which has required S3
     ///         permissions that can be assumed for the given S3 IAM user.
+    ///         Assuming the role requires access keys, from the <see
+    ///         cref="CreateDatasinkRequest.Options.CREDENTIAL">CREDENTIAL</see>,
+    ///         or <see
+    ///         cref="CreateDatasinkRequest.Options.USE_MANAGED_CREDENTIALS">USE_MANAGED_CREDENTIALS</see>
+    ///         set to true; with neither, connecting to the bucket fails.
     ///         </description>
     ///     </item>
     ///     <item>

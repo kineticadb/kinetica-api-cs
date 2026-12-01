@@ -246,7 +246,7 @@ namespace Kinetica.Tests.UnitTests
             private HostState StateOf(string host) =>
                 States.TryGetValue(host, out var s) ? s : HostState.Healthy;
 
-            public byte[] Post(string url, byte[] body, string contentType, string authorization, string userAgent, CancellationToken cancellationToken)
+            public byte[] Post(string url, byte[] body, string contentType, string authorization, string clientHeader, CancellationToken cancellationToken)
             {
                 var uri = new Uri(url);
                 var state = StateOf(uri.Host);
@@ -275,8 +275,8 @@ namespace Kinetica.Tests.UnitTests
                 return WrapResponse(status);
             }
 
-            public Task<byte[]> PostAsync(string url, byte[] body, string contentType, string authorization, string userAgent, CancellationToken cancellationToken)
-                => Task.FromResult(Post(url, body, contentType, authorization, userAgent, cancellationToken));
+            public Task<byte[]> PostAsync(string url, byte[] body, string contentType, string authorization, string clientHeader, CancellationToken cancellationToken)
+                => Task.FromResult(Post(url, body, contentType, authorization, clientHeader, cancellationToken));
         }
 
         private static byte[] EncodeSpecific(ISpecificRecord rec)

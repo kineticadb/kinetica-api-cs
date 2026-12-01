@@ -4,7 +4,7 @@
 /// Manages the insertion into GPUdb of large numbers of records in bulk,
 /// with automatic batch management and support for multi-head ingest.
 /// Use the <see cref="insert(T)"/> and <see cref="insert(IList{T})"/>
-/// methods to queue records for insertion, and the <see cref="flush"/>
+/// methods to queue records for insertion, and the <see cref="flush()"/>
 /// method to ensure that all queued records have been inserted.
 /// </summary>
 /// <typeparam name="T">The type of object being inserted.</typeparam>

@@ -50,6 +50,29 @@ public class AdminRepairTableRequest : KineticaData
         ///         <description>Reset columns modification after incomplete
         ///         alter column.</description>
         ///     </item>
+        ///     <item>
+        ///         <term><see
+        ///         cref="AdminRepairTableRequest.Options.RESYNC_REPLICAS">RESYNC_REPLICAS</see>:
+        ///         </term>
+        ///         <description>Repairs replicated tables whose record counts
+        ///         differ across the worker ranks and toms: the copy with the
+        ///         most records is kept, and every other copy is replaced with
+        ///         it. That copy may include records from a load that did not
+        ///         complete, or records that a delete did not remove. A table
+        ///         whose copies all have the same number of records is not
+        ///         repaired, even if their contents differ. Views cannot be
+        ///         named in <see cref="AdminRepairTableRequest.table_names"
+        ///         />; a named table that is not replicated is reported in
+        ///         <see
+        ///         cref="AdminRepairTableResponse.repair_status">repair_status</see>.
+        ///         An asterisk selects every replicated table. The repair runs
+        ///         only while no other requests are running. The repaired
+        ///         tables are listed in the <see
+        ///         cref="AdminRepairTableResponse.Info.REPAIRED_REPLICATED_TABLES">REPAIRED_REPLICATED_TABLES</see>
+        ///         entry of the response <see
+        ///         cref="AdminRepairTableResponse.info">info</see> map.
+        ///         </description>
+        ///     </item>
         /// </list></remarks>
         public const string REPAIR_POLICY = "repair_policy";
 
@@ -66,6 +89,25 @@ public class AdminRepairTableRequest : KineticaData
         /// <summary>Reset columns modification after incomplete alter column.
         /// </summary>
         public const string ALTER_TABLE = "alter_table";
+
+        /// <summary>Repairs replicated tables whose record counts differ
+        /// across the worker ranks and toms: the copy with the most records is
+        /// kept, and every other copy is replaced with it.</summary>
+        /// <remarks><para>That copy may include records from a load that did
+        /// not complete, or records that a delete did not remove. A table
+        /// whose copies all have the same number of records is not repaired,
+        /// even if their contents differ. Views cannot be named in <see
+        /// cref="AdminRepairTableRequest.table_names" />; a named table that
+        /// is not replicated is reported in <see
+        /// cref="AdminRepairTableResponse.repair_status">repair_status</see>.
+        /// An asterisk selects every replicated table. The repair runs only
+        /// while no other requests are running. The repaired tables are listed
+        /// in the <see
+        /// cref="AdminRepairTableResponse.Info.REPAIRED_REPLICATED_TABLES">REPAIRED_REPLICATED_TABLES</see>
+        /// entry of the response <see
+        /// cref="AdminRepairTableResponse.info">info</see> map.</para>
+        /// </remarks>
+        public const string RESYNC_REPLICAS = "resync_replicas";
 
         /// <summary>If <see
         /// cref="AdminRepairTableRequest.Options.FALSE">FALSE</see> only table
@@ -143,6 +185,29 @@ public class AdminRepairTableRequest : KineticaData
     ///                 </term>
     ///                 <description>Reset columns modification after
     ///                 incomplete alter column.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AdminRepairTableRequest.Options.RESYNC_REPLICAS">RESYNC_REPLICAS</see>:
+    ///                 </term>
+    ///                 <description>Repairs replicated tables whose record
+    ///                 counts differ across the worker ranks and toms: the
+    ///                 copy with the most records is kept, and every other
+    ///                 copy is replaced with it. That copy may include records
+    ///                 from a load that did not complete, or records that a
+    ///                 delete did not remove. A table whose copies all have
+    ///                 the same number of records is not repaired, even if
+    ///                 their contents differ. Views cannot be named in <see
+    ///                 cref="AdminRepairTableRequest.table_names" />; a named
+    ///                 table that is not replicated is reported in <see
+    ///                 cref="AdminRepairTableResponse.repair_status">repair_status</see>.
+    ///                 An asterisk selects every replicated table. The repair
+    ///                 runs only while no other requests are running. The
+    ///                 repaired tables are listed in the <see
+    ///                 cref="AdminRepairTableResponse.Info.REPAIRED_REPLICATED_TABLES">REPAIRED_REPLICATED_TABLES</see>
+    ///                 entry of the response <see
+    ///                 cref="AdminRepairTableResponse.info">info</see> map.
+    ///                 </description>
     ///             </item>
     ///         </list></description>
     ///     </item>
@@ -223,6 +288,29 @@ public class AdminRepairTableRequest : KineticaData
     ///                 <description>Reset columns modification after
     ///                 incomplete alter column.</description>
     ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AdminRepairTableRequest.Options.RESYNC_REPLICAS">RESYNC_REPLICAS</see>:
+    ///                 </term>
+    ///                 <description>Repairs replicated tables whose record
+    ///                 counts differ across the worker ranks and toms: the
+    ///                 copy with the most records is kept, and every other
+    ///                 copy is replaced with it. That copy may include records
+    ///                 from a load that did not complete, or records that a
+    ///                 delete did not remove. A table whose copies all have
+    ///                 the same number of records is not repaired, even if
+    ///                 their contents differ. Views cannot be named in
+    ///                 <paramref name="table_names" />; a named table that is
+    ///                 not replicated is reported in <see
+    ///                 cref="AdminRepairTableResponse.repair_status">repair_status</see>.
+    ///                 An asterisk selects every replicated table. The repair
+    ///                 runs only while no other requests are running. The
+    ///                 repaired tables are listed in the <see
+    ///                 cref="AdminRepairTableResponse.Info.REPAIRED_REPLICATED_TABLES">REPAIRED_REPLICATED_TABLES</see>
+    ///                 entry of the response <see
+    ///                 cref="AdminRepairTableResponse.info">info</see> map.
+    ///                 </description>
+    ///             </item>
     ///         </list></description>
     ///     </item>
     ///     <item>
@@ -268,6 +356,20 @@ public class AdminRepairTableRequest : KineticaData
 /// </summary>
 public class AdminRepairTableResponse : KineticaData
 {
+    /// <summary>A set of string constants for the parameter <see
+    /// cref="AdminRepairTableResponse.info" />.</summary>
+    /// <remarks><para>Additional information.</para></remarks>
+    public struct Info
+    {
+        /// <summary>If <see
+        /// cref="AdminRepairTableRequest.Options.REPAIR_POLICY">REPAIR_POLICY</see>
+        /// is <see
+        /// cref="AdminRepairTableRequest.Options.RESYNC_REPLICAS">RESYNC_REPLICAS</see>,
+        /// comma-separated list of the replicated tables that were repaired.
+        /// </summary>
+        public const string REPAIRED_REPLICATED_TABLES = "repaired_replicated_tables";
+    } // end struct Info
+
     /// <summary>List of repaired tables.</summary>
     public IList<string> table_names { get; set; } = new List<string>();
 
@@ -275,5 +377,19 @@ public class AdminRepairTableResponse : KineticaData
     public IList<string> repair_status { get; set; } = new List<string>();
 
     /// <summary>Additional information.</summary>
+    /// <remarks><list type="bullet">
+    ///     <item>
+    ///         <term><see
+    ///         cref="AdminRepairTableResponse.Info.REPAIRED_REPLICATED_TABLES">REPAIRED_REPLICATED_TABLES</see>:
+    ///         </term>
+    ///         <description>If <see
+    ///         cref="AdminRepairTableRequest.Options.REPAIR_POLICY">REPAIR_POLICY</see>
+    ///         is <see
+    ///         cref="AdminRepairTableRequest.Options.RESYNC_REPLICAS">RESYNC_REPLICAS</see>,
+    ///         comma-separated list of the replicated tables that were
+    ///         repaired.</description>
+    ///     </item>
+    /// </list>
+    /// <para>The default value is an empty Dictionary.</para></remarks>
     public IDictionary<string, string> info { get; set; } = new Dictionary<string, string>();
 } // end class AdminRepairTableResponse

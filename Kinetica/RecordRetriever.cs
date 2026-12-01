@@ -140,8 +140,9 @@ public class RecordRetriever<T> where T : new()
                 ((List<WorkerQueue<T>>)_workerQueues).Add(worker_queue);
                 _routingTable = null;
                 _multiHeadEnabled = false;
+                // Could be a genuine single-node server, or a connection in degraded mode.
                 _logger.LogInformation(
-                    "RecordRetriever for table {Table} is running in degraded mode; " +
+                    "RecordRetriever for table {Table} is running single-head; " +
                     "requests will be sent to the head node rather than be routed directly to ranks.",
                     _tableName);
             }

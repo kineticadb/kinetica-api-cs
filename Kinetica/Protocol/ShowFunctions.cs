@@ -50,6 +50,8 @@ public class ShowFunctionsResponse : KineticaData
         public const string SQL = "sql";
         public const string UDF = "udf";
         public const string CAST = "cast";
+        public const string NEVER_NULL = "never_null";
+        public const string VARIES_PER_ROW = "varies_per_row";
         public const string NONDETERMINISTIC = "nondeterministic";
     } // end struct Flags
 

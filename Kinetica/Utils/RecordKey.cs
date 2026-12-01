@@ -268,6 +268,47 @@ internal sealed class RecordKey
 
 
     /// <summary>
+    /// The canonical quiet NaN encodings, written as bit patterns on purpose:
+    /// this runtime's float.NaN and double.NaN carry the sign bit
+    /// (0xFFC00000 / 0xFFF8000000000000), which is not what the server
+    /// canonicalizes to, so using those constants here would route NaN keys to
+    /// a different shard than the server places them on. Do not replace these
+    /// with float.NaN / double.NaN.
+    /// </summary>
+    private const int CanonicalNaNBitsSingle = unchecked((int)0x7FC00000);
+    private const long CanonicalNaNBitsDouble = unchecked((long)0x7FF8000000000000);
+
+    /// <summary>
+    /// Returns the bytes of one representative encoding per floating point
+    /// value: -0.0 becomes +0.0 and every NaN becomes one quiet NaN, matching
+    /// what the server does when it builds a shard or primary key. The key's
+    /// bytes are hashed to pick a shard, so two values that compare equal have
+    /// to produce the same bytes or they are routed to different shards.
+    /// Infinities have a single encoding each and pass through unchanged.
+    /// </summary>
+    private static byte[] canonicalFloatKeyBytes(float value)
+    {
+        if (value == 0.0f)  // catches -0.0 and +0.0, returns the positive one
+            return BitConverter.GetBytes(0);
+
+        if (float.IsNaN(value))
+            return BitConverter.GetBytes(CanonicalNaNBitsSingle);
+
+        return BitConverter.GetBytes(value);
+    }
+
+    private static byte[] canonicalFloatKeyBytes(double value)
+    {
+        if (value == 0.0)
+            return BitConverter.GetBytes(0L);
+
+        if (double.IsNaN(value))
+            return BitConverter.GetBytes(CanonicalNaNBitsDouble);
+
+        return BitConverter.GetBytes(value);
+    }
+
+    /// <summary>
     /// Add a float to the buffer.
     /// </summary>
     /// <param name="value">The float value to be added.  Can be null.</param>
@@ -288,7 +329,7 @@ internal sealed class RecordKey
         }
 
         // Put the integer into the array, but first convert to bytes
-        byte[] float_bytes = BitConverter.GetBytes((float)value);
+        byte[] float_bytes = canonicalFloatKeyBytes((float)value);
 
         // Add the four bytes
         foreach (byte b in float_bytes)
@@ -322,7 +363,7 @@ internal sealed class RecordKey
         }
 
         // Put the integer into the array, but first convert to bytes
-        byte[] double_bytes = BitConverter.GetBytes((double)value);
+        byte[] double_bytes = canonicalFloatKeyBytes((double)value);
 
         // Add the eight bytes
         foreach (byte b in double_bytes)

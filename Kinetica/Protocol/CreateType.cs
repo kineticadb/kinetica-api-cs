@@ -49,11 +49,11 @@ namespace kinetica;
 /// uniqueness constraint is enforced, in that only a single object can exist
 /// with a given primary key column value (or set of values for the key
 /// columns, if using a composite primary key). When <see
-/// cref="Kinetica.insertRecords">inserting</see> data into a table with a
-/// primary key, depending on the parameters in the request, incoming objects
-/// with primary key values that match existing objects will either overwrite
-/// (i.e. update) the existing object or will be skipped and not added into the
-/// set.</para></remarks>
+/// cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">inserting</see>
+/// data into a table with a primary key, depending on the parameters in the
+/// request, incoming objects with primary key values that match existing
+/// objects will either overwrite (i.e. update) the existing object or will be
+/// skipped and not added into the set.</para></remarks>
 public class CreateTypeRequest : KineticaData
 {
     /// <summary>A set of string constants for the parameter <see

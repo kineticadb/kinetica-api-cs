@@ -96,12 +96,9 @@ public class AdminVerifyDbRequest : KineticaData
         public const string VERIFY_PERSIST = "verify_persist";
 
         /// <summary>When <see
-        /// cref="AdminVerifyDbRequest.Options.TRUE">TRUE</see>, allows this
-        /// endpoint to be run safely with other concurrent database
-        /// operations.</summary>
-        /// <remarks><para>Other operations may be slower while this is
-        /// running.
-        /// Supported values:</para>
+        /// cref="AdminVerifyDbRequest.Options.TRUE">TRUE</see>, halts other
+        /// jobs while the verify operation runs.</summary>
+        /// <remarks><para>Supported values:</para>
         /// <list type="bullet">
         ///     <item>
         ///         <term><see
@@ -186,14 +183,14 @@ public class AdminVerifyDbRequest : KineticaData
         public const string VERIFY_ORPHANED_TABLES_ONLY = "verify_orphaned_tables_only";
 
         /// <summary>Comma-separated list of table names to include when
-        /// verifying table consistency on wokers.</summary>
+        /// verifying table consistency on workers.</summary>
         /// <remarks><para>Cannot be used simultaneously with <see
         /// cref="AdminVerifyDbRequest.Options.TABLE_EXCLUDES">TABLE_EXCLUDES</see>.
         /// </para></remarks>
         public const string TABLE_INCLUDES = "table_includes";
 
         /// <summary>Comma-separated list of table names to exclude when
-        /// verifying table consistency on wokers.</summary>
+        /// verifying table consistency on workers.</summary>
         /// <remarks><para>Cannot be used simultaneously with <see
         /// cref="AdminVerifyDbRequest.Options.TABLE_INCLUDES">TABLE_INCLUDES</see>.
         /// </para></remarks>
@@ -284,10 +281,8 @@ public class AdminVerifyDbRequest : KineticaData
     ///         cref="AdminVerifyDbRequest.Options.CONCURRENT_SAFE">CONCURRENT_SAFE</see>:
     ///         </term>
     ///         <description>When <see
-    ///         cref="AdminVerifyDbRequest.Options.TRUE">TRUE</see>, allows
-    ///         this endpoint to be run safely with other concurrent database
-    ///         operations. Other operations may be slower while this is
-    ///         running.
+    ///         cref="AdminVerifyDbRequest.Options.TRUE">TRUE</see>, halts
+    ///         other jobs while the verify operation runs.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -388,7 +383,7 @@ public class AdminVerifyDbRequest : KineticaData
     ///         cref="AdminVerifyDbRequest.Options.TABLE_INCLUDES">TABLE_INCLUDES</see>:
     ///         </term>
     ///         <description>Comma-separated list of table names to include
-    ///         when verifying table consistency on wokers. Cannot be used
+    ///         when verifying table consistency on workers. Cannot be used
     ///         simultaneously with <see
     ///         cref="AdminVerifyDbRequest.Options.TABLE_EXCLUDES">TABLE_EXCLUDES</see>.
     ///         </description>
@@ -398,7 +393,7 @@ public class AdminVerifyDbRequest : KineticaData
     ///         cref="AdminVerifyDbRequest.Options.TABLE_EXCLUDES">TABLE_EXCLUDES</see>:
     ///         </term>
     ///         <description>Comma-separated list of table names to exclude
-    ///         when verifying table consistency on wokers. Cannot be used
+    ///         when verifying table consistency on workers. Cannot be used
     ///         simultaneously with <see
     ///         cref="AdminVerifyDbRequest.Options.TABLE_INCLUDES">TABLE_INCLUDES</see>.
     ///         </description>
@@ -498,10 +493,8 @@ public class AdminVerifyDbRequest : KineticaData
     ///         cref="AdminVerifyDbRequest.Options.CONCURRENT_SAFE">CONCURRENT_SAFE</see>:
     ///         </term>
     ///         <description>When <see
-    ///         cref="AdminVerifyDbRequest.Options.TRUE">TRUE</see>, allows
-    ///         this endpoint to be run safely with other concurrent database
-    ///         operations. Other operations may be slower while this is
-    ///         running.
+    ///         cref="AdminVerifyDbRequest.Options.TRUE">TRUE</see>, halts
+    ///         other jobs while the verify operation runs.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -602,7 +595,7 @@ public class AdminVerifyDbRequest : KineticaData
     ///         cref="AdminVerifyDbRequest.Options.TABLE_INCLUDES">TABLE_INCLUDES</see>:
     ///         </term>
     ///         <description>Comma-separated list of table names to include
-    ///         when verifying table consistency on wokers. Cannot be used
+    ///         when verifying table consistency on workers. Cannot be used
     ///         simultaneously with <see
     ///         cref="AdminVerifyDbRequest.Options.TABLE_EXCLUDES">TABLE_EXCLUDES</see>.
     ///         </description>
@@ -612,7 +605,7 @@ public class AdminVerifyDbRequest : KineticaData
     ///         cref="AdminVerifyDbRequest.Options.TABLE_EXCLUDES">TABLE_EXCLUDES</see>:
     ///         </term>
     ///         <description>Comma-separated list of table names to exclude
-    ///         when verifying table consistency on wokers. Cannot be used
+    ///         when verifying table consistency on workers. Cannot be used
     ///         simultaneously with <see
     ///         cref="AdminVerifyDbRequest.Options.TABLE_INCLUDES">TABLE_INCLUDES</see>.
     ///         </description>
@@ -651,5 +644,7 @@ public class AdminVerifyDbResponse : KineticaData
     public long orphaned_tables_total_size { get; set; }
 
     /// <summary>Additional information.</summary>
+    /// <remarks><para>The default value is an empty Dictionary.</para>
+    /// </remarks>
     public IDictionary<string, string> info { get; set; } = new Dictionary<string, string>();
 } // end class AdminVerifyDbResponse

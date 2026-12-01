@@ -11,7 +11,9 @@ namespace kinetica;
 /// <summary>A set of parameters for <see
 /// cref="Kinetica.grantPermissionSystem(GrantPermissionSystemRequest)">Kinetica.grantPermissionSystem</see>.
 /// </summary>
-/// <remarks><para>Grants a system-level permission to a user or role.</para>
+/// <remarks><para>[DEPRECATED--please use <see
+/// cref="Kinetica.grantPermission(GrantPermissionRequest)">Kinetica.grantPermission</see>
+/// instead]  Grants a system-level permission to a user or role.</para>
 /// </remarks>
 public class GrantPermissionSystemRequest : KineticaData
 {

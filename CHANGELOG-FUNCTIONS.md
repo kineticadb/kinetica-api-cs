@@ -1,8 +1,44 @@
 # Kinetica REST API Changelog
 
+## Version 7.2.3.25
+#### Added
+-   Added new ``never_null`` choice to the ``flags`` of the ``/show/functions`` response, for functions that never return NULL
+-   Added new ``varies_per_row`` choice to the ``flags`` of the ``/show/functions`` response, for non-deterministic functions whose value varies per row, not only per query
+
+## Version 7.2.3.24
+#### Added
+-   Added new ``resync_replicas`` choice to the ``repair_policy`` option of the ``/admin/repair/table`` request, and ``repaired_replicated_tables`` to the ``info`` map of its response
+-   Added new option ``sql_session_idle_timeout`` to ``/alter/system/properties`` request
+-   Added new option ``postgres_proxy_max_queued_connections`` to ``/alter/system/properties`` request
+-   Added new option ``telm_max_meters_per_query`` to ``/alter/system/properties`` request
+-   Added new ``arrow`` encoding to ``/get/records/bycolumn``, ``/execute/sql``, ``/aggregate/groupby``, ``/aggregate/unique`` and ``/aggregate/unpivot`` requests, which returns the records as an Arrow IPC stream in ``binary_encoded_response``
+-   Added new ``zstd`` choice to the ``compression_type`` option of the ``/create/table/external``, ``/insert/records/fromfiles`` and ``/insert/records/frompayload`` requests
+
+## Version 7.2.3.23
+#### Added
+-   Added new option ``create_table_if_not_exists`` to ``/insert/records/fromfiles`` and ``/insert/records/frompayload`` requests
+-   Added ``/drop/session`` endpoint, which drops the session temp tables (``#name``) owned by the client session named by its ``X-Kinetica-Session`` HTTP header.
+
+## Version 7.2.3.22
+#### Added
+-   Added new option ``repair_replicated_tables`` to ``/admin/verifydb`` request, and ``repaired_replicated_tables`` to the ``info`` map of its response
+
+## Version 7.2.3.21
+#### Added
+-   Added new option ``allow_alternate_date_formats`` to ``/alter/system/properties`` request
+-   Added ``count`` to the ``info`` map of the ``/aggregate/groupby`` response, giving the number of records written to the ``result_table`` (post-limit/offset), when one was requested
+
+## Version 7.2.3.20
+#### Changed
+-   Deprecated the object-specific permission endpoints ``/grant/permission/credential``, ``/grant/permission/datasource``, ``/grant/permission/directory``, ``/grant/permission/proc``, ``/grant/permission/system``, ``/grant/permission/table`` and their ``/revoke/permission/...`` counterparts in favor of ``/grant/permission`` and ``/revoke/permission``.  The deprecated endpoints remain available and now delegate to the consolidated endpoints.
+
 ## Version 7.2.3.19
 #### Added
--   Added new options ``iceberg_table_metadata_cache_enabled``, ``iceberg_table_metadata_cache_size``, ``iceberg_table_metadata_cache_ttl``, ``iceberg_table_metadata_cache_snapshot_check``, ``iceberg_catalog_connection_cache_size``, and ``iceberg_manifest_cache_enabled`` to ``/alter/system/properties`` request
+-   Added new options ``datalake_table_metadata_cache_enabled``, ``datalake_table_metadata_cache_size``, ``datalake_table_metadata_cache_ttl``, ``datalake_table_metadata_cache_snapshot_check``, ``datalake_catalog_connection_cache_size``, and ``iceberg_manifest_cache_enabled`` to ``/alter/system/properties`` request
+-   Added ``error_handling`` option to ``/insert/records``, ``/update/records`` and ``/append/records``
+-   ``error_handling`` options are now consistent, with ``permissive``, ``skip`` and ``abort`` values.
+-   Deprecated the ``ignore_bad_records`` value of ``error_handling`` in favor of ``skip`` on ``/create/table/external``, ``/insert/records/fromfiles``, ``/insert/records/fromquery`` and ``/insert/records/frompayload``
+-   Added ``pk_conflict_predicate_higher`` and ``pk_conflict_predicate_lower`` options to ``/update/records``, ``/create/table/external``, ``/insert/records/fromfiles``, ``/insert/records/fromquery`` and ``/insert/records/frompayload``
 
 ## Version 7.2.3.18
 #### Added

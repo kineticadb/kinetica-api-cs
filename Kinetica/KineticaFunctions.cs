@@ -15,7 +15,7 @@ public partial class Kinetica
 {
     // Kinetica Version
     /// <summary>The version of this Kinetica API binding.</summary>
-    public const string API_VERSION = "7.2.3.5";
+    public const string API_VERSION = "7.2.3.6";
 
     /// <summary>Adds a host to an existing cluster.</summary>
     /// <remarks><para>This method should be used for on-premise deployments
@@ -2301,6 +2301,29 @@ public partial class Kinetica
     ///                 <description>Reset columns modification after
     ///                 incomplete alter column.</description>
     ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AdminRepairTableRequest.Options.RESYNC_REPLICAS">RESYNC_REPLICAS</see>:
+    ///                 </term>
+    ///                 <description>Repairs replicated tables whose record
+    ///                 counts differ across the worker ranks and toms: the
+    ///                 copy with the most records is kept, and every other
+    ///                 copy is replaced with it. That copy may include records
+    ///                 from a load that did not complete, or records that a
+    ///                 delete did not remove. A table whose copies all have
+    ///                 the same number of records is not repaired, even if
+    ///                 their contents differ. Views cannot be named in
+    ///                 <paramref name="table_names" />; a named table that is
+    ///                 not replicated is reported in <see
+    ///                 cref="AdminRepairTableResponse.repair_status">repair_status</see>.
+    ///                 An asterisk selects every replicated table. The repair
+    ///                 runs only while no other requests are running. The
+    ///                 repaired tables are listed in the <see
+    ///                 cref="AdminRepairTableResponse.Info.REPAIRED_REPLICATED_TABLES">REPAIRED_REPLICATED_TABLES</see>
+    ///                 entry of the response <see
+    ///                 cref="AdminRepairTableResponse.info">info</see> map.
+    ///                 </description>
+    ///             </item>
     ///         </list></description>
     ///     </item>
     ///     <item>
@@ -2383,6 +2406,29 @@ public partial class Kinetica
     ///                 </term>
     ///                 <description>Reset columns modification after
     ///                 incomplete alter column.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AdminRepairTableRequest.Options.RESYNC_REPLICAS">RESYNC_REPLICAS</see>:
+    ///                 </term>
+    ///                 <description>Repairs replicated tables whose record
+    ///                 counts differ across the worker ranks and toms: the
+    ///                 copy with the most records is kept, and every other
+    ///                 copy is replaced with it. That copy may include records
+    ///                 from a load that did not complete, or records that a
+    ///                 delete did not remove. A table whose copies all have
+    ///                 the same number of records is not repaired, even if
+    ///                 their contents differ. Views cannot be named in
+    ///                 <paramref name="table_names" />; a named table that is
+    ///                 not replicated is reported in <see
+    ///                 cref="AdminRepairTableResponse.repair_status">repair_status</see>.
+    ///                 An asterisk selects every replicated table. The repair
+    ///                 runs only while no other requests are running. The
+    ///                 repaired tables are listed in the <see
+    ///                 cref="AdminRepairTableResponse.Info.REPAIRED_REPLICATED_TABLES">REPAIRED_REPLICATED_TABLES</see>
+    ///                 entry of the response <see
+    ///                 cref="AdminRepairTableResponse.info">info</see> map.
+    ///                 </description>
     ///             </item>
     ///         </list></description>
     ///     </item>
@@ -3282,10 +3328,8 @@ public partial class Kinetica
     ///         cref="AdminVerifyDbRequest.Options.CONCURRENT_SAFE">CONCURRENT_SAFE</see>:
     ///         </term>
     ///         <description>When <see
-    ///         cref="AdminVerifyDbRequest.Options.TRUE">TRUE</see>, allows
-    ///         this endpoint to be run safely with other concurrent database
-    ///         operations. Other operations may be slower while this is
-    ///         running.
+    ///         cref="AdminVerifyDbRequest.Options.TRUE">TRUE</see>, halts
+    ///         other jobs while the verify operation runs.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -3386,7 +3430,7 @@ public partial class Kinetica
     ///         cref="AdminVerifyDbRequest.Options.TABLE_INCLUDES">TABLE_INCLUDES</see>:
     ///         </term>
     ///         <description>Comma-separated list of table names to include
-    ///         when verifying table consistency on wokers. Cannot be used
+    ///         when verifying table consistency on workers. Cannot be used
     ///         simultaneously with <see
     ///         cref="AdminVerifyDbRequest.Options.TABLE_EXCLUDES">TABLE_EXCLUDES</see>.
     ///         </description>
@@ -3396,7 +3440,7 @@ public partial class Kinetica
     ///         cref="AdminVerifyDbRequest.Options.TABLE_EXCLUDES">TABLE_EXCLUDES</see>:
     ///         </term>
     ///         <description>Comma-separated list of table names to exclude
-    ///         when verifying table consistency on wokers. Cannot be used
+    ///         when verifying table consistency on workers. Cannot be used
     ///         simultaneously with <see
     ///         cref="AdminVerifyDbRequest.Options.TABLE_INCLUDES">TABLE_INCLUDES</see>.
     ///         </description>
@@ -3499,10 +3543,8 @@ public partial class Kinetica
     ///         cref="AdminVerifyDbRequest.Options.CONCURRENT_SAFE">CONCURRENT_SAFE</see>:
     ///         </term>
     ///         <description>When <see
-    ///         cref="AdminVerifyDbRequest.Options.TRUE">TRUE</see>, allows
-    ///         this endpoint to be run safely with other concurrent database
-    ///         operations. Other operations may be slower while this is
-    ///         running.
+    ///         cref="AdminVerifyDbRequest.Options.TRUE">TRUE</see>, halts
+    ///         other jobs while the verify operation runs.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -3603,7 +3645,7 @@ public partial class Kinetica
     ///         cref="AdminVerifyDbRequest.Options.TABLE_INCLUDES">TABLE_INCLUDES</see>:
     ///         </term>
     ///         <description>Comma-separated list of table names to include
-    ///         when verifying table consistency on wokers. Cannot be used
+    ///         when verifying table consistency on workers. Cannot be used
     ///         simultaneously with <see
     ///         cref="AdminVerifyDbRequest.Options.TABLE_EXCLUDES">TABLE_EXCLUDES</see>.
     ///         </description>
@@ -3613,7 +3655,7 @@ public partial class Kinetica
     ///         cref="AdminVerifyDbRequest.Options.TABLE_EXCLUDES">TABLE_EXCLUDES</see>:
     ///         </term>
     ///         <description>Comma-separated list of table names to exclude
-    ///         when verifying table consistency on wokers. Cannot be used
+    ///         when verifying table consistency on workers. Cannot be used
     ///         simultaneously with <see
     ///         cref="AdminVerifyDbRequest.Options.TABLE_INCLUDES">TABLE_INCLUDES</see>.
     ///         </description>
@@ -5895,7 +5937,9 @@ public partial class Kinetica
     /// <para>A second, comma-separated value can be added to the <see
     /// cref="AggregateStatisticsRequest.Stats.PERCENTILE">PERCENTILE</see>
     /// statistic to calculate percentile resolution, e.g., a 50th percentile
-    /// with 200 resolution would be 'percentile(50,200)'.</para>
+    /// with 200 resolution would be 'percentile(50,200)'. The allowable range
+    /// of the percentile resolution is 10 to 10000, with a default value of
+    /// 100.</para>
     /// <para>The weighted average statistic requires a weight column to be
     /// specified in <see
     /// cref="AggregateStatisticsRequest.Options.WEIGHT_COLUMN_NAME">WEIGHT_COLUMN_NAME</see>.
@@ -5970,7 +6014,9 @@ public partial class Kinetica
     /// <para>A second, comma-separated value can be added to the <see
     /// cref="AggregateStatisticsRequest.Stats.PERCENTILE">PERCENTILE</see>
     /// statistic to calculate percentile resolution, e.g., a 50th percentile
-    /// with 200 resolution would be 'percentile(50,200)'.</para>
+    /// with 200 resolution would be 'percentile(50,200)'. The allowable range
+    /// of the percentile resolution is 10 to 10000, with a default value of
+    /// 100.</para>
     /// <para>The weighted average statistic requires a weight column to be
     /// specified in <see
     /// cref="AggregateStatisticsRequest.Options.WEIGHT_COLUMN_NAME">WEIGHT_COLUMN_NAME</see>.
@@ -6048,7 +6094,9 @@ public partial class Kinetica
     /// <para>A second, comma-separated value can be added to the <see
     /// cref="AggregateStatisticsRequest.Stats.PERCENTILE">PERCENTILE</see>
     /// statistic to calculate percentile resolution, e.g., a 50th percentile
-    /// with 200 resolution would be 'percentile(50,200)'.</para>
+    /// with 200 resolution would be 'percentile(50,200)'. The allowable range
+    /// of the percentile resolution is 10 to 10000, with a default value of
+    /// 100.</para>
     /// <para>The weighted average statistic requires a weight column to be
     /// specified in <see
     /// cref="AggregateStatisticsRequest.Options.WEIGHT_COLUMN_NAME">WEIGHT_COLUMN_NAME</see>.
@@ -6167,7 +6215,8 @@ public partial class Kinetica
     ///         <description>Estimate (via t-digest) of the given percentile of
     ///         the column(s) (percentile(50.0) will be an approximation of the
     ///         median). Add a second, comma-separated value to calculate
-    ///         percentile resolution, e.g., 'percentile(75,150)'.
+    ///         percentile resolution, e.g., 'percentile(75,150)'. The
+    ///         resolution must be between 10 and 10000; the default is 100.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -6177,7 +6226,10 @@ public partial class Kinetica
     ///         <description>Estimate (via t-digest) of the percentile rank of
     ///         the given value in the column(s) (if the given value is the
     ///         median of the column(s), percentile_rank(&lt;median&gt;) will
-    ///         return approximately 50.0).</description>
+    ///         return approximately 50.0). Add a second, comma-separated value
+    ///         to calculate percentile resolution, e.g.,
+    ///         'percentile_rank(1234.56,150)'. The resolution must be between
+    ///         10 and 10000; the default is 100.</description>
     ///     </item>
     /// </list></param>
     /// <param name="options">Optional parameters.
@@ -6250,7 +6302,9 @@ public partial class Kinetica
     /// <para>A second, comma-separated value can be added to the <see
     /// cref="AggregateStatisticsRequest.Stats.PERCENTILE">PERCENTILE</see>
     /// statistic to calculate percentile resolution, e.g., a 50th percentile
-    /// with 200 resolution would be 'percentile(50,200)'.</para>
+    /// with 200 resolution would be 'percentile(50,200)'. The allowable range
+    /// of the percentile resolution is 10 to 10000, with a default value of
+    /// 100.</para>
     /// <para>The weighted average statistic requires a weight column to be
     /// specified in <see
     /// cref="AggregateStatisticsRequest.Options.WEIGHT_COLUMN_NAME">WEIGHT_COLUMN_NAME</see>.
@@ -6369,7 +6423,8 @@ public partial class Kinetica
     ///         <description>Estimate (via t-digest) of the given percentile of
     ///         the column(s) (percentile(50.0) will be an approximation of the
     ///         median). Add a second, comma-separated value to calculate
-    ///         percentile resolution, e.g., 'percentile(75,150)'.
+    ///         percentile resolution, e.g., 'percentile(75,150)'. The
+    ///         resolution must be between 10 and 10000; the default is 100.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -6379,7 +6434,10 @@ public partial class Kinetica
     ///         <description>Estimate (via t-digest) of the percentile rank of
     ///         the given value in the column(s) (if the given value is the
     ///         median of the column(s), percentile_rank(&lt;median&gt;) will
-    ///         return approximately 50.0).</description>
+    ///         return approximately 50.0). Add a second, comma-separated value
+    ///         to calculate percentile resolution, e.g.,
+    ///         'percentile_rank(1234.56,150)'. The resolution must be between
+    ///         10 and 10000; the default is 100.</description>
     ///     </item>
     /// </list></param>
     /// <param name="options">Optional parameters.
@@ -8676,6 +8734,9 @@ public partial class Kinetica
     ///         </term>
     ///         <description>Amazon IAM Role ARN which has required S3
     ///         permissions that can be assumed for the given S3 IAM user.
+    ///         Assuming the role requires access keys, from the
+    ///         <c>CREDENTIAL</c>, or <c>USE_MANAGED_CREDENTIALS</c> set to
+    ///         true; with neither, connecting to the bucket fails.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -9126,6 +9187,9 @@ public partial class Kinetica
     ///         </term>
     ///         <description>Amazon IAM Role ARN which has required S3
     ///         permissions that can be assumed for the given S3 IAM user.
+    ///         Assuming the role requires access keys, from the
+    ///         <c>CREDENTIAL</c>, or <c>USE_MANAGED_CREDENTIALS</c> set to
+    ///         true; with neither, connecting to the bucket fails.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -9649,7 +9713,10 @@ public partial class Kinetica
     ///         </term>
     ///         <description>Amazon IAM Role ARN which has required S3
     ///         permissions that can be assumed for the given S3 IAM user.
-    ///         </description>
+    ///         Assuming the role requires access keys, from the
+    ///         <c>CREDENTIAL</c> or the <c>USER_NAME</c> and <c>PASSWORD</c>,
+    ///         or <c>USE_MANAGED_CREDENTIALS</c> set to true; with neither,
+    ///         connecting to the bucket fails.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -10096,7 +10163,10 @@ public partial class Kinetica
     ///         </term>
     ///         <description>Amazon IAM Role ARN which has required S3
     ///         permissions that can be assumed for the given S3 IAM user.
-    ///         </description>
+    ///         Assuming the role requires access keys, from the
+    ///         <c>CREDENTIAL</c> or the <c>USER_NAME</c> and <c>PASSWORD</c>,
+    ///         or <c>USE_MANAGED_CREDENTIALS</c> set to true; with neither,
+    ///         connecting to the bucket fails.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -11581,6 +11651,29 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SQL_SESSION_IDLE_TIMEOUT">SQL_SESSION_IDLE_TIMEOUT</see>:
+    ///         </term>
+    ///         <description>Number of minutes after its last request that a
+    ///         client session is automatically dropped, along with its session
+    ///         temp tables (tables named #name in SQL).  Use 0 to keep
+    ///         sessions until they are explicitly dropped with <see
+    ///         cref="dropSession(DropSessionRequest)">dropSession</see>. The
+    ///         default value is '60'. The minimum allowed value is '0'.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ALLOW_ALTERNATE_DATE_FORMATS">ALLOW_ALTERNATE_DATE_FORMATS</see>:
+    ///         </term>
+    ///         <description>Accept additional date formats when ingesting and
+    ///         casting strings to dates, datetimes, and timestamps:
+    ///         'YYYYMMDD', 'YYYY/MM/DD', and month-name forms like 'Aug 20
+    ///         2026' or '20 August 2026', each optionally followed by a time
+    ///         of day.  Explicit formats given to TO_DATE(), etc. are
+    ///         unaffected. The default value is 'false'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ENABLE_AUDIT">ENABLE_AUDIT</see>:
     ///         </term>
     ///         <description>Enable or disable auditing.</description>
@@ -11617,17 +11710,45 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_AGG_SIZE">SHADOW_AGG_SIZE</see>:
     ///         </term>
-    ///         <description>Size of the shadow aggregate chunk cache in bytes.
-    ///         The default value is '10000000'. The minimum allowed value is
-    ///         '0'. The maximum allowed value is '2147483647'.</description>
+    ///         <description>[DEPRECATED--use <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>
+    ///         instead] Size of the shadow aggregate chunk cache in bytes. The
+    ///         minimum allowed value is '0'. The maximum allowed value is
+    ///         '16000000000'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_FILTER_SIZE">SHADOW_FILTER_SIZE</see>:
     ///         </term>
-    ///         <description>Size of the shadow filter chunk cache in bytes.
-    ///         The default value is '10000000'. The minimum allowed value is
-    ///         '0'. The maximum allowed value is '2147483647'.</description>
+    ///         <description>[DEPRECATED--use <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>
+    ///         instead] Size of the shadow filter chunk cache in bytes. The
+    ///         minimum allowed value is '0'. The maximum allowed value is
+    ///         '16000000000'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>:
+    ///         </term>
+    ///         <description>Size of the shadow cube chunk cache in bytes,
+    ///         shared by aggregate and filter responses. Replaces the
+    ///         deprecated <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_AGG_SIZE">SHADOW_AGG_SIZE</see>
+    ///         / <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_FILTER_SIZE">SHADOW_FILTER_SIZE</see>
+    ///         options. The default value is '1000000000'. The minimum allowed
+    ///         value is '0'. The maximum allowed value is '32000000000'.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_PROBATION_PERCENT">SHADOW_CUBE_PROBATION_PERCENT</see>:
+    ///         </term>
+    ///         <description>Shadow cube probation segment memory ceiling, as a
+    ///         percent of the protected byte budget; the probation entry cap
+    ///         is derived from it. The default value is '5'. The minimum
+    ///         allowed value is '1'. The maximum allowed value is '10'.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -11672,38 +11793,38 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_ENABLED">ICEBERG_TABLE_METADATA_CACHE_ENABLED</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_ENABLED">DATALAKE_TABLE_METADATA_CACHE_ENABLED</see>:
     ///         </term>
-    ///         <description>Enable caching of Iceberg table metadata.
+    ///         <description>Enable caching of datalake table metadata.
     ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_SIZE">ICEBERG_TABLE_METADATA_CACHE_SIZE</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_SIZE">DATALAKE_TABLE_METADATA_CACHE_SIZE</see>:
     ///         </term>
-    ///         <description>Maximum number of Iceberg table metadata entries
+    ///         <description>Maximum number of datalake table metadata entries
     ///         to cache.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_TTL">ICEBERG_TABLE_METADATA_CACHE_TTL</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_TTL">DATALAKE_TABLE_METADATA_CACHE_TTL</see>:
     ///         </term>
-    ///         <description>Time-to-live (seconds) for cached Iceberg table
+    ///         <description>Time-to-live (seconds) for cached datalake table
     ///         metadata entries.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_SNAPSHOT_CHECK">ICEBERG_TABLE_METADATA_CACHE_SNAPSHOT_CHECK</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_SNAPSHOT_CHECK">DATALAKE_TABLE_METADATA_CACHE_SNAPSHOT_CHECK</see>:
     ///         </term>
-    ///         <description>When enabled, check the current Iceberg snapshot
+    ///         <description>When enabled, check the current datalake snapshot
     ///         on cache hits and invalidate entries that have changed.
     ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_CATALOG_CONNECTION_CACHE_SIZE">ICEBERG_CATALOG_CONNECTION_CACHE_SIZE</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_CATALOG_CONNECTION_CACHE_SIZE">DATALAKE_CATALOG_CONNECTION_CACHE_SIZE</see>:
     ///         </term>
-    ///         <description>Maximum number of cached Iceberg REST catalog
+    ///         <description>Maximum number of cached datalake REST catalog
     ///         connections.</description>
     ///     </item>
     ///     <item>
@@ -11753,16 +11874,20 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.MAX_CONCURRENT_KERNELS">MAX_CONCURRENT_KERNELS</see>:
     ///         </term>
-    ///         <description>Sets the max_concurrent_kernels value of the conf.
-    ///         The minimum allowed value is '0'. The maximum allowed value is
+    ///         <description>Sets the <a
+    ///         href="../../../config/#config-main-general"
+    ///         target="_top">max_concurrent_kernels</a> value of the conf. The
+    ///         minimum allowed value is '0'. The maximum allowed value is
     ///         '256'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SYSTEM_METADATA_RETENTION_PERIOD">SYSTEM_METADATA_RETENTION_PERIOD</see>:
     ///         </term>
-    ///         <description>Sets the system_metadata.retention_period value of
-    ///         the conf. The minimum allowed value is '1'.</description>
+    ///         <description>Sets the <a
+    ///         href="../../../config/#config-main-external-files"
+    ///         target="_top">system_metadata.retention_period</a> value of the
+    ///         conf. The minimum allowed value is '1'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -11870,6 +11995,16 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.TELM_MAX_METERS_PER_QUERY">TELM_MAX_METERS_PER_QUERY</see>:
+    ///         </term>
+    ///         <description>Maximum number of telemetry meters a single query
+    ///         may hold per rank; once reached, the query's further workers
+    ///         run unmetered, so its metrics are incomplete. Use 0 for no
+    ///         limit. The default value is '100000'. The minimum allowed value
+    ///         is '0'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.POSTGRES_PROXY_IDLE_CONNECTION_TIMEOUT">POSTGRES_PROXY_IDLE_CONNECTION_TIMEOUT</see>:
     ///         </term>
     ///         <description>Idle connection timeout in seconds.</description>
@@ -11878,8 +12013,18 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.POSTGRES_PROXY_KEEP_ALIVE">POSTGRES_PROXY_KEEP_ALIVE</see>:
     ///         </term>
-    ///         <description>Enable postgres proxy keep alive. The default
+    ///         <description>Enable PostgreSQL proxy keep alive. The default
     ///         value is 'false'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.POSTGRES_PROXY_MAX_QUEUED_CONNECTIONS">POSTGRES_PROXY_MAX_QUEUED_CONNECTIONS</see>:
+    ///         </term>
+    ///         <description>Maximum number of PostgreSQL proxy connections
+    ///         queued while waiting for a server thread; connections arriving
+    ///         while the queue is full are refused.  Takes effect immediately
+    ///         for new connections. The default value is '64'. The minimum
+    ///         allowed value is '1'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -12090,6 +12235,29 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SQL_SESSION_IDLE_TIMEOUT">SQL_SESSION_IDLE_TIMEOUT</see>:
+    ///         </term>
+    ///         <description>Number of minutes after its last request that a
+    ///         client session is automatically dropped, along with its session
+    ///         temp tables (tables named #name in SQL).  Use 0 to keep
+    ///         sessions until they are explicitly dropped with <see
+    ///         cref="dropSession(DropSessionRequest)">dropSession</see>. The
+    ///         default value is '60'. The minimum allowed value is '0'.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ALLOW_ALTERNATE_DATE_FORMATS">ALLOW_ALTERNATE_DATE_FORMATS</see>:
+    ///         </term>
+    ///         <description>Accept additional date formats when ingesting and
+    ///         casting strings to dates, datetimes, and timestamps:
+    ///         'YYYYMMDD', 'YYYY/MM/DD', and month-name forms like 'Aug 20
+    ///         2026' or '20 August 2026', each optionally followed by a time
+    ///         of day.  Explicit formats given to TO_DATE(), etc. are
+    ///         unaffected. The default value is 'false'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ENABLE_AUDIT">ENABLE_AUDIT</see>:
     ///         </term>
     ///         <description>Enable or disable auditing.</description>
@@ -12126,17 +12294,45 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_AGG_SIZE">SHADOW_AGG_SIZE</see>:
     ///         </term>
-    ///         <description>Size of the shadow aggregate chunk cache in bytes.
-    ///         The default value is '10000000'. The minimum allowed value is
-    ///         '0'. The maximum allowed value is '2147483647'.</description>
+    ///         <description>[DEPRECATED--use <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>
+    ///         instead] Size of the shadow aggregate chunk cache in bytes. The
+    ///         minimum allowed value is '0'. The maximum allowed value is
+    ///         '16000000000'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_FILTER_SIZE">SHADOW_FILTER_SIZE</see>:
     ///         </term>
-    ///         <description>Size of the shadow filter chunk cache in bytes.
-    ///         The default value is '10000000'. The minimum allowed value is
-    ///         '0'. The maximum allowed value is '2147483647'.</description>
+    ///         <description>[DEPRECATED--use <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>
+    ///         instead] Size of the shadow filter chunk cache in bytes. The
+    ///         minimum allowed value is '0'. The maximum allowed value is
+    ///         '16000000000'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>:
+    ///         </term>
+    ///         <description>Size of the shadow cube chunk cache in bytes,
+    ///         shared by aggregate and filter responses. Replaces the
+    ///         deprecated <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_AGG_SIZE">SHADOW_AGG_SIZE</see>
+    ///         / <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_FILTER_SIZE">SHADOW_FILTER_SIZE</see>
+    ///         options. The default value is '1000000000'. The minimum allowed
+    ///         value is '0'. The maximum allowed value is '32000000000'.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_PROBATION_PERCENT">SHADOW_CUBE_PROBATION_PERCENT</see>:
+    ///         </term>
+    ///         <description>Shadow cube probation segment memory ceiling, as a
+    ///         percent of the protected byte budget; the probation entry cap
+    ///         is derived from it. The default value is '5'. The minimum
+    ///         allowed value is '1'. The maximum allowed value is '10'.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -12181,38 +12377,38 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_ENABLED">ICEBERG_TABLE_METADATA_CACHE_ENABLED</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_ENABLED">DATALAKE_TABLE_METADATA_CACHE_ENABLED</see>:
     ///         </term>
-    ///         <description>Enable caching of Iceberg table metadata.
+    ///         <description>Enable caching of datalake table metadata.
     ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_SIZE">ICEBERG_TABLE_METADATA_CACHE_SIZE</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_SIZE">DATALAKE_TABLE_METADATA_CACHE_SIZE</see>:
     ///         </term>
-    ///         <description>Maximum number of Iceberg table metadata entries
+    ///         <description>Maximum number of datalake table metadata entries
     ///         to cache.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_TTL">ICEBERG_TABLE_METADATA_CACHE_TTL</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_TTL">DATALAKE_TABLE_METADATA_CACHE_TTL</see>:
     ///         </term>
-    ///         <description>Time-to-live (seconds) for cached Iceberg table
+    ///         <description>Time-to-live (seconds) for cached datalake table
     ///         metadata entries.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_SNAPSHOT_CHECK">ICEBERG_TABLE_METADATA_CACHE_SNAPSHOT_CHECK</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_SNAPSHOT_CHECK">DATALAKE_TABLE_METADATA_CACHE_SNAPSHOT_CHECK</see>:
     ///         </term>
-    ///         <description>When enabled, check the current Iceberg snapshot
+    ///         <description>When enabled, check the current datalake snapshot
     ///         on cache hits and invalidate entries that have changed.
     ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_CATALOG_CONNECTION_CACHE_SIZE">ICEBERG_CATALOG_CONNECTION_CACHE_SIZE</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_CATALOG_CONNECTION_CACHE_SIZE">DATALAKE_CATALOG_CONNECTION_CACHE_SIZE</see>:
     ///         </term>
-    ///         <description>Maximum number of cached Iceberg REST catalog
+    ///         <description>Maximum number of cached datalake REST catalog
     ///         connections.</description>
     ///     </item>
     ///     <item>
@@ -12262,16 +12458,20 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.MAX_CONCURRENT_KERNELS">MAX_CONCURRENT_KERNELS</see>:
     ///         </term>
-    ///         <description>Sets the max_concurrent_kernels value of the conf.
-    ///         The minimum allowed value is '0'. The maximum allowed value is
+    ///         <description>Sets the <a
+    ///         href="../../../config/#config-main-general"
+    ///         target="_top">max_concurrent_kernels</a> value of the conf. The
+    ///         minimum allowed value is '0'. The maximum allowed value is
     ///         '256'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SYSTEM_METADATA_RETENTION_PERIOD">SYSTEM_METADATA_RETENTION_PERIOD</see>:
     ///         </term>
-    ///         <description>Sets the system_metadata.retention_period value of
-    ///         the conf. The minimum allowed value is '1'.</description>
+    ///         <description>Sets the <a
+    ///         href="../../../config/#config-main-external-files"
+    ///         target="_top">system_metadata.retention_period</a> value of the
+    ///         conf. The minimum allowed value is '1'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -12379,6 +12579,16 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.TELM_MAX_METERS_PER_QUERY">TELM_MAX_METERS_PER_QUERY</see>:
+    ///         </term>
+    ///         <description>Maximum number of telemetry meters a single query
+    ///         may hold per rank; once reached, the query's further workers
+    ///         run unmetered, so its metrics are incomplete. Use 0 for no
+    ///         limit. The default value is '100000'. The minimum allowed value
+    ///         is '0'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.POSTGRES_PROXY_IDLE_CONNECTION_TIMEOUT">POSTGRES_PROXY_IDLE_CONNECTION_TIMEOUT</see>:
     ///         </term>
     ///         <description>Idle connection timeout in seconds.</description>
@@ -12387,8 +12597,18 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.POSTGRES_PROXY_KEEP_ALIVE">POSTGRES_PROXY_KEEP_ALIVE</see>:
     ///         </term>
-    ///         <description>Enable postgres proxy keep alive. The default
+    ///         <description>Enable PostgreSQL proxy keep alive. The default
     ///         value is 'false'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.POSTGRES_PROXY_MAX_QUEUED_CONNECTIONS">POSTGRES_PROXY_MAX_QUEUED_CONNECTIONS</see>:
+    ///         </term>
+    ///         <description>Maximum number of PostgreSQL proxy connections
+    ///         queued while waiting for a server thread; connections arriving
+    ///         while the queue is full are refused.  Takes effect immediately
+    ///         for new connections. The default value is '64'. The minimum
+    ///         allowed value is '1'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -15010,7 +15230,8 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="AlterWalRequest.Options.SYNC_POLICY">SYNC_POLICY</see>:
     ///         </term>
-    ///         <description>Maximum size of an individual segment file.
+    ///         <description>How write-ahead log entries are synchronized to
+    ///         disk.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -15174,7 +15395,8 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="AlterWalRequest.Options.SYNC_POLICY">SYNC_POLICY</see>:
     ///         </term>
-    ///         <description>Maximum size of an individual segment file.
+    ///         <description>How write-ahead log entries are synchronized to
+    ///         disk.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -15428,6 +15650,54 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="AppendRecordsRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
+    ///         </term>
+    ///         <description>Specifies how record errors are handled while
+    ///         appending source table records into the target table.
+    ///         Currently this governs primary-key collision behavior: <see
+    ///         cref="AppendRecordsRequest.Options.SKIP">SKIP</see> and <see
+    ///         cref="AppendRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>
+    ///         drop the colliding source records and continue, while <see
+    ///         cref="AppendRecordsRequest.Options.ABORT">ABORT</see> rejects
+    ///         the batch.  Explicit <see
+    ///         cref="AppendRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+    ///         or <see
+    ///         cref="AppendRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>
+    ///         take precedence over this option.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AppendRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+    ///                 </term>
+    ///                 <description>Source records that cannot be appended
+    ///                 (e.g. a primary-key collision) are skipped and
+    ///                 reported; the rest of the batch is appended.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AppendRecordsRequest.Options.SKIP">SKIP</see>:
+    ///                 </term>
+    ///                 <description>Source records that cannot be appended are
+    ///                 skipped and reported; the rest of the batch is
+    ///                 appended.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AppendRecordsRequest.Options.ABORT">ABORT</see>:
+    ///                 </term>
+    ///                 <description>A source record that cannot be appended
+    ///                 (e.g. a primary-key collision) raises an error.  This
+    ///                 is the default.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="AppendRecordsRequest.Options.ABORT">ABORT</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="AppendRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>:
     ///         </term>
     ///         <description>Specifies the record collision policy for
@@ -15669,6 +15939,54 @@ public partial class Kinetica
     ///         cref="AppendRecordsRequest.Options.ORDER_BY">ORDER_BY</see>
     ///         columns do not have to be present in <paramref name="field_map"
     ///         />. The default value is ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AppendRecordsRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
+    ///         </term>
+    ///         <description>Specifies how record errors are handled while
+    ///         appending source table records into the target table.
+    ///         Currently this governs primary-key collision behavior: <see
+    ///         cref="AppendRecordsRequest.Options.SKIP">SKIP</see> and <see
+    ///         cref="AppendRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>
+    ///         drop the colliding source records and continue, while <see
+    ///         cref="AppendRecordsRequest.Options.ABORT">ABORT</see> rejects
+    ///         the batch.  Explicit <see
+    ///         cref="AppendRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+    ///         or <see
+    ///         cref="AppendRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>
+    ///         take precedence over this option.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AppendRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+    ///                 </term>
+    ///                 <description>Source records that cannot be appended
+    ///                 (e.g. a primary-key collision) are skipped and
+    ///                 reported; the rest of the batch is appended.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AppendRecordsRequest.Options.SKIP">SKIP</see>:
+    ///                 </term>
+    ///                 <description>Source records that cannot be appended are
+    ///                 skipped and reported; the rest of the batch is
+    ///                 appended.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AppendRecordsRequest.Options.ABORT">ABORT</see>:
+    ///                 </term>
+    ///                 <description>A source record that cannot be appended
+    ///                 (e.g. a primary-key collision) raises an error.  This
+    ///                 is the default.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="AppendRecordsRequest.Options.ABORT">ABORT</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -16182,9 +16500,10 @@ public partial class Kinetica
     /// [schema_name.]table_name format, using standard <a
     /// href="../../../concepts/tables/#table-name-resolution"
     /// target="_top">name resolution rules</a>. Must be an existing table.
-    /// Empty string clears all available tables, though this behavior is be
-    /// prevented by default via gpudb.conf parameter 'disable_clear_all'. The
-    /// default value is ''.</param>
+    /// Empty string clears all available tables, though this behavior is
+    /// prevented by default via system configuration parameter <a
+    /// href="../../../config/#config-main-general"
+    /// target="_top">disable_clear_all</a>. The default value is ''.</param>
     /// <param name="authorization">No longer used. User can pass an empty
     /// string. The default value is ''.</param>
     /// <param name="options">Optional parameters.
@@ -16238,9 +16557,10 @@ public partial class Kinetica
     /// [schema_name.]table_name format, using standard <a
     /// href="../../../concepts/tables/#table-name-resolution"
     /// target="_top">name resolution rules</a>. Must be an existing table.
-    /// Empty string clears all available tables, though this behavior is be
-    /// prevented by default via gpudb.conf parameter 'disable_clear_all'. The
-    /// default value is ''.</param>
+    /// Empty string clears all available tables, though this behavior is
+    /// prevented by default via system configuration parameter <a
+    /// href="../../../config/#config-main-general"
+    /// target="_top">disable_clear_all</a>. The default value is ''.</param>
     /// <param name="authorization">No longer used. User can pass an empty
     /// string. The default value is ''.</param>
     /// <param name="options">Optional parameters.
@@ -16518,9 +16838,11 @@ public partial class Kinetica
     /// [schema_name.]table_name format, using standard <a
     /// href="../../../concepts/tables/#table-name-resolution"
     /// target="_top">name resolution rules</a>. Must be existing tables. Empty
-    /// list clears all available tables, though this behavior is be prevented
-    /// by default via gpudb.conf parameter 'disable_clear_all'. The default
-    /// value is an empty List.</param>
+    /// list clears all available tables, though this behavior is prevented by
+    /// default via system configuration parameter <a
+    /// href="../../../config/#config-main-general"
+    /// target="_top">disable_clear_all</a>. The default value is an empty
+    /// List.</param>
     /// <param name="options">Optional parameters.
     /// <list type="bullet">
     ///     <item>
@@ -16572,9 +16894,11 @@ public partial class Kinetica
     /// [schema_name.]table_name format, using standard <a
     /// href="../../../concepts/tables/#table-name-resolution"
     /// target="_top">name resolution rules</a>. Must be existing tables. Empty
-    /// list clears all available tables, though this behavior is be prevented
-    /// by default via gpudb.conf parameter 'disable_clear_all'. The default
-    /// value is an empty List.</param>
+    /// list clears all available tables, though this behavior is prevented by
+    /// default via system configuration parameter <a
+    /// href="../../../config/#config-main-general"
+    /// target="_top">disable_clear_all</a>. The default value is an empty
+    /// List.</param>
     /// <param name="options">Optional parameters.
     /// <list type="bullet">
     ///     <item>
@@ -18154,6 +18478,11 @@ public partial class Kinetica
     ///         </term>
     ///         <description>Amazon IAM Role ARN which has required S3
     ///         permissions that can be assumed for the given S3 IAM user.
+    ///         Assuming the role requires access keys, from the <see
+    ///         cref="CreateDatasinkRequest.Options.CREDENTIAL">CREDENTIAL</see>,
+    ///         or <see
+    ///         cref="CreateDatasinkRequest.Options.USE_MANAGED_CREDENTIALS">USE_MANAGED_CREDENTIALS</see>
+    ///         set to true; with neither, connecting to the bucket fails.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -18553,6 +18882,11 @@ public partial class Kinetica
     ///         </term>
     ///         <description>Amazon IAM Role ARN which has required S3
     ///         permissions that can be assumed for the given S3 IAM user.
+    ///         Assuming the role requires access keys, from the <see
+    ///         cref="CreateDatasinkRequest.Options.CREDENTIAL">CREDENTIAL</see>,
+    ///         or <see
+    ///         cref="CreateDatasinkRequest.Options.USE_MANAGED_CREDENTIALS">USE_MANAGED_CREDENTIALS</see>
+    ///         set to true; with neither, connecting to the bucket fails.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -19018,6 +19352,11 @@ public partial class Kinetica
     ///         </term>
     ///         <description>Amazon IAM Role ARN which has required S3
     ///         permissions that can be assumed for the given S3 IAM user.
+    ///         Assuming the role requires access keys, from the <see
+    ///         cref="CreateDatasourceRequest.Options.CREDENTIAL">CREDENTIAL</see>
+    ///         or the user name and password, or <see
+    ///         cref="CreateDatasourceRequest.Options.USE_MANAGED_CREDENTIALS">USE_MANAGED_CREDENTIALS</see>
+    ///         set to true; with neither, connecting to the bucket fails.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -19456,6 +19795,11 @@ public partial class Kinetica
     ///         </term>
     ///         <description>Amazon IAM Role ARN which has required S3
     ///         permissions that can be assumed for the given S3 IAM user.
+    ///         Assuming the role requires access keys, from the <see
+    ///         cref="CreateDatasourceRequest.Options.CREDENTIAL">CREDENTIAL</see>
+    ///         or the user name and password, or <see
+    ///         cref="CreateDatasourceRequest.Options.USE_MANAGED_CREDENTIALS">USE_MANAGED_CREDENTIALS</see>
+    ///         set to true; with neither, connecting to the bucket fails.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -24841,21 +25185,63 @@ public partial class Kinetica
     /// <list type="bullet">
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.TYPE_ID">TYPE_ID</see>:
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.CHUNK_COLUMN_MAX_MEMORY">CHUNK_COLUMN_MAX_MEMORY</see>:
     ///         </term>
-    ///         <description>ID of a currently registered <a
-    ///         href="../../../concepts/types/" target="_top">type</a>.
+    ///         <description>Indicates the target maximum data size for each
+    ///         column in a chunk to be used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.CHUNK_MAX_MEMORY">CHUNK_MAX_MEMORY</see>:
+    ///         </term>
+    ///         <description>Indicates the target maximum data size for all
+    ///         columns in a chunk to be used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.CHUNK_SIZE">CHUNK_SIZE</see>:
+    ///         </term>
+    ///         <description>Indicates the number of records per chunk to be
+    ///         used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.COMPRESSION_CODEC">COMPRESSION_CODEC</see>:
+    ///         </term>
+    ///         <description>The default <a
+    ///         href="../../../concepts/column_compression/"
+    ///         target="_top">compression codec</a> for this table's columns.
     ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.NO_ERROR_IF_EXISTS">NO_ERROR_IF_EXISTS</see>:
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.FOREIGN_KEYS">FOREIGN_KEYS</see>:
+    ///         </term>
+    ///         <description>Semicolon-separated list of <a
+    ///         href="../../../concepts/tables/#foreign-keys"
+    ///         target="_top">foreign keys</a>, of the format
+    ///         '(source_column_name [, ...]) references
+    ///         target_table_name(primary_key_column_name [, ...]) [as
+    ///         foreign_key_name]'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.FOREIGN_SHARD_KEY">FOREIGN_SHARD_KEY</see>:
+    ///         </term>
+    ///         <description>Foreign shard key of the format 'source_column
+    ///         references shard_by_column from
+    ///         target_table(primary_key_column)'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.IS_AUTOMATIC_PARTITION">IS_AUTOMATIC_PARTITION</see>:
     ///         </term>
     ///         <description>If <see
     ///         cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>,
-    ///         prevents an error from occurring if the table already exists
-    ///         and is of the given type.  If a table with the same name but a
-    ///         different type exists, it is still an error.
+    ///         a new partition will be created for values which don't fall
+    ///         into an existing partition.  Currently, only supported for <a
+    ///         href="../../../concepts/tables/#partitioning-by-list"
+    ///         target="_top">list partitions</a>.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -24915,22 +25301,86 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.FOREIGN_KEYS">FOREIGN_KEYS</see>:
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.IS_RESULT_TABLE">IS_RESULT_TABLE</see>:
     ///         </term>
-    ///         <description>Semicolon-separated list of <a
-    ///         href="../../../concepts/tables/#foreign-keys"
-    ///         target="_top">foreign keys</a>, of the format
-    ///         '(source_column_name [, ...]) references
-    ///         target_table_name(primary_key_column_name [, ...]) [as
-    ///         foreign_key_name]'.</description>
+    ///         <description>Indicates whether the table is a <a
+    ///         href="../../../concepts/tables_memory_only/"
+    ///         target="_top">memory-only table</a>. A result table cannot
+    ///         contain columns with text_search <a
+    ///         href="../../../concepts/types/#data-handling"
+    ///         target="_top">data-handling</a>, and it will not be retained if
+    ///         the server is restarted.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.FOREIGN_SHARD_KEY">FOREIGN_SHARD_KEY</see>:
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.NO_ERROR_IF_EXISTS">NO_ERROR_IF_EXISTS</see>:
     ///         </term>
-    ///         <description>Foreign shard key of the format 'source_column
-    ///         references shard_by_column from
-    ///         target_table(primary_key_column)'.</description>
+    ///         <description>If <see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>,
+    ///         prevents an error from occurring if the table already exists
+    ///         and is of the given type.  If a table with the same name but a
+    ///         different type exists, it is still an error.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>:
+    ///         </term>
+    ///         <description>Comma-separated list of partition definitions,
+    ///         whose format depends on the choice of <see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_TYPE">PARTITION_TYPE</see>.
+    ///         See <a href="../../../concepts/tables/#partitioning-by-range"
+    ///         target="_top">range partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-interval"
+    ///         target="_top">interval partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-list"
+    ///         target="_top">list partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-hash"
+    ///         target="_top">hash partitioning</a>, or <a
+    ///         href="../../../concepts/tables/#partitioning-by-series"
+    ///         target="_top">series partitioning</a> for example formats.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_KEYS">PARTITION_KEYS</see>:
+    ///         </term>
+    ///         <description>Comma-separated list of partition keys, which are
+    ///         the columns or column expressions by which records will be
+    ///         assigned to partitions defined by <see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -24984,59 +25434,11 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_KEYS">PARTITION_KEYS</see>:
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.STRATEGY_DEFINITION">STRATEGY_DEFINITION</see>:
     ///         </term>
-    ///         <description>Comma-separated list of partition keys, which are
-    ///         the columns or column expressions by which records will be
-    ///         assigned to partitions defined by <see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>:
-    ///         </term>
-    ///         <description>Comma-separated list of partition definitions,
-    ///         whose format depends on the choice of <see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_TYPE">PARTITION_TYPE</see>.
-    ///         See <a href="../../../concepts/tables/#partitioning-by-range"
-    ///         target="_top">range partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-interval"
-    ///         target="_top">interval partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-list"
-    ///         target="_top">list partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-hash"
-    ///         target="_top">hash partitioning</a>, or <a
-    ///         href="../../../concepts/tables/#partitioning-by-series"
-    ///         target="_top">series partitioning</a> for example formats.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.IS_AUTOMATIC_PARTITION">IS_AUTOMATIC_PARTITION</see>:
-    ///         </term>
-    ///         <description>If <see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>,
-    ///         a new partition will be created for values which don't fall
-    ///         into an existing partition.  Currently, only supported for <a
-    ///         href="../../../concepts/tables/#partitioning-by-list"
-    ///         target="_top">list partitions</a>.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>.
-    ///         </description>
+    ///         <description>The <a
+    ///         href="../../../rm/concepts/#tier-strategies" target="_top">tier
+    ///         strategy</a> for the table and its columns.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -25048,68 +25450,10 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.CHUNK_SIZE">CHUNK_SIZE</see>:
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.TYPE_ID">TYPE_ID</see>:
     ///         </term>
-    ///         <description>Indicates the number of records per chunk to be
-    ///         used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.CHUNK_COLUMN_MAX_MEMORY">CHUNK_COLUMN_MAX_MEMORY</see>:
-    ///         </term>
-    ///         <description>Indicates the target maximum data size for each
-    ///         column in a chunk to be used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.CHUNK_MAX_MEMORY">CHUNK_MAX_MEMORY</see>:
-    ///         </term>
-    ///         <description>Indicates the target maximum data size for all
-    ///         columns in a chunk to be used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.IS_RESULT_TABLE">IS_RESULT_TABLE</see>:
-    ///         </term>
-    ///         <description>Indicates whether the table is a <a
-    ///         href="../../../concepts/tables_memory_only/"
-    ///         target="_top">memory-only table</a>. A result table cannot
-    ///         contain columns with text_search <a
-    ///         href="../../../concepts/types/#data-handling"
-    ///         target="_top">data-handling</a>, and it will not be retained if
-    ///         the server is restarted.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.STRATEGY_DEFINITION">STRATEGY_DEFINITION</see>:
-    ///         </term>
-    ///         <description>The <a
-    ///         href="../../../rm/concepts/#tier-strategies" target="_top">tier
-    ///         strategy</a> for the table and its columns.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.COMPRESSION_CODEC">COMPRESSION_CODEC</see>:
-    ///         </term>
-    ///         <description>The default <a
-    ///         href="../../../concepts/column_compression/"
-    ///         target="_top">compression codec</a> for this table's columns.
+    ///         <description>ID of a currently registered <a
+    ///         href="../../../concepts/types/" target="_top">type</a>.
     ///         </description>
     ///     </item>
     /// </list>
@@ -25118,16 +25462,33 @@ public partial class Kinetica
     /// <list type="bullet">
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.BAD_RECORD_TABLE_NAME">BAD_RECORD_TABLE_NAME</see>:
+    ///         cref="CreateTableExternalRequest.Options.AVRO_SCHEMA">AVRO_SCHEMA</see>:
     ///         </term>
-    ///         <description>Name of a table to which records that were
-    ///         rejected are written. The bad-record-table has the following
-    ///         columns: line_number (long), line_rejected (string),
-    ///         error_message (string).  When <see
-    ///         cref="CreateTableExternalRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>
-    ///         is <see
-    ///         cref="CreateTableExternalRequest.Options.ABORT">ABORT</see>,
-    ///         bad records table is not populated.</description>
+    ///         <description>String representing the Avro schema, for data that
+    ///         includes only records (i.e. does not embed its own schema).
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.AVRO_SCHEMA_NO_INFERENCE">AVRO_SCHEMA_NO_INFERENCE</see>:
+    ///         </term>
+    ///         <description>Create table solely from the Avro schema
+    ///         definition, when <see
+    ///         cref="CreateTableExternalRequest.Options.AVRO_SCHEMA">AVRO_SCHEMA</see>
+    ///         exists; do not infer from data.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list></description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -25148,6 +25509,19 @@ public partial class Kinetica
     ///         and total size of the table per rank is limited to <see
     ///         cref="CreateTableExternalRequest.Options.BAD_RECORD_TABLE_LIMIT">BAD_RECORD_TABLE_LIMIT</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.BAD_RECORD_TABLE_NAME">BAD_RECORD_TABLE_NAME</see>:
+    ///         </term>
+    ///         <description>Name of a table to which records that were
+    ///         rejected are written. The bad-record-table has the following
+    ///         columns: line_number (long), line_rejected (string),
+    ///         error_message (string).  When <see
+    ///         cref="CreateTableExternalRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>
+    ///         is <see
+    ///         cref="CreateTableExternalRequest.Options.ABORT">ABORT</see>,
+    ///         bad records table is not populated.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -25178,29 +25552,50 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>:
     ///         </term>
-    ///         <description>Specifies a comma-delimited list of columns from
-    ///         the source data to load.  If more than one file is being
-    ///         loaded, this list applies to all files.
-    ///         Column numbers can be specified discretely or as a range.  For
-    ///         example, a value of '5,7,1..3' will insert values from the
-    ///         fifth column in the source data into the first column in the
-    ///         target table, from the seventh column in the source data into
-    ///         the second column in the target table, and from the first
-    ///         through third columns in the source data into the third through
-    ///         fifth columns in the target table.
-    ///         If the source data contains a header, column names matching the
-    ///         file header names may be provided instead of column numbers.
-    ///         If the target table doesn't exist, the table will be created
-    ///         with the columns in this order.  If the target table does exist
-    ///         with columns in a different order than the source data, this
-    ///         list can be used to match the order of the target table.  For
-    ///         example, a value of 'C, B, A' will create a three column table
-    ///         with column C, followed by column B, followed by column A; or
-    ///         will insert those fields in that order into a table created
-    ///         with columns in that order.  If the target table exists, the
-    ///         column names must match the source data field names for a
-    ///         name-mapping to be successful.
+    ///         <description>Specifies a comma-delimited list of source-data
+    ///         columns that supply the target table's columns. If more than
+    ///         one file is being loaded, this list applies to all files.
     ///         Mutually exclusive with <see
+    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>.
+    ///         This list is a positional mapping onto the target table rather
+    ///         than a filter: the i-th entry identifies the source column that
+    ///         feeds the i-th column of the target table.
+    ///         Entries may be column numbers, column names, or empty.
+    ///         Column numbers are 1-based, specified discretely or as a range.
+    ///         For example, '5,7,,1..3' inserts the fifth source column into
+    ///         the first target column, the seventh into the second, null into
+    ///         the third, and the first through third into the fourth through
+    ///         sixth. A range may descend ('3..1') to reverse that group's
+    ///         order.  Zero is not a valid column number. Numbers are
+    ///         supported only for delimited-text and Avro sources.
+    ///         Column names are strings, matching the source-data field names
+    ///         -- either the file's header names or the names supplied by <see
+    ///         cref="CreateTableExternalRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>.
+    ///         Requires that the source data have column names. Names are
+    ///         matched case-sensitively, and a name not present in the source
+    ///         will fail.
+    ///         An empty entry, acting as a placeholder meaning that no source
+    ///         column feeds the corresponding target column.
+    ///         Numbers and names cannot be mixed: a single non-numeric entry
+    ///         causes the entire list to be interpreted as names.
+    ///         If the external table has no column definition, it is created
+    ///         with these columns in this order, and the list may name any
+    ///         subset of the source columns.
+    ///         If the external table has a column definition, the number of
+    ///         entries must equal the table's column count. Use empty entries
+    ///         to pad the list to the table's width. Because the mapping is
+    ///         positional, this option can also reorder source columns into
+    ///         the table's column order -- for example 'C, B, A' for an
+    ///         external table whose columns are C, B, A.
+    ///         Note: specifying <see
+    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
+    ///         disables server-side population of target columns that no
+    ///         source column feeds. Such columns receive NULL instead of their
+    ///         default value, 'init_with_now', or 'init_with_uuid' value; if
+    ///         the column is non-nullable, the record is rejected. To have
+    ///         unfed target columns take their defaults, omit <see
+    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
+    ///         and rely on name-based matching, optionally with <see
     ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>.
     ///         </description>
     ///     </item>
@@ -25208,46 +25603,118 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>:
     ///         </term>
-    ///         <description>Specifies a comma-delimited list of columns from
-    ///         the source data to skip.  Mutually exclusive with <see
+    ///         <description>Specifies a comma-delimited list of source-data
+    ///         columns to exclude from the load. If more than one file is
+    ///         being loaded, this list applies to all files.
+    ///         Mutually exclusive with <see
     ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>.
-    ///         </description>
+    ///         Entries may be column names matching the source-data field
+    ///         names (the file's header names, or the names supplied by <see
+    ///         cref="CreateTableExternalRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>,
+    ///         matched case-sensitively), or 1-based column numbers. Numbers
+    ///         are supported only for delimited-text sources. Name-based
+    ///         entries require the source data to have column names.
+    ///         If the external table has no column definition, the
+    ///         non-excluded source columns define the external table's
+    ///         columns, in source-data order.
+    ///         If the external table has a column definition, the non-excluded
+    ///         source columns are matched to its columns by name,
+    ///         case-insensitively — unlike <see
+    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>,
+    ///         this option does not change how that matching is done. The
+    ///         order and number of source columns therefore need not
+    ///         correspond to the external table's columns, and source columns
+    ///         matching none of them need not be listed; they are ignored.
+    ///         Excluding a source column that corresponds to a target table
+    ///         column causes that target column to be populated from its
+    ///         default value, 'init_with_*' property, or null.  This makes
+    ///         <see
+    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>
+    ///         the means of preferring a target column's default over a value
+    ///         present in the source data.
+    ///         If the external table has a column definition and the source
+    ///         data has no column names (no header row and no <see
+    ///         cref="CreateTableExternalRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>),
+    ///         the non-excluded source columns are matched to its columns by
+    ///         position rather than by name; the source column count must then
+    ///         equal the external table's column count plus the number of
+    ///         columns skipped.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="CreateTableExternalRequest.Options.COMPRESSION_TYPE">COMPRESSION_TYPE</see>:
     ///         </term>
-    ///         <description>Source data compression type.
+    ///         <description>Source data compression type: which files are
+    ///         checked for compression. A checked file compressed as gzip,
+    ///         bzip2, zstd or lz4 is recognized by its format and
+    ///         decompressed; other files are read as is, so a load can mix
+    ///         compressed and uncompressed files. Compressed data that is
+    ///         corrupt or truncated fails the load. Only delimited_text and
+    ///         json files are decompressed; other file types accept only auto
+    ///         and none, and are read as is.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
     ///                 <term><see
     ///                 cref="CreateTableExternalRequest.Options.NONE">NONE</see>:
     ///                 </term>
-    ///                 <description>No compression.</description>
+    ///                 <description>No decompression: files are read as is.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="CreateTableExternalRequest.Options.AUTO">AUTO</see>:
     ///                 </term>
-    ///                 <description>Auto detect compression type.
-    ///                 </description>
+    ///                 <description>Decompress files whose names end in .gz,
+    ///                 .bz2, .zst or .lz4.</description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="CreateTableExternalRequest.Options.GZIP">GZIP</see>:
     ///                 </term>
-    ///                 <description>gzip file compression.</description>
+    ///                 <description>Check every file, whatever its name. Named
+    ///                 for gzip, but any supported format is decompressed.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="CreateTableExternalRequest.Options.BZIP2">BZIP2</see>:
     ///                 </term>
-    ///                 <description>bzip2 file compression.</description>
+    ///                 <description>Check every file, whatever its name. Named
+    ///                 for bzip2, but any supported format is decompressed.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.Options.ZSTD">ZSTD</see>:
+    ///                 </term>
+    ///                 <description>Check every file, whatever its name. Named
+    ///                 for zstd, but any supported format is decompressed.
+    ///                 </description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
     ///         cref="CreateTableExternalRequest.Options.AUTO">AUTO</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.DATALAKE_CATALOG">DATALAKE_CATALOG</see>:
+    ///         </term>
+    ///         <description>Name of an existing datalake(iceberg) catalog used
+    ///         in loading files.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.DATALAKE_PATH">DATALAKE_PATH</see>:
+    ///         </term>
+    ///         <description>Path of datalake(iceberg) object.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.DATALAKE_SNAPSHOT">DATALAKE_SNAPSHOT</see>:
+    ///         </term>
+    ///         <description>Snapshot ID of datalake(iceberg) object.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -25292,22 +25759,30 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.DATALAKE_CATALOG">DATALAKE_CATALOG</see>:
+    ///         cref="CreateTableExternalRequest.Options.ENABLE_INPLACE_UPDATES">ENABLE_INPLACE_UPDATES</see>:
     ///         </term>
-    ///         <description>Name of an existing datalake(iceberg) catalog used
-    ///         in loading files.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.DATALAKE_PATH">DATALAKE_PATH</see>:
-    ///         </term>
-    ///         <description>Path of datalake(iceberg) object.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.DATALAKE_SNAPSHOT">DATALAKE_SNAPSHOT</see>:
-    ///         </term>
-    ///         <description>Snapshot ID of datalake(iceberg) object.
+    ///         <description>Applies only when upserting (when
+    ///         update_on_existing_pk is true). If set to true (the default),
+    ///         an existing record matched by primary key is modified in place.
+    ///         If set to false, the matched record is updated by deleting it
+    ///         and inserting a replacement (delete and insert), which prevents
+    ///         the change from being reflected in dependent materialized views
+    ///         until they are refreshed.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="CreateTableExternalRequest.Options.TRUE">TRUE</see>.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -25337,7 +25812,9 @@ public partial class Kinetica
     ///                 <term><see
     ///                 cref="CreateTableExternalRequest.Options.IGNORE_BAD_RECORDS">IGNORE_BAD_RECORDS</see>:
     ///                 </term>
-    ///                 <description>Alias for skip.</description>
+    ///                 <description>Deprecated. Alias for <see
+    ///                 cref="CreateTableExternalRequest.Options.SKIP">SKIP</see>.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
@@ -25712,6 +26189,13 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE">MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE</see>:
+    ///         </term>
+    ///         <description>Max records to skip due to schema related errors,
+    ///         before failing.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="CreateTableExternalRequest.Options.MAX_RECORDS_TO_LOAD">MAX_RECORDS_TO_LOAD</see>:
     ///         </term>
     ///         <description>Limit the number of records to load in this
@@ -25727,28 +26211,54 @@ public partial class Kinetica
     ///         cref="CreateTableExternalRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>:
     ///         </term>
     ///         <description>Specifies a comma-delimited list of column names
-    ///         to be used as the source-data column names.  If the file has a
-    ///         header row (i.e., <see
+    ///         to be used as the source-data column names. Supported for
+    ///         delimited-text sources only.
+    ///         The i-th name in this list applies to the i-th column in the
+    ///         file. If the file has a header row (i.e., <see
     ///         cref="CreateTableExternalRequest.Options.TEXT_HAS_HEADER">TEXT_HAS_HEADER</see>
     ///         is <see
     ///         cref="CreateTableExternalRequest.Options.TRUE">TRUE</see>),
-    ///         these names override the file's header names.  If the file has
-    ///         no header row, these names are used as the source-data column
-    ///         names. Either way, the i-th name in this list applies to the
-    ///         i-th column in the file, enabling name-based matching against
-    ///         the target table's columns (and use with <see
+    ///         these names override the file's header names. If the file has
+    ///         no header row, these names become the source-data column names.
+    ///         Naming the source columns enables name-based matching against
+    ///         the target table's columns, and permits name-based <see
     ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
     ///         / <see
-    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>).
-    ///         </description>
+    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>,
+    ///         which otherwise require a header row.
+    ///         Note: for a source with no header row, supplying this option
+    ///         changes how source columns are matched to target columns --
+    ///         from positional matching to matching by name. Target columns
+    ///         with no matching source column are then populated from their
+    ///         defaults or null rather than being filled positionally.
+    ///         The list is not validated against the file's actual column
+    ///         count. If it is shorter, the trailing source columns are left
+    ///         unnamed.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="CreateTableExternalRequest.Options.NUM_TASKS_PER_RANK">NUM_TASKS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of tasks for reading file per rank. Default
-    ///         will be system configuration parameter,
-    ///         external_file_reader_num_tasks.</description>
+    ///         will be system configuration parameter, <a
+    ///         href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -25803,6 +26313,37 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY">REMOTE_QUERY</see>:
+    ///         </term>
+    ///         <description>Remote SQL query from which data will be sourced.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_FILTER_COLUMN">REMOTE_QUERY_FILTER_COLUMN</see>:
+    ///         </term>
+    ///         <description>Name of column to be used for splitting <see
+    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY">REMOTE_QUERY</see>
+    ///         into multiple sub-queries using the data distribution of given
+    ///         column.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_INCREASING_COLUMN">REMOTE_QUERY_INCREASING_COLUMN</see>:
+    ///         </term>
+    ///         <description>Column on subscribed remote query result that will
+    ///         increase for new records (e.g., TIMESTAMP).</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_PARTITION_COLUMN">REMOTE_QUERY_PARTITION_COLUMN</see>:
+    ///         </term>
+    ///         <description>Alias name for <see
+    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_FILTER_COLUMN">REMOTE_QUERY_FILTER_COLUMN</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="CreateTableExternalRequest.Options.SCHEMA_REGISTRY_CONNECTION_RETRIES">SCHEMA_REGISTRY_CONNECTION_RETRIES</see>:
     ///         </term>
     ///         <description>Confluent Schema registry connection timeout (in
@@ -25820,13 +26361,6 @@ public partial class Kinetica
     ///         cref="CreateTableExternalRequest.Options.SCHEMA_REGISTRY_MAX_CONSECUTIVE_CONNECTION_FAILURES">SCHEMA_REGISTRY_MAX_CONSECUTIVE_CONNECTION_FAILURES</see>:
     ///         </term>
     ///         <description>Max records to skip due to SR connection failures,
-    ///         before failing.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE">MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE</see>:
-    ///         </term>
-    ///         <description>Max records to skip due to schema related errors,
     ///         before failing.</description>
     ///     </item>
     ///     <item>
@@ -26166,65 +26700,6 @@ public partial class Kinetica
     ///         </list>
     ///         The default value is <see
     ///         cref="CreateTableExternalRequest.Options.SPEED">SPEED</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY">REMOTE_QUERY</see>:
-    ///         </term>
-    ///         <description>Remote SQL query from which data will be sourced.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_FILTER_COLUMN">REMOTE_QUERY_FILTER_COLUMN</see>:
-    ///         </term>
-    ///         <description>Name of column to be used for splitting <see
-    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY">REMOTE_QUERY</see>
-    ///         into multiple sub-queries using the data distribution of given
-    ///         column.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_INCREASING_COLUMN">REMOTE_QUERY_INCREASING_COLUMN</see>:
-    ///         </term>
-    ///         <description>Column on subscribed remote query result that will
-    ///         increase for new records (e.g., TIMESTAMP).</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_PARTITION_COLUMN">REMOTE_QUERY_PARTITION_COLUMN</see>:
-    ///         </term>
-    ///         <description>Alias name for <see
-    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_FILTER_COLUMN">REMOTE_QUERY_FILTER_COLUMN</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.ENABLE_INPLACE_UPDATES">ENABLE_INPLACE_UPDATES</see>:
-    ///         </term>
-    ///         <description>Applies only when upserting (when
-    ///         update_on_existing_pk is true). If set to true (the default),
-    ///         an existing record matched by primary key is modified in place.
-    ///         If set to false, the matched record is updated by deleting it
-    ///         and inserting a replacement (delete and insert), which prevents
-    ///         the change from being reflected in dependent materialized views
-    ///         until they are refreshed.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="CreateTableExternalRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="CreateTableExternalRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="CreateTableExternalRequest.Options.TRUE">TRUE</see>.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -26339,21 +26814,63 @@ public partial class Kinetica
     /// <list type="bullet">
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.TYPE_ID">TYPE_ID</see>:
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.CHUNK_COLUMN_MAX_MEMORY">CHUNK_COLUMN_MAX_MEMORY</see>:
     ///         </term>
-    ///         <description>ID of a currently registered <a
-    ///         href="../../../concepts/types/" target="_top">type</a>.
+    ///         <description>Indicates the target maximum data size for each
+    ///         column in a chunk to be used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.CHUNK_MAX_MEMORY">CHUNK_MAX_MEMORY</see>:
+    ///         </term>
+    ///         <description>Indicates the target maximum data size for all
+    ///         columns in a chunk to be used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.CHUNK_SIZE">CHUNK_SIZE</see>:
+    ///         </term>
+    ///         <description>Indicates the number of records per chunk to be
+    ///         used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.COMPRESSION_CODEC">COMPRESSION_CODEC</see>:
+    ///         </term>
+    ///         <description>The default <a
+    ///         href="../../../concepts/column_compression/"
+    ///         target="_top">compression codec</a> for this table's columns.
     ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.NO_ERROR_IF_EXISTS">NO_ERROR_IF_EXISTS</see>:
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.FOREIGN_KEYS">FOREIGN_KEYS</see>:
+    ///         </term>
+    ///         <description>Semicolon-separated list of <a
+    ///         href="../../../concepts/tables/#foreign-keys"
+    ///         target="_top">foreign keys</a>, of the format
+    ///         '(source_column_name [, ...]) references
+    ///         target_table_name(primary_key_column_name [, ...]) [as
+    ///         foreign_key_name]'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.FOREIGN_SHARD_KEY">FOREIGN_SHARD_KEY</see>:
+    ///         </term>
+    ///         <description>Foreign shard key of the format 'source_column
+    ///         references shard_by_column from
+    ///         target_table(primary_key_column)'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.IS_AUTOMATIC_PARTITION">IS_AUTOMATIC_PARTITION</see>:
     ///         </term>
     ///         <description>If <see
     ///         cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>,
-    ///         prevents an error from occurring if the table already exists
-    ///         and is of the given type.  If a table with the same name but a
-    ///         different type exists, it is still an error.
+    ///         a new partition will be created for values which don't fall
+    ///         into an existing partition.  Currently, only supported for <a
+    ///         href="../../../concepts/tables/#partitioning-by-list"
+    ///         target="_top">list partitions</a>.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -26413,22 +26930,86 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.FOREIGN_KEYS">FOREIGN_KEYS</see>:
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.IS_RESULT_TABLE">IS_RESULT_TABLE</see>:
     ///         </term>
-    ///         <description>Semicolon-separated list of <a
-    ///         href="../../../concepts/tables/#foreign-keys"
-    ///         target="_top">foreign keys</a>, of the format
-    ///         '(source_column_name [, ...]) references
-    ///         target_table_name(primary_key_column_name [, ...]) [as
-    ///         foreign_key_name]'.</description>
+    ///         <description>Indicates whether the table is a <a
+    ///         href="../../../concepts/tables_memory_only/"
+    ///         target="_top">memory-only table</a>. A result table cannot
+    ///         contain columns with text_search <a
+    ///         href="../../../concepts/types/#data-handling"
+    ///         target="_top">data-handling</a>, and it will not be retained if
+    ///         the server is restarted.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.FOREIGN_SHARD_KEY">FOREIGN_SHARD_KEY</see>:
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.NO_ERROR_IF_EXISTS">NO_ERROR_IF_EXISTS</see>:
     ///         </term>
-    ///         <description>Foreign shard key of the format 'source_column
-    ///         references shard_by_column from
-    ///         target_table(primary_key_column)'.</description>
+    ///         <description>If <see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>,
+    ///         prevents an error from occurring if the table already exists
+    ///         and is of the given type.  If a table with the same name but a
+    ///         different type exists, it is still an error.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>:
+    ///         </term>
+    ///         <description>Comma-separated list of partition definitions,
+    ///         whose format depends on the choice of <see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_TYPE">PARTITION_TYPE</see>.
+    ///         See <a href="../../../concepts/tables/#partitioning-by-range"
+    ///         target="_top">range partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-interval"
+    ///         target="_top">interval partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-list"
+    ///         target="_top">list partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-hash"
+    ///         target="_top">hash partitioning</a>, or <a
+    ///         href="../../../concepts/tables/#partitioning-by-series"
+    ///         target="_top">series partitioning</a> for example formats.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_KEYS">PARTITION_KEYS</see>:
+    ///         </term>
+    ///         <description>Comma-separated list of partition keys, which are
+    ///         the columns or column expressions by which records will be
+    ///         assigned to partitions defined by <see
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -26482,59 +27063,11 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_KEYS">PARTITION_KEYS</see>:
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.STRATEGY_DEFINITION">STRATEGY_DEFINITION</see>:
     ///         </term>
-    ///         <description>Comma-separated list of partition keys, which are
-    ///         the columns or column expressions by which records will be
-    ///         assigned to partitions defined by <see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>:
-    ///         </term>
-    ///         <description>Comma-separated list of partition definitions,
-    ///         whose format depends on the choice of <see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.PARTITION_TYPE">PARTITION_TYPE</see>.
-    ///         See <a href="../../../concepts/tables/#partitioning-by-range"
-    ///         target="_top">range partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-interval"
-    ///         target="_top">interval partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-list"
-    ///         target="_top">list partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-hash"
-    ///         target="_top">hash partitioning</a>, or <a
-    ///         href="../../../concepts/tables/#partitioning-by-series"
-    ///         target="_top">series partitioning</a> for example formats.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.IS_AUTOMATIC_PARTITION">IS_AUTOMATIC_PARTITION</see>:
-    ///         </term>
-    ///         <description>If <see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>,
-    ///         a new partition will be created for values which don't fall
-    ///         into an existing partition.  Currently, only supported for <a
-    ///         href="../../../concepts/tables/#partitioning-by-list"
-    ///         target="_top">list partitions</a>.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>.
-    ///         </description>
+    ///         <description>The <a
+    ///         href="../../../rm/concepts/#tier-strategies" target="_top">tier
+    ///         strategy</a> for the table and its columns.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -26546,68 +27079,10 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.CHUNK_SIZE">CHUNK_SIZE</see>:
+    ///         cref="CreateTableExternalRequest.CreateTableOptions.TYPE_ID">TYPE_ID</see>:
     ///         </term>
-    ///         <description>Indicates the number of records per chunk to be
-    ///         used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.CHUNK_COLUMN_MAX_MEMORY">CHUNK_COLUMN_MAX_MEMORY</see>:
-    ///         </term>
-    ///         <description>Indicates the target maximum data size for each
-    ///         column in a chunk to be used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.CHUNK_MAX_MEMORY">CHUNK_MAX_MEMORY</see>:
-    ///         </term>
-    ///         <description>Indicates the target maximum data size for all
-    ///         columns in a chunk to be used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.IS_RESULT_TABLE">IS_RESULT_TABLE</see>:
-    ///         </term>
-    ///         <description>Indicates whether the table is a <a
-    ///         href="../../../concepts/tables_memory_only/"
-    ///         target="_top">memory-only table</a>. A result table cannot
-    ///         contain columns with text_search <a
-    ///         href="../../../concepts/types/#data-handling"
-    ///         target="_top">data-handling</a>, and it will not be retained if
-    ///         the server is restarted.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="CreateTableExternalRequest.CreateTableOptions.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.FALSE">FALSE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.STRATEGY_DEFINITION">STRATEGY_DEFINITION</see>:
-    ///         </term>
-    ///         <description>The <a
-    ///         href="../../../rm/concepts/#tier-strategies" target="_top">tier
-    ///         strategy</a> for the table and its columns.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.CreateTableOptions.COMPRESSION_CODEC">COMPRESSION_CODEC</see>:
-    ///         </term>
-    ///         <description>The default <a
-    ///         href="../../../concepts/column_compression/"
-    ///         target="_top">compression codec</a> for this table's columns.
+    ///         <description>ID of a currently registered <a
+    ///         href="../../../concepts/types/" target="_top">type</a>.
     ///         </description>
     ///     </item>
     /// </list>
@@ -26616,16 +27091,33 @@ public partial class Kinetica
     /// <list type="bullet">
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.BAD_RECORD_TABLE_NAME">BAD_RECORD_TABLE_NAME</see>:
+    ///         cref="CreateTableExternalRequest.Options.AVRO_SCHEMA">AVRO_SCHEMA</see>:
     ///         </term>
-    ///         <description>Name of a table to which records that were
-    ///         rejected are written. The bad-record-table has the following
-    ///         columns: line_number (long), line_rejected (string),
-    ///         error_message (string).  When <see
-    ///         cref="CreateTableExternalRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>
-    ///         is <see
-    ///         cref="CreateTableExternalRequest.Options.ABORT">ABORT</see>,
-    ///         bad records table is not populated.</description>
+    ///         <description>String representing the Avro schema, for data that
+    ///         includes only records (i.e. does not embed its own schema).
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.AVRO_SCHEMA_NO_INFERENCE">AVRO_SCHEMA_NO_INFERENCE</see>:
+    ///         </term>
+    ///         <description>Create table solely from the Avro schema
+    ///         definition, when <see
+    ///         cref="CreateTableExternalRequest.Options.AVRO_SCHEMA">AVRO_SCHEMA</see>
+    ///         exists; do not infer from data.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list></description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -26646,6 +27138,19 @@ public partial class Kinetica
     ///         and total size of the table per rank is limited to <see
     ///         cref="CreateTableExternalRequest.Options.BAD_RECORD_TABLE_LIMIT">BAD_RECORD_TABLE_LIMIT</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.BAD_RECORD_TABLE_NAME">BAD_RECORD_TABLE_NAME</see>:
+    ///         </term>
+    ///         <description>Name of a table to which records that were
+    ///         rejected are written. The bad-record-table has the following
+    ///         columns: line_number (long), line_rejected (string),
+    ///         error_message (string).  When <see
+    ///         cref="CreateTableExternalRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>
+    ///         is <see
+    ///         cref="CreateTableExternalRequest.Options.ABORT">ABORT</see>,
+    ///         bad records table is not populated.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -26676,29 +27181,50 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>:
     ///         </term>
-    ///         <description>Specifies a comma-delimited list of columns from
-    ///         the source data to load.  If more than one file is being
-    ///         loaded, this list applies to all files.
-    ///         Column numbers can be specified discretely or as a range.  For
-    ///         example, a value of '5,7,1..3' will insert values from the
-    ///         fifth column in the source data into the first column in the
-    ///         target table, from the seventh column in the source data into
-    ///         the second column in the target table, and from the first
-    ///         through third columns in the source data into the third through
-    ///         fifth columns in the target table.
-    ///         If the source data contains a header, column names matching the
-    ///         file header names may be provided instead of column numbers.
-    ///         If the target table doesn't exist, the table will be created
-    ///         with the columns in this order.  If the target table does exist
-    ///         with columns in a different order than the source data, this
-    ///         list can be used to match the order of the target table.  For
-    ///         example, a value of 'C, B, A' will create a three column table
-    ///         with column C, followed by column B, followed by column A; or
-    ///         will insert those fields in that order into a table created
-    ///         with columns in that order.  If the target table exists, the
-    ///         column names must match the source data field names for a
-    ///         name-mapping to be successful.
+    ///         <description>Specifies a comma-delimited list of source-data
+    ///         columns that supply the target table's columns. If more than
+    ///         one file is being loaded, this list applies to all files.
     ///         Mutually exclusive with <see
+    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>.
+    ///         This list is a positional mapping onto the target table rather
+    ///         than a filter: the i-th entry identifies the source column that
+    ///         feeds the i-th column of the target table.
+    ///         Entries may be column numbers, column names, or empty.
+    ///         Column numbers are 1-based, specified discretely or as a range.
+    ///         For example, '5,7,,1..3' inserts the fifth source column into
+    ///         the first target column, the seventh into the second, null into
+    ///         the third, and the first through third into the fourth through
+    ///         sixth. A range may descend ('3..1') to reverse that group's
+    ///         order.  Zero is not a valid column number. Numbers are
+    ///         supported only for delimited-text and Avro sources.
+    ///         Column names are strings, matching the source-data field names
+    ///         -- either the file's header names or the names supplied by <see
+    ///         cref="CreateTableExternalRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>.
+    ///         Requires that the source data have column names. Names are
+    ///         matched case-sensitively, and a name not present in the source
+    ///         will fail.
+    ///         An empty entry, acting as a placeholder meaning that no source
+    ///         column feeds the corresponding target column.
+    ///         Numbers and names cannot be mixed: a single non-numeric entry
+    ///         causes the entire list to be interpreted as names.
+    ///         If the external table has no column definition, it is created
+    ///         with these columns in this order, and the list may name any
+    ///         subset of the source columns.
+    ///         If the external table has a column definition, the number of
+    ///         entries must equal the table's column count. Use empty entries
+    ///         to pad the list to the table's width. Because the mapping is
+    ///         positional, this option can also reorder source columns into
+    ///         the table's column order -- for example 'C, B, A' for an
+    ///         external table whose columns are C, B, A.
+    ///         Note: specifying <see
+    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
+    ///         disables server-side population of target columns that no
+    ///         source column feeds. Such columns receive NULL instead of their
+    ///         default value, 'init_with_now', or 'init_with_uuid' value; if
+    ///         the column is non-nullable, the record is rejected. To have
+    ///         unfed target columns take their defaults, omit <see
+    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
+    ///         and rely on name-based matching, optionally with <see
     ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>.
     ///         </description>
     ///     </item>
@@ -26706,46 +27232,118 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>:
     ///         </term>
-    ///         <description>Specifies a comma-delimited list of columns from
-    ///         the source data to skip.  Mutually exclusive with <see
+    ///         <description>Specifies a comma-delimited list of source-data
+    ///         columns to exclude from the load. If more than one file is
+    ///         being loaded, this list applies to all files.
+    ///         Mutually exclusive with <see
     ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>.
-    ///         </description>
+    ///         Entries may be column names matching the source-data field
+    ///         names (the file's header names, or the names supplied by <see
+    ///         cref="CreateTableExternalRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>,
+    ///         matched case-sensitively), or 1-based column numbers. Numbers
+    ///         are supported only for delimited-text sources. Name-based
+    ///         entries require the source data to have column names.
+    ///         If the external table has no column definition, the
+    ///         non-excluded source columns define the external table's
+    ///         columns, in source-data order.
+    ///         If the external table has a column definition, the non-excluded
+    ///         source columns are matched to its columns by name,
+    ///         case-insensitively — unlike <see
+    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>,
+    ///         this option does not change how that matching is done. The
+    ///         order and number of source columns therefore need not
+    ///         correspond to the external table's columns, and source columns
+    ///         matching none of them need not be listed; they are ignored.
+    ///         Excluding a source column that corresponds to a target table
+    ///         column causes that target column to be populated from its
+    ///         default value, 'init_with_*' property, or null.  This makes
+    ///         <see
+    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>
+    ///         the means of preferring a target column's default over a value
+    ///         present in the source data.
+    ///         If the external table has a column definition and the source
+    ///         data has no column names (no header row and no <see
+    ///         cref="CreateTableExternalRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>),
+    ///         the non-excluded source columns are matched to its columns by
+    ///         position rather than by name; the source column count must then
+    ///         equal the external table's column count plus the number of
+    ///         columns skipped.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="CreateTableExternalRequest.Options.COMPRESSION_TYPE">COMPRESSION_TYPE</see>:
     ///         </term>
-    ///         <description>Source data compression type.
+    ///         <description>Source data compression type: which files are
+    ///         checked for compression. A checked file compressed as gzip,
+    ///         bzip2, zstd or lz4 is recognized by its format and
+    ///         decompressed; other files are read as is, so a load can mix
+    ///         compressed and uncompressed files. Compressed data that is
+    ///         corrupt or truncated fails the load. Only delimited_text and
+    ///         json files are decompressed; other file types accept only auto
+    ///         and none, and are read as is.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
     ///                 <term><see
     ///                 cref="CreateTableExternalRequest.Options.NONE">NONE</see>:
     ///                 </term>
-    ///                 <description>No compression.</description>
+    ///                 <description>No decompression: files are read as is.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="CreateTableExternalRequest.Options.AUTO">AUTO</see>:
     ///                 </term>
-    ///                 <description>Auto detect compression type.
-    ///                 </description>
+    ///                 <description>Decompress files whose names end in .gz,
+    ///                 .bz2, .zst or .lz4.</description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="CreateTableExternalRequest.Options.GZIP">GZIP</see>:
     ///                 </term>
-    ///                 <description>gzip file compression.</description>
+    ///                 <description>Check every file, whatever its name. Named
+    ///                 for gzip, but any supported format is decompressed.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="CreateTableExternalRequest.Options.BZIP2">BZIP2</see>:
     ///                 </term>
-    ///                 <description>bzip2 file compression.</description>
+    ///                 <description>Check every file, whatever its name. Named
+    ///                 for bzip2, but any supported format is decompressed.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.Options.ZSTD">ZSTD</see>:
+    ///                 </term>
+    ///                 <description>Check every file, whatever its name. Named
+    ///                 for zstd, but any supported format is decompressed.
+    ///                 </description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
     ///         cref="CreateTableExternalRequest.Options.AUTO">AUTO</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.DATALAKE_CATALOG">DATALAKE_CATALOG</see>:
+    ///         </term>
+    ///         <description>Name of an existing datalake(iceberg) catalog used
+    ///         in loading files.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.DATALAKE_PATH">DATALAKE_PATH</see>:
+    ///         </term>
+    ///         <description>Path of datalake(iceberg) object.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.DATALAKE_SNAPSHOT">DATALAKE_SNAPSHOT</see>:
+    ///         </term>
+    ///         <description>Snapshot ID of datalake(iceberg) object.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -26790,22 +27388,30 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.DATALAKE_CATALOG">DATALAKE_CATALOG</see>:
+    ///         cref="CreateTableExternalRequest.Options.ENABLE_INPLACE_UPDATES">ENABLE_INPLACE_UPDATES</see>:
     ///         </term>
-    ///         <description>Name of an existing datalake(iceberg) catalog used
-    ///         in loading files.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.DATALAKE_PATH">DATALAKE_PATH</see>:
-    ///         </term>
-    ///         <description>Path of datalake(iceberg) object.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.DATALAKE_SNAPSHOT">DATALAKE_SNAPSHOT</see>:
-    ///         </term>
-    ///         <description>Snapshot ID of datalake(iceberg) object.
+    ///         <description>Applies only when upserting (when
+    ///         update_on_existing_pk is true). If set to true (the default),
+    ///         an existing record matched by primary key is modified in place.
+    ///         If set to false, the matched record is updated by deleting it
+    ///         and inserting a replacement (delete and insert), which prevents
+    ///         the change from being reflected in dependent materialized views
+    ///         until they are refreshed.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="CreateTableExternalRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="CreateTableExternalRequest.Options.TRUE">TRUE</see>.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -26835,7 +27441,9 @@ public partial class Kinetica
     ///                 <term><see
     ///                 cref="CreateTableExternalRequest.Options.IGNORE_BAD_RECORDS">IGNORE_BAD_RECORDS</see>:
     ///                 </term>
-    ///                 <description>Alias for skip.</description>
+    ///                 <description>Deprecated. Alias for <see
+    ///                 cref="CreateTableExternalRequest.Options.SKIP">SKIP</see>.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
@@ -27210,6 +27818,13 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE">MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE</see>:
+    ///         </term>
+    ///         <description>Max records to skip due to schema related errors,
+    ///         before failing.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="CreateTableExternalRequest.Options.MAX_RECORDS_TO_LOAD">MAX_RECORDS_TO_LOAD</see>:
     ///         </term>
     ///         <description>Limit the number of records to load in this
@@ -27225,28 +27840,54 @@ public partial class Kinetica
     ///         cref="CreateTableExternalRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>:
     ///         </term>
     ///         <description>Specifies a comma-delimited list of column names
-    ///         to be used as the source-data column names.  If the file has a
-    ///         header row (i.e., <see
+    ///         to be used as the source-data column names. Supported for
+    ///         delimited-text sources only.
+    ///         The i-th name in this list applies to the i-th column in the
+    ///         file. If the file has a header row (i.e., <see
     ///         cref="CreateTableExternalRequest.Options.TEXT_HAS_HEADER">TEXT_HAS_HEADER</see>
     ///         is <see
     ///         cref="CreateTableExternalRequest.Options.TRUE">TRUE</see>),
-    ///         these names override the file's header names.  If the file has
-    ///         no header row, these names are used as the source-data column
-    ///         names. Either way, the i-th name in this list applies to the
-    ///         i-th column in the file, enabling name-based matching against
-    ///         the target table's columns (and use with <see
+    ///         these names override the file's header names. If the file has
+    ///         no header row, these names become the source-data column names.
+    ///         Naming the source columns enables name-based matching against
+    ///         the target table's columns, and permits name-based <see
     ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
     ///         / <see
-    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>).
-    ///         </description>
+    ///         cref="CreateTableExternalRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>,
+    ///         which otherwise require a header row.
+    ///         Note: for a source with no header row, supplying this option
+    ///         changes how source columns are matched to target columns --
+    ///         from positional matching to matching by name. Target columns
+    ///         with no matching source column are then populated from their
+    ///         defaults or null rather than being filled positionally.
+    ///         The list is not validated against the file's actual column
+    ///         count. If it is shorter, the trailing source columns are left
+    ///         unnamed.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="CreateTableExternalRequest.Options.NUM_TASKS_PER_RANK">NUM_TASKS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of tasks for reading file per rank. Default
-    ///         will be system configuration parameter,
-    ///         external_file_reader_num_tasks.</description>
+    ///         will be system configuration parameter, <a
+    ///         href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -27301,6 +27942,37 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY">REMOTE_QUERY</see>:
+    ///         </term>
+    ///         <description>Remote SQL query from which data will be sourced.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_FILTER_COLUMN">REMOTE_QUERY_FILTER_COLUMN</see>:
+    ///         </term>
+    ///         <description>Name of column to be used for splitting <see
+    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY">REMOTE_QUERY</see>
+    ///         into multiple sub-queries using the data distribution of given
+    ///         column.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_INCREASING_COLUMN">REMOTE_QUERY_INCREASING_COLUMN</see>:
+    ///         </term>
+    ///         <description>Column on subscribed remote query result that will
+    ///         increase for new records (e.g., TIMESTAMP).</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_PARTITION_COLUMN">REMOTE_QUERY_PARTITION_COLUMN</see>:
+    ///         </term>
+    ///         <description>Alias name for <see
+    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_FILTER_COLUMN">REMOTE_QUERY_FILTER_COLUMN</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="CreateTableExternalRequest.Options.SCHEMA_REGISTRY_CONNECTION_RETRIES">SCHEMA_REGISTRY_CONNECTION_RETRIES</see>:
     ///         </term>
     ///         <description>Confluent Schema registry connection timeout (in
@@ -27318,13 +27990,6 @@ public partial class Kinetica
     ///         cref="CreateTableExternalRequest.Options.SCHEMA_REGISTRY_MAX_CONSECUTIVE_CONNECTION_FAILURES">SCHEMA_REGISTRY_MAX_CONSECUTIVE_CONNECTION_FAILURES</see>:
     ///         </term>
     ///         <description>Max records to skip due to SR connection failures,
-    ///         before failing.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE">MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE</see>:
-    ///         </term>
-    ///         <description>Max records to skip due to schema related errors,
     ///         before failing.</description>
     ///     </item>
     ///     <item>
@@ -27664,65 +28329,6 @@ public partial class Kinetica
     ///         </list>
     ///         The default value is <see
     ///         cref="CreateTableExternalRequest.Options.SPEED">SPEED</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY">REMOTE_QUERY</see>:
-    ///         </term>
-    ///         <description>Remote SQL query from which data will be sourced.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_FILTER_COLUMN">REMOTE_QUERY_FILTER_COLUMN</see>:
-    ///         </term>
-    ///         <description>Name of column to be used for splitting <see
-    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY">REMOTE_QUERY</see>
-    ///         into multiple sub-queries using the data distribution of given
-    ///         column.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_INCREASING_COLUMN">REMOTE_QUERY_INCREASING_COLUMN</see>:
-    ///         </term>
-    ///         <description>Column on subscribed remote query result that will
-    ///         increase for new records (e.g., TIMESTAMP).</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_PARTITION_COLUMN">REMOTE_QUERY_PARTITION_COLUMN</see>:
-    ///         </term>
-    ///         <description>Alias name for <see
-    ///         cref="CreateTableExternalRequest.Options.REMOTE_QUERY_FILTER_COLUMN">REMOTE_QUERY_FILTER_COLUMN</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="CreateTableExternalRequest.Options.ENABLE_INPLACE_UPDATES">ENABLE_INPLACE_UPDATES</see>:
-    ///         </term>
-    ///         <description>Applies only when upserting (when
-    ///         update_on_existing_pk is true). If set to true (the default),
-    ///         an existing record matched by primary key is modified in place.
-    ///         If set to false, the matched record is updated by deleting it
-    ///         and inserting a replacement (delete and insert), which prevents
-    ///         the change from being reflected in dependent materialized views
-    ///         until they are refreshed.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="CreateTableExternalRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="CreateTableExternalRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="CreateTableExternalRequest.Options.TRUE">TRUE</see>.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -28313,10 +28919,11 @@ public partial class Kinetica
     /// version of <see
     /// cref="createTriggerByRange(CreateTriggerByRangeRequest)">createTriggerByRange</see>.)
     /// Once the trigger has been activated, any record added to the listed
-    /// tables(s) via <see cref="insertRecords">insertRecords</see> with the
-    /// chosen columns' values falling within the specified region will trip
-    /// the trigger. All such records will be queued at the trigger port (by
-    /// default '9001' but able to be retrieved via <see
+    /// tables(s) via <see
+    /// cref="insertRecordsRaw(RawInsertRecordsRequest)">insertRecords</see>
+    /// with the chosen columns' values falling within the specified region
+    /// will trip the trigger. All such records will be queued at the trigger
+    /// port (by default '9001' but able to be retrieved via <see
     /// cref="showSystemStatus(ShowSystemStatusRequest)">showSystemStatus</see>)
     /// for any listening client to collect. Active triggers can be cancelled
     /// by using the <see
@@ -28342,10 +28949,11 @@ public partial class Kinetica
     /// version of <see
     /// cref="createTriggerByRange(CreateTriggerByRangeRequest)">createTriggerByRange</see>.)
     /// Once the trigger has been activated, any record added to the listed
-    /// tables(s) via <see cref="insertRecords">insertRecords</see> with the
-    /// chosen columns' values falling within the specified region will trip
-    /// the trigger. All such records will be queued at the trigger port (by
-    /// default '9001' but able to be retrieved via <see
+    /// tables(s) via <see
+    /// cref="insertRecordsRaw(RawInsertRecordsRequest)">insertRecords</see>
+    /// with the chosen columns' values falling within the specified region
+    /// will trip the trigger. All such records will be queued at the trigger
+    /// port (by default '9001' but able to be retrieved via <see
     /// cref="showSystemStatus(ShowSystemStatusRequest)">showSystemStatus</see>)
     /// for any listening client to collect. Active triggers can be cancelled
     /// by using the <see
@@ -28374,10 +28982,11 @@ public partial class Kinetica
     /// version of <see
     /// cref="createTriggerByRange(CreateTriggerByRangeRequest)">createTriggerByRange</see>.)
     /// Once the trigger has been activated, any record added to the listed
-    /// tables(s) via <see cref="insertRecords">insertRecords</see> with the
-    /// chosen columns' values falling within the specified region will trip
-    /// the trigger. All such records will be queued at the trigger port (by
-    /// default '9001' but able to be retrieved via <see
+    /// tables(s) via <see
+    /// cref="insertRecordsRaw(RawInsertRecordsRequest)">insertRecords</see>
+    /// with the chosen columns' values falling within the specified region
+    /// will trip the trigger. All such records will be queued at the trigger
+    /// port (by default '9001' but able to be retrieved via <see
     /// cref="showSystemStatus(ShowSystemStatusRequest)">showSystemStatus</see>)
     /// for any listening client to collect. Active triggers can be cancelled
     /// by using the <see
@@ -28432,10 +29041,11 @@ public partial class Kinetica
     /// version of <see
     /// cref="createTriggerByRange(CreateTriggerByRangeRequest)">createTriggerByRange</see>.)
     /// Once the trigger has been activated, any record added to the listed
-    /// tables(s) via <see cref="insertRecords">insertRecords</see> with the
-    /// chosen columns' values falling within the specified region will trip
-    /// the trigger. All such records will be queued at the trigger port (by
-    /// default '9001' but able to be retrieved via <see
+    /// tables(s) via <see
+    /// cref="insertRecordsRaw(RawInsertRecordsRequest)">insertRecords</see>
+    /// with the chosen columns' values falling within the specified region
+    /// will trip the trigger. All such records will be queued at the trigger
+    /// port (by default '9001' but able to be retrieved via <see
     /// cref="showSystemStatus(ShowSystemStatusRequest)">showSystemStatus</see>)
     /// for any listening client to collect. Active triggers can be cancelled
     /// by using the <see
@@ -28491,7 +29101,8 @@ public partial class Kinetica
     /// <summary>Sets up a simple range trigger for a column_name for one or
     /// more tables.</summary>
     /// <remarks><para>Once the trigger has been activated, any record added to
-    /// the listed tables(s) via <see cref="insertRecords">insertRecords</see>
+    /// the listed tables(s) via <see
+    /// cref="insertRecordsRaw(RawInsertRecordsRequest)">insertRecords</see>
     /// with the chosen column_name's value falling within the specified range
     /// will trip the trigger. All such records will be queued at the trigger
     /// port (by default '9001' but able to be retrieved via <see
@@ -28517,7 +29128,8 @@ public partial class Kinetica
     /// <summary>Sets up a simple range trigger for a column_name for one or
     /// more tables. (async)</summary>
     /// <remarks><para>Once the trigger has been activated, any record added to
-    /// the listed tables(s) via <see cref="insertRecords">insertRecords</see>
+    /// the listed tables(s) via <see
+    /// cref="insertRecordsRaw(RawInsertRecordsRequest)">insertRecords</see>
     /// with the chosen column_name's value falling within the specified range
     /// will trip the trigger. All such records will be queued at the trigger
     /// port (by default '9001' but able to be retrieved via <see
@@ -28546,7 +29158,8 @@ public partial class Kinetica
     /// <summary>Sets up a simple range trigger for a column_name for one or
     /// more tables.</summary>
     /// <remarks><para>Once the trigger has been activated, any record added to
-    /// the listed tables(s) via <see cref="insertRecords">insertRecords</see>
+    /// the listed tables(s) via <see
+    /// cref="insertRecordsRaw(RawInsertRecordsRequest)">insertRecords</see>
     /// with the chosen column_name's value falling within the specified range
     /// will trip the trigger. All such records will be queued at the trigger
     /// port (by default '9001' but able to be retrieved via <see
@@ -28591,7 +29204,8 @@ public partial class Kinetica
     /// <summary>Sets up a simple range trigger for a column_name for one or
     /// more tables. (async)</summary>
     /// <remarks><para>Once the trigger has been activated, any record added to
-    /// the listed tables(s) via <see cref="insertRecords">insertRecords</see>
+    /// the listed tables(s) via <see
+    /// cref="insertRecordsRaw(RawInsertRecordsRequest)">insertRecords</see>
     /// with the chosen column_name's value falling within the specified range
     /// will trip the trigger. All such records will be queued at the trigger
     /// port (by default '9001' but able to be retrieved via <see
@@ -28680,11 +29294,11 @@ public partial class Kinetica
     /// then a uniqueness constraint is enforced, in that only a single object
     /// can exist with a given primary key column value (or set of values for
     /// the key columns, if using a composite primary key). When <see
-    /// cref="insertRecords">inserting</see> data into a table with a primary
-    /// key, depending on the parameters in the request, incoming objects with
-    /// primary key values that match existing objects will either overwrite
-    /// (i.e. update) the existing object or will be skipped and not added into
-    /// the set.</para></remarks>
+    /// cref="insertRecordsRaw(RawInsertRecordsRequest)">inserting</see> data
+    /// into a table with a primary key, depending on the parameters in the
+    /// request, incoming objects with primary key values that match existing
+    /// objects will either overwrite (i.e. update) the existing object or will
+    /// be skipped and not added into the set.</para></remarks>
     ///
     /// <param name="request_">Request object containing the parameters for the
     /// operation.</param>
@@ -28744,11 +29358,11 @@ public partial class Kinetica
     /// then a uniqueness constraint is enforced, in that only a single object
     /// can exist with a given primary key column value (or set of values for
     /// the key columns, if using a composite primary key). When <see
-    /// cref="insertRecords">inserting</see> data into a table with a primary
-    /// key, depending on the parameters in the request, incoming objects with
-    /// primary key values that match existing objects will either overwrite
-    /// (i.e. update) the existing object or will be skipped and not added into
-    /// the set.</para></remarks>
+    /// cref="insertRecordsRaw(RawInsertRecordsRequest)">inserting</see> data
+    /// into a table with a primary key, depending on the parameters in the
+    /// request, incoming objects with primary key values that match existing
+    /// objects will either overwrite (i.e. update) the existing object or will
+    /// be skipped and not added into the set.</para></remarks>
     ///
     /// <param name="request_">Request object containing the parameters for the
     /// operation.</param>
@@ -28810,11 +29424,11 @@ public partial class Kinetica
     /// then a uniqueness constraint is enforced, in that only a single object
     /// can exist with a given primary key column value (or set of values for
     /// the key columns, if using a composite primary key). When <see
-    /// cref="insertRecords">inserting</see> data into a table with a primary
-    /// key, depending on the parameters in the request, incoming objects with
-    /// primary key values that match existing objects will either overwrite
-    /// (i.e. update) the existing object or will be skipped and not added into
-    /// the set.</para></remarks>
+    /// cref="insertRecordsRaw(RawInsertRecordsRequest)">inserting</see> data
+    /// into a table with a primary key, depending on the parameters in the
+    /// request, incoming objects with primary key values that match existing
+    /// objects will either overwrite (i.e. update) the existing object or will
+    /// be skipped and not added into the set.</para></remarks>
     ///
     /// <param name="type_definition">JSON string defining the columns of the
     /// type to be registered, as described above.</param>
@@ -29233,11 +29847,11 @@ public partial class Kinetica
     /// then a uniqueness constraint is enforced, in that only a single object
     /// can exist with a given primary key column value (or set of values for
     /// the key columns, if using a composite primary key). When <see
-    /// cref="insertRecords">inserting</see> data into a table with a primary
-    /// key, depending on the parameters in the request, incoming objects with
-    /// primary key values that match existing objects will either overwrite
-    /// (i.e. update) the existing object or will be skipped and not added into
-    /// the set.</para></remarks>
+    /// cref="insertRecordsRaw(RawInsertRecordsRequest)">inserting</see> data
+    /// into a table with a primary key, depending on the parameters in the
+    /// request, incoming objects with primary key values that match existing
+    /// objects will either overwrite (i.e. update) the existing object or will
+    /// be skipped and not added into the set.</para></remarks>
     ///
     /// <param name="type_definition">JSON string defining the columns of the
     /// type to be registered, as described above.</param>
@@ -31839,9 +32453,10 @@ public partial class Kinetica
     ///         cref="DeleteRecordsRequest.Options.RECORD_ID">RECORD_ID</see>:
     ///         </term>
     ///         <description>A record ID identifying a single record, obtained
-    ///         at the time of <see cref="insertRecords">insertion of the
-    ///         record</see> or by calling <see
-    ///         cref="getRecordsFromCollection">getRecordsFromCollection</see>
+    ///         at the time of <see
+    ///         cref="insertRecordsRaw(RawInsertRecordsRequest)">insertion of
+    ///         the record</see> or by calling <see
+    ///         cref="GetRecordsFromCollectionRequest">getRecordsFromCollection</see>
     ///         with the *return_record_ids* option. This option cannot be used
     ///         to delete records from <a
     ///         href="../../../concepts/tables/#replication"
@@ -31925,9 +32540,10 @@ public partial class Kinetica
     ///         cref="DeleteRecordsRequest.Options.RECORD_ID">RECORD_ID</see>:
     ///         </term>
     ///         <description>A record ID identifying a single record, obtained
-    ///         at the time of <see cref="insertRecords">insertion of the
-    ///         record</see> or by calling <see
-    ///         cref="getRecordsFromCollection">getRecordsFromCollection</see>
+    ///         at the time of <see
+    ///         cref="insertRecordsRaw(RawInsertRecordsRequest)">insertion of
+    ///         the record</see> or by calling <see
+    ///         cref="GetRecordsFromCollectionRequest">getRecordsFromCollection</see>
     ///         with the *return_record_ids* option. This option cannot be used
     ///         to delete records from <a
     ///         href="../../../concepts/tables/#replication"
@@ -33362,6 +33978,100 @@ public partial class Kinetica
         return await DropSchemaAsync( new DropSchemaRequest( schema_name, options ), cancellationToken );
     }
 
+    /// <summary>Ends the client session named by the X-Kinetica-Session HTTP
+    /// header of this request, dropping every session temp table (a table
+    /// created in SQL as #name) that belongs to it.</summary>
+    /// <remarks><para> Objects outside the session that depend on those tables
+    /// are invalidated, not dropped.</para>
+    /// <para>A client sends its session ID in the X-Kinetica-Session HTTP
+    /// header to every endpoint (e.g., /execute/sql), and needs to call this
+    /// endpoint only when a response's info map has carried session_id_used
+    /// set to true.</para>
+    /// <para>Only the user that owns the session, or a system administrator,
+    /// may drop it.  Dropping an unknown session is a no-op.</para></remarks>
+    ///
+    /// <param name="request_">Request object containing the parameters for the
+    /// operation.</param>
+    /// <returns>Response object containing the result of the operation.
+    /// </returns>
+    public DropSessionResponse dropSession( DropSessionRequest request_ )
+    {
+        DropSessionResponse actualResponse_ = SubmitRequest<DropSessionResponse>("/drop/session", request_, false);
+
+        return actualResponse_;
+    }
+
+    /// <summary>Ends the client session named by the X-Kinetica-Session HTTP
+    /// header of this request, dropping every session temp table (a table
+    /// created in SQL as #name) that belongs to it. (async)</summary>
+    /// <remarks><para> Objects outside the session that depend on those tables
+    /// are invalidated, not dropped.</para>
+    /// <para>A client sends its session ID in the X-Kinetica-Session HTTP
+    /// header to every endpoint (e.g., /execute/sql), and needs to call this
+    /// endpoint only when a response's info map has carried session_id_used
+    /// set to true.</para>
+    /// <para>Only the user that owns the session, or a system administrator,
+    /// may drop it.  Dropping an unknown session is a no-op.</para></remarks>
+    ///
+    /// <param name="request_">Request object containing the parameters for the
+    /// operation.</param>
+    /// <param name="cancellationToken">Cancellation token to cancel the
+    /// operation.</param>
+    /// <returns>Task that returns the response object containing the result of
+    /// the operation.</returns>
+    public async System.Threading.Tasks.Task<DropSessionResponse> DropSessionAsync( DropSessionRequest request_,
+                                                                                    System.Threading.CancellationToken cancellationToken = default )
+    {
+        DropSessionResponse actualResponse_ = await SubmitRequestAsync<DropSessionResponse>("/drop/session", request_, false, true, cancellationToken);
+
+        return actualResponse_;
+    }
+
+    /// <summary>Ends the client session named by the X-Kinetica-Session HTTP
+    /// header of this request, dropping every session temp table (a table
+    /// created in SQL as #name) that belongs to it.</summary>
+    /// <remarks><para> Objects outside the session that depend on those tables
+    /// are invalidated, not dropped.</para>
+    /// <para>A client sends its session ID in the X-Kinetica-Session HTTP
+    /// header to every endpoint (e.g., /execute/sql), and needs to call this
+    /// endpoint only when a response's info map has carried session_id_used
+    /// set to true.</para>
+    /// <para>Only the user that owns the session, or a system administrator,
+    /// may drop it.  Dropping an unknown session is a no-op.</para></remarks>
+    ///
+    /// <param name="options">Optional parameters. The default value is an
+    /// empty Dictionary.</param>
+    /// <returns>Response object containing the result of the operation.
+    /// </returns>
+    public DropSessionResponse dropSession( IDictionary<string, string> options = null )
+    {
+        return dropSession( new DropSessionRequest( options ) );
+    }
+
+    /// <summary>Ends the client session named by the X-Kinetica-Session HTTP
+    /// header of this request, dropping every session temp table (a table
+    /// created in SQL as #name) that belongs to it. (async)</summary>
+    /// <remarks><para> Objects outside the session that depend on those tables
+    /// are invalidated, not dropped.</para>
+    /// <para>A client sends its session ID in the X-Kinetica-Session HTTP
+    /// header to every endpoint (e.g., /execute/sql), and needs to call this
+    /// endpoint only when a response's info map has carried session_id_used
+    /// set to true.</para>
+    /// <para>Only the user that owns the session, or a system administrator,
+    /// may drop it.  Dropping an unknown session is a no-op.</para></remarks>
+    ///
+    /// <param name="options">Optional parameters. The default value is an
+    /// empty Dictionary.</param>
+    /// <param name="cancellationToken">Cancellation token to cancel the
+    /// operation.</param>
+    /// <returns>Task that returns the response object containing the result of
+    /// the operation.</returns>
+    public async System.Threading.Tasks.Task<DropSessionResponse> DropSessionAsync( IDictionary<string, string> options = null,
+                                                                                    System.Threading.CancellationToken cancellationToken = default )
+    {
+        return await DropSessionAsync( new DropSessionRequest( options ), cancellationToken );
+    }
+
     #pragma warning disable CS1591  // intentionally-undocumented internal endpoint
     //! @cond NO_DOCS
     public EvaluateModelResponse evaluateModel( EvaluateModelRequest request_ )
@@ -33927,7 +34637,9 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_JOINS">DISTRIBUTED_JOINS</see>:
     ///         </term>
-    ///         <description>If <see
+    ///         <description>[DEPRECATED--please use <see
+    ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_OPERATIONS">DISTRIBUTED_OPERATIONS</see>
+    ///         instead] If <see
     ///         cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>, enables the
     ///         use of distributed joins in servicing the given query.  Any
     ///         query requiring a distributed join will succeed, though hints
@@ -33953,12 +34665,27 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_OPERATIONS">DISTRIBUTED_OPERATIONS</see>:
     ///         </term>
-    ///         <description>If <see
-    ///         cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>, enables the
-    ///         use of distributed operations in servicing the given query.
-    ///         Any query requiring a distributed join will succeed, though
-    ///         hints can be used in the query to change the distribution of
-    ///         the source data to allow the query to succeed.
+    ///         <description>Controls whether distributed operations
+    ///         (resharding, replication) can be used by the query planner to
+    ///         service the given query.
+    ///         If <see cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>,
+    ///         enables the use of distributed operations in servicing the
+    ///         given query. The planner may redistribute data among the
+    ///         cluster's ranks, either resharding it on the needed columns or
+    ///         replicating it, so that operations on data that is not already
+    ///         distributed compatibly can run.  This applies to joins between
+    ///         tables that are not sharded on their join columns, or that mix
+    ///         sharded and replicated tables, and to set operations (UNION,
+    ///         INTERSECT, EXCEPT) over inputs with differing distributions.
+    ///         It also lets the planner shard intermediate results, such as
+    ///         aggregations on their grouping columns, to reduce the data that
+    ///         later steps of the query must move.
+    ///         If <see cref="ExecuteSqlRequest.Options.FALSE">FALSE</see>, no
+    ///         data is redistributed, and any query requiring a distributed
+    ///         join or set operation will fail; hints can be used in the query
+    ///         to change the distribution of the source data to allow the
+    ///         query to succeed.  This option has no effect when the data
+    ///         being queried is in a single shard.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -34426,7 +35153,9 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_JOINS">DISTRIBUTED_JOINS</see>:
     ///         </term>
-    ///         <description>If <see
+    ///         <description>[DEPRECATED--please use <see
+    ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_OPERATIONS">DISTRIBUTED_OPERATIONS</see>
+    ///         instead] If <see
     ///         cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>, enables the
     ///         use of distributed joins in servicing the given query.  Any
     ///         query requiring a distributed join will succeed, though hints
@@ -34452,12 +35181,27 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_OPERATIONS">DISTRIBUTED_OPERATIONS</see>:
     ///         </term>
-    ///         <description>If <see
-    ///         cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>, enables the
-    ///         use of distributed operations in servicing the given query.
-    ///         Any query requiring a distributed join will succeed, though
-    ///         hints can be used in the query to change the distribution of
-    ///         the source data to allow the query to succeed.
+    ///         <description>Controls whether distributed operations
+    ///         (resharding, replication) can be used by the query planner to
+    ///         service the given query.
+    ///         If <see cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>,
+    ///         enables the use of distributed operations in servicing the
+    ///         given query. The planner may redistribute data among the
+    ///         cluster's ranks, either resharding it on the needed columns or
+    ///         replicating it, so that operations on data that is not already
+    ///         distributed compatibly can run.  This applies to joins between
+    ///         tables that are not sharded on their join columns, or that mix
+    ///         sharded and replicated tables, and to set operations (UNION,
+    ///         INTERSECT, EXCEPT) over inputs with differing distributions.
+    ///         It also lets the planner shard intermediate results, such as
+    ///         aggregations on their grouping columns, to reduce the data that
+    ///         later steps of the query must move.
+    ///         If <see cref="ExecuteSqlRequest.Options.FALSE">FALSE</see>, no
+    ///         data is redistributed, and any query requiring a distributed
+    ///         join or set operation will fail; hints can be used in the query
+    ///         to change the distribution of the source data to allow the
+    ///         query to succeed.  This option has no effect when the data
+    ///         being queried is in a single shard.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -38574,7 +39318,7 @@ public partial class Kinetica
     /// operation will be performed, in [schema_name.]table_name format, using
     /// standard <a href="../../../concepts/tables/#table-name-resolution"
     /// target="_top">name resolution rules</a>. Must be a currently existing
-    /// table with a <a href="../../../geospatial/geo_objects/"
+    /// table with a <a href="../../../location_intelligence/geo_objects/"
     /// target="_top">track</a> present.</param>
     /// <param name="view_name">If provided, then this will be the name of the
     /// view containing the results, in [schema_name.]view_name format, using
@@ -38707,7 +39451,7 @@ public partial class Kinetica
     /// operation will be performed, in [schema_name.]table_name format, using
     /// standard <a href="../../../concepts/tables/#table-name-resolution"
     /// target="_top">name resolution rules</a>. Must be a currently existing
-    /// table with a <a href="../../../geospatial/geo_objects/"
+    /// table with a <a href="../../../location_intelligence/geo_objects/"
     /// target="_top">track</a> present.</param>
     /// <param name="view_name">If provided, then this will be the name of the
     /// view containing the results, in [schema_name.]view_name format, using
@@ -41069,8 +41813,8 @@ public partial class Kinetica
     /// <remarks><para> This operation supports paging through the data via the
     /// <see cref="GetRecordsBySeriesRequest.offset">offset</see> and <see
     /// cref="GetRecordsBySeriesRequest.limit">limit</see> parameters.</para>
-    /// <para>In contrast to <see cref="getRecords">getRecords</see> this
-    /// returns records grouped by series/track. So if <see
+    /// <para>In contrast to <see cref="GetRecordsRequest">getRecords</see>
+    /// this returns records grouped by series/track. So if <see
     /// cref="GetRecordsBySeriesRequest.offset">offset</see> is 0 and <see
     /// cref="GetRecordsBySeriesRequest.limit">limit</see> is 5 this operation
     /// would return the first 5 series/tracks in <see
@@ -41107,8 +41851,8 @@ public partial class Kinetica
     /// <remarks><para> This operation supports paging through the data via the
     /// <see cref="GetRecordsBySeriesRequest.offset">offset</see> and <see
     /// cref="GetRecordsBySeriesRequest.limit">limit</see> parameters.</para>
-    /// <para>In contrast to <see cref="getRecords">getRecords</see> this
-    /// returns records grouped by series/track. So if <see
+    /// <para>In contrast to <see cref="GetRecordsRequest">getRecords</see>
+    /// this returns records grouped by series/track. So if <see
     /// cref="GetRecordsBySeriesRequest.offset">offset</see> is 0 and <see
     /// cref="GetRecordsBySeriesRequest.limit">limit</see> is 5 this operation
     /// would return the first 5 series/tracks in <see
@@ -41145,12 +41889,12 @@ public partial class Kinetica
     /// <remarks><para> This operation supports paging through the data via the
     /// <paramref name="offset" /> and <paramref name="limit" />
     /// parameters.</para>
-    /// <para>In contrast to <see cref="getRecords">getRecords</see> this
-    /// returns records grouped by series/track. So if <paramref name="offset"
-    /// /> is 0 and <paramref name="limit" /> is 5 this operation would return
-    /// the first 5 series/tracks in <paramref name="table_name" />. Each
-    /// series/track will be returned sorted by their TIMESTAMP column.</para>
-    /// </remarks>
+    /// <para>In contrast to <see cref="GetRecordsRequest">getRecords</see>
+    /// this returns records grouped by series/track. So if <paramref
+    /// name="offset" /> is 0 and <paramref name="limit" /> is 5 this operation
+    /// would return the first 5 series/tracks in <paramref name="table_name"
+    /// />. Each series/track will be returned sorted by their TIMESTAMP
+    /// column.</para></remarks>
     ///
     /// <typeparam name="T">The type of object being retrieved.</typeparam>
     ///
@@ -41199,12 +41943,12 @@ public partial class Kinetica
     /// <remarks><para> This operation supports paging through the data via the
     /// <paramref name="offset" /> and <paramref name="limit" />
     /// parameters.</para>
-    /// <para>In contrast to <see cref="getRecords">getRecords</see> this
-    /// returns records grouped by series/track. So if <paramref name="offset"
-    /// /> is 0 and <paramref name="limit" /> is 5 this operation would return
-    /// the first 5 series/tracks in <paramref name="table_name" />. Each
-    /// series/track will be returned sorted by their TIMESTAMP column.</para>
-    /// </remarks>
+    /// <para>In contrast to <see cref="GetRecordsRequest">getRecords</see>
+    /// this returns records grouped by series/track. So if <paramref
+    /// name="offset" /> is 0 and <paramref name="limit" /> is 5 this operation
+    /// would return the first 5 series/tracks in <paramref name="table_name"
+    /// />. Each series/track will be returned sorted by their TIMESTAMP
+    /// column.</para></remarks>
     ///
     /// <typeparam name="T">The type of object being retrieved.</typeparam>
     ///
@@ -42024,7 +42768,9 @@ public partial class Kinetica
                                                                        permission, options ), cancellationToken );
     }
 
-    /// <summary>Grants a <a
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a <a
     /// href="../../../security/sec_concepts/#security-concepts-permissions-credential"
     /// target="_top">credential-level permission</a> to a user or role.
     /// </summary>
@@ -42040,7 +42786,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Grants a <a
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a <a
     /// href="../../../security/sec_concepts/#security-concepts-permissions-credential"
     /// target="_top">credential-level permission</a> to a user or role.
     /// (async)</summary>
@@ -42059,7 +42807,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Grants a <a
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a <a
     /// href="../../../security/sec_concepts/#security-concepts-permissions-credential"
     /// target="_top">credential-level permission</a> to a user or role.
     /// </summary>
@@ -42102,7 +42852,9 @@ public partial class Kinetica
                                                                                 options ) );
     }
 
-    /// <summary>Grants a <a
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a <a
     /// href="../../../security/sec_concepts/#security-concepts-permissions-credential"
     /// target="_top">credential-level permission</a> to a user or role.
     /// (async)</summary>
@@ -42148,7 +42900,9 @@ public partial class Kinetica
                                                                                            options ), cancellationToken );
     }
 
-    /// <summary>Grants a <a href="../../../concepts/data_sources/"
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a <a href="../../../concepts/data_sources/"
     /// target="_top">data source</a> permission to a user or role.</summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
@@ -42162,7 +42916,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Grants a <a href="../../../concepts/data_sources/"
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a <a href="../../../concepts/data_sources/"
     /// target="_top">data source</a> permission to a user or role. (async)
     /// </summary>
     ///
@@ -42180,7 +42936,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Grants a <a href="../../../concepts/data_sources/"
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a <a href="../../../concepts/data_sources/"
     /// target="_top">data source</a> permission to a user or role.</summary>
     ///
     /// <param name="name">Name of the user or role to which the permission
@@ -42221,7 +42979,9 @@ public partial class Kinetica
                                                                                 options ) );
     }
 
-    /// <summary>Grants a <a href="../../../concepts/data_sources/"
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a <a href="../../../concepts/data_sources/"
     /// target="_top">data source</a> permission to a user or role. (async)
     /// </summary>
     ///
@@ -42266,8 +43026,11 @@ public partial class Kinetica
                                                                                            options ), cancellationToken );
     }
 
-    /// <summary>Grants a <a href="../../../tools/kifs/" target="_top">KiFS</a>
-    /// directory-level permission to a user or role.</summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a <a href="../../../tools/kifs/"
+    /// target="_top">KiFS</a> directory-level permission to a user or role.
+    /// </summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
     /// operation.</param>
@@ -42280,8 +43043,11 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Grants a <a href="../../../tools/kifs/" target="_top">KiFS</a>
-    /// directory-level permission to a user or role. (async)</summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a <a href="../../../tools/kifs/"
+    /// target="_top">KiFS</a> directory-level permission to a user or role.
+    /// (async)</summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
     /// operation.</param>
@@ -42297,8 +43063,11 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Grants a <a href="../../../tools/kifs/" target="_top">KiFS</a>
-    /// directory-level permission to a user or role.</summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a <a href="../../../tools/kifs/"
+    /// target="_top">KiFS</a> directory-level permission to a user or role.
+    /// </summary>
     ///
     /// <param name="name">Name of the user or role to which the permission
     /// will be granted. Must be an existing user or role.</param>
@@ -42340,8 +43109,11 @@ public partial class Kinetica
                                                                               options ) );
     }
 
-    /// <summary>Grants a <a href="../../../tools/kifs/" target="_top">KiFS</a>
-    /// directory-level permission to a user or role. (async)</summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a <a href="../../../tools/kifs/"
+    /// target="_top">KiFS</a> directory-level permission to a user or role.
+    /// (async)</summary>
     ///
     /// <param name="name">Name of the user or role to which the permission
     /// will be granted. Must be an existing user or role.</param>
@@ -42386,7 +43158,9 @@ public partial class Kinetica
                                                                                          options ), cancellationToken );
     }
 
-    /// <summary>Grants a proc-level permission to a user or role.</summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a proc-level permission to a user or role.</summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
     /// operation.</param>
@@ -42399,7 +43173,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Grants a proc-level permission to a user or role. (async)
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a proc-level permission to a user or role. (async)
     /// </summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
@@ -42416,7 +43192,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Grants a proc-level permission to a user or role.</summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a proc-level permission to a user or role.</summary>
     ///
     /// <param name="name">Name of the user or role to which the permission
     /// will be granted. Must be an existing user or role.</param>
@@ -42452,7 +43230,9 @@ public partial class Kinetica
                                                                     proc_name, options ) );
     }
 
-    /// <summary>Grants a proc-level permission to a user or role. (async)
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a proc-level permission to a user or role. (async)
     /// </summary>
     ///
     /// <param name="name">Name of the user or role to which the permission
@@ -42494,7 +43274,9 @@ public partial class Kinetica
                                                                                options ), cancellationToken );
     }
 
-    /// <summary>Grants a system-level permission to a user or role.</summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a system-level permission to a user or role.</summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
     /// operation.</param>
@@ -42507,7 +43289,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Grants a system-level permission to a user or role. (async)
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a system-level permission to a user or role. (async)
     /// </summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
@@ -42524,7 +43308,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Grants a system-level permission to a user or role.</summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a system-level permission to a user or role.</summary>
     ///
     /// <param name="name">Name of the user or role to which the permission
     /// will be granted. Must be an existing user or role.</param>
@@ -42576,7 +43362,9 @@ public partial class Kinetica
                                                                         options ) );
     }
 
-    /// <summary>Grants a system-level permission to a user or role. (async)
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a system-level permission to a user or role. (async)
     /// </summary>
     ///
     /// <param name="name">Name of the user or role to which the permission
@@ -42633,7 +43421,9 @@ public partial class Kinetica
                                                                                    options ), cancellationToken );
     }
 
-    /// <summary>Grants a table-level permission to a user or role.</summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a table-level permission to a user or role.</summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
     /// operation.</param>
@@ -42646,7 +43436,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Grants a table-level permission to a user or role. (async)
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a table-level permission to a user or role. (async)
     /// </summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
@@ -42663,7 +43455,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Grants a table-level permission to a user or role.</summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a table-level permission to a user or role.</summary>
     ///
     /// <param name="name">Name of the user or role to which the permission
     /// will be granted. Must be an existing user or role.</param>
@@ -42736,7 +43530,9 @@ public partial class Kinetica
                                                                       options ) );
     }
 
-    /// <summary>Grants a table-level permission to a user or role. (async)
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="grantPermission(GrantPermissionRequest)">grantPermission</see>
+    /// instead]  Grants a table-level permission to a user or role. (async)
     /// </summary>
     ///
     /// <param name="name">Name of the user or role to which the permission
@@ -44294,8 +45090,9 @@ public partial class Kinetica
     ///                 <term><see
     ///                 cref="RawInsertRecordsRequest.Options.ABORT">ABORT</see>:
     ///                 </term>
-    ///                 <description>Stops the insertion and rejects the entire
-    ///                 batch when any record is incorrect.</description>
+    ///                 <description>Stops the insertion and rejects the
+    ///                 remaining batch when any record is incorrect.
+    ///                 </description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
@@ -44679,8 +45476,9 @@ public partial class Kinetica
     ///                 <term><see
     ///                 cref="RawInsertRecordsRequest.Options.ABORT">ABORT</see>:
     ///                 </term>
-    ///                 <description>Stops the insertion and rejects the entire
-    ///                 batch when any record is incorrect.</description>
+    ///                 <description>Stops the insertion and rejects the
+    ///                 remaining batch when any record is incorrect.
+    ///                 </description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
@@ -44913,21 +45711,63 @@ public partial class Kinetica
     /// <list type="bullet">
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.TYPE_ID">TYPE_ID</see>:
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.CHUNK_COLUMN_MAX_MEMORY">CHUNK_COLUMN_MAX_MEMORY</see>:
     ///         </term>
-    ///         <description>ID of a currently registered <a
-    ///         href="../../../concepts/types/" target="_top">type</a>.
+    ///         <description>Indicates the target maximum data size for each
+    ///         column in a chunk to be used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.CHUNK_MAX_MEMORY">CHUNK_MAX_MEMORY</see>:
+    ///         </term>
+    ///         <description>Indicates the target maximum data size for all
+    ///         columns in a chunk to be used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.CHUNK_SIZE">CHUNK_SIZE</see>:
+    ///         </term>
+    ///         <description>Indicates the number of records per chunk to be
+    ///         used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.COMPRESSION_CODEC">COMPRESSION_CODEC</see>:
+    ///         </term>
+    ///         <description>The default <a
+    ///         href="../../../concepts/column_compression/"
+    ///         target="_top">compression codec</a> for this table's columns.
     ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.NO_ERROR_IF_EXISTS">NO_ERROR_IF_EXISTS</see>:
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FOREIGN_KEYS">FOREIGN_KEYS</see>:
+    ///         </term>
+    ///         <description>Semicolon-separated list of <a
+    ///         href="../../../concepts/tables/#foreign-keys"
+    ///         target="_top">foreign keys</a>, of the format
+    ///         '(source_column_name [, ...]) references
+    ///         target_table_name(primary_key_column_name [, ...]) [as
+    ///         foreign_key_name]'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FOREIGN_SHARD_KEY">FOREIGN_SHARD_KEY</see>:
+    ///         </term>
+    ///         <description>Foreign shard key of the format 'source_column
+    ///         references shard_by_column from
+    ///         target_table(primary_key_column)'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.IS_AUTOMATIC_PARTITION">IS_AUTOMATIC_PARTITION</see>:
     ///         </term>
     ///         <description>If <see
     ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>,
-    ///         prevents an error from occurring if the table already exists
-    ///         and is of the given type.  If a table with the same name but a
-    ///         different type exists, it is still an error.
+    ///         a new partition will be created for values which don't fall
+    ///         into an existing partition.  Currently, only supported for <a
+    ///         href="../../../concepts/tables/#partitioning-by-list"
+    ///         target="_top">list partitions</a>.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -44987,22 +45827,86 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FOREIGN_KEYS">FOREIGN_KEYS</see>:
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.IS_RESULT_TABLE">IS_RESULT_TABLE</see>:
     ///         </term>
-    ///         <description>Semicolon-separated list of <a
-    ///         href="../../../concepts/tables/#foreign-keys"
-    ///         target="_top">foreign keys</a>, of the format
-    ///         '(source_column_name [, ...]) references
-    ///         target_table_name(primary_key_column_name [, ...]) [as
-    ///         foreign_key_name]'.</description>
+    ///         <description>Indicates whether the table is a <a
+    ///         href="../../../concepts/tables_memory_only/"
+    ///         target="_top">memory-only table</a>. A result table cannot
+    ///         contain columns with text_search <a
+    ///         href="../../../concepts/types/#data-handling"
+    ///         target="_top">data-handling</a>, and it will not be retained if
+    ///         the server is restarted.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FOREIGN_SHARD_KEY">FOREIGN_SHARD_KEY</see>:
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.NO_ERROR_IF_EXISTS">NO_ERROR_IF_EXISTS</see>:
     ///         </term>
-    ///         <description>Foreign shard key of the format 'source_column
-    ///         references shard_by_column from
-    ///         target_table(primary_key_column)'.</description>
+    ///         <description>If <see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>,
+    ///         prevents an error from occurring if the table already exists
+    ///         and is of the given type.  If a table with the same name but a
+    ///         different type exists, it is still an error.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>:
+    ///         </term>
+    ///         <description>Comma-separated list of partition definitions,
+    ///         whose format depends on the choice of <see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_TYPE">PARTITION_TYPE</see>.
+    ///         See <a href="../../../concepts/tables/#partitioning-by-range"
+    ///         target="_top">range partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-interval"
+    ///         target="_top">interval partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-list"
+    ///         target="_top">list partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-hash"
+    ///         target="_top">hash partitioning</a>, or <a
+    ///         href="../../../concepts/tables/#partitioning-by-series"
+    ///         target="_top">series partitioning</a> for example formats.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_KEYS">PARTITION_KEYS</see>:
+    ///         </term>
+    ///         <description>Comma-separated list of partition keys, which are
+    ///         the columns or column expressions by which records will be
+    ///         assigned to partitions defined by <see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -45056,59 +45960,11 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_KEYS">PARTITION_KEYS</see>:
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.STRATEGY_DEFINITION">STRATEGY_DEFINITION</see>:
     ///         </term>
-    ///         <description>Comma-separated list of partition keys, which are
-    ///         the columns or column expressions by which records will be
-    ///         assigned to partitions defined by <see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>:
-    ///         </term>
-    ///         <description>Comma-separated list of partition definitions,
-    ///         whose format depends on the choice of <see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_TYPE">PARTITION_TYPE</see>.
-    ///         See <a href="../../../concepts/tables/#partitioning-by-range"
-    ///         target="_top">range partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-interval"
-    ///         target="_top">interval partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-list"
-    ///         target="_top">list partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-hash"
-    ///         target="_top">hash partitioning</a>, or <a
-    ///         href="../../../concepts/tables/#partitioning-by-series"
-    ///         target="_top">series partitioning</a> for example formats.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.IS_AUTOMATIC_PARTITION">IS_AUTOMATIC_PARTITION</see>:
-    ///         </term>
-    ///         <description>If <see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>,
-    ///         a new partition will be created for values which don't fall
-    ///         into an existing partition.  Currently, only supported for <a
-    ///         href="../../../concepts/tables/#partitioning-by-list"
-    ///         target="_top">list partitions</a>.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>.
-    ///         </description>
+    ///         <description>The <a
+    ///         href="../../../rm/concepts/#tier-strategies" target="_top">tier
+    ///         strategy</a> for the table and its columns.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -45120,68 +45976,10 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.CHUNK_SIZE">CHUNK_SIZE</see>:
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.TYPE_ID">TYPE_ID</see>:
     ///         </term>
-    ///         <description>Indicates the number of records per chunk to be
-    ///         used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.CHUNK_COLUMN_MAX_MEMORY">CHUNK_COLUMN_MAX_MEMORY</see>:
-    ///         </term>
-    ///         <description>Indicates the target maximum data size for each
-    ///         column in a chunk to be used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.CHUNK_MAX_MEMORY">CHUNK_MAX_MEMORY</see>:
-    ///         </term>
-    ///         <description>Indicates the target maximum data size for all
-    ///         columns in a chunk to be used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.IS_RESULT_TABLE">IS_RESULT_TABLE</see>:
-    ///         </term>
-    ///         <description>Indicates whether the table is a <a
-    ///         href="../../../concepts/tables_memory_only/"
-    ///         target="_top">memory-only table</a>. A result table cannot
-    ///         contain columns with text_search <a
-    ///         href="../../../concepts/types/#data-handling"
-    ///         target="_top">data-handling</a>, and it will not be retained if
-    ///         the server is restarted.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.STRATEGY_DEFINITION">STRATEGY_DEFINITION</see>:
-    ///         </term>
-    ///         <description>The <a
-    ///         href="../../../rm/concepts/#tier-strategies" target="_top">tier
-    ///         strategy</a> for the table and its columns.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.COMPRESSION_CODEC">COMPRESSION_CODEC</see>:
-    ///         </term>
-    ///         <description>The default <a
-    ///         href="../../../concepts/column_compression/"
-    ///         target="_top">compression codec</a> for this table's columns.
+    ///         <description>ID of a currently registered <a
+    ///         href="../../../concepts/types/" target="_top">type</a>.
     ///         </description>
     ///     </item>
     /// </list>
@@ -45190,16 +45988,33 @@ public partial class Kinetica
     /// <list type="bullet">
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.Options.BAD_RECORD_TABLE_NAME">BAD_RECORD_TABLE_NAME</see>:
+    ///         cref="InsertRecordsFromFilesRequest.Options.AVRO_SCHEMA">AVRO_SCHEMA</see>:
     ///         </term>
-    ///         <description>Name of a table to which records that were
-    ///         rejected are written. The bad-record-table has the following
-    ///         columns: line_number (long), line_rejected (string),
-    ///         error_message (string).  When <see
-    ///         cref="InsertRecordsFromFilesRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>
-    ///         is <see
-    ///         cref="InsertRecordsFromFilesRequest.Options.ABORT">ABORT</see>,
-    ///         bad records table is not populated.</description>
+    ///         <description>String representing the Avro schema, for data that
+    ///         includes only records (i.e. does not embed its own schema).
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.AVRO_SCHEMA_NO_INFERENCE">AVRO_SCHEMA_NO_INFERENCE</see>:
+    ///         </term>
+    ///         <description>Create table solely from the Avro schema
+    ///         definition, when <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.AVRO_SCHEMA">AVRO_SCHEMA</see>
+    ///         exists; do not infer from data.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list></description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -45220,6 +46035,19 @@ public partial class Kinetica
     ///         and total size of the table per rank is limited to <see
     ///         cref="InsertRecordsFromFilesRequest.Options.BAD_RECORD_TABLE_LIMIT">BAD_RECORD_TABLE_LIMIT</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.BAD_RECORD_TABLE_NAME">BAD_RECORD_TABLE_NAME</see>:
+    ///         </term>
+    ///         <description>Name of a table to which records that were
+    ///         rejected are written. The bad-record-table has the following
+    ///         columns: line_number (long), line_rejected (string),
+    ///         error_message (string).  When <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>
+    ///         is <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.ABORT">ABORT</see>,
+    ///         bad records table is not populated.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -45250,29 +46078,50 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>:
     ///         </term>
-    ///         <description>Specifies a comma-delimited list of columns from
-    ///         the source data to load.  If more than one file is being
-    ///         loaded, this list applies to all files.
-    ///         Column numbers can be specified discretely or as a range.  For
-    ///         example, a value of '5,7,1..3' will insert values from the
-    ///         fifth column in the source data into the first column in the
-    ///         target table, from the seventh column in the source data into
-    ///         the second column in the target table, and from the first
-    ///         through third columns in the source data into the third through
-    ///         fifth columns in the target table.
-    ///         If the source data contains a header, column names matching the
-    ///         file header names may be provided instead of column numbers.
-    ///         If the target table doesn't exist, the table will be created
-    ///         with the columns in this order.  If the target table does exist
-    ///         with columns in a different order than the source data, this
-    ///         list can be used to match the order of the target table.  For
-    ///         example, a value of 'C, B, A' will create a three column table
-    ///         with column C, followed by column B, followed by column A; or
-    ///         will insert those fields in that order into a table created
-    ///         with columns in that order.  If the target table exists, the
-    ///         column names must match the source data field names for a
-    ///         name-mapping to be successful.
+    ///         <description>Specifies a comma-delimited list of source-data
+    ///         columns that supply the target table's columns. If more than
+    ///         one file is being loaded, this list applies to all files.
     ///         Mutually exclusive with <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>.
+    ///         This list is a positional mapping onto the target table rather
+    ///         than a filter: the i-th entry identifies the source column that
+    ///         feeds the i-th column of the target table.
+    ///         Entries may be column numbers, column names, or empty.
+    ///         Column numbers are 1-based, specified discretely or as a range.
+    ///         For example, '5,7,,1..3' inserts the fifth source column into
+    ///         the first target column, the seventh into the second, null into
+    ///         the third, and the first through third into the fourth through
+    ///         sixth. A range may descend ('3..1') to reverse that group's
+    ///         order.  Zero is not a valid column number. Numbers are
+    ///         supported only for delimited-text and Avro sources.
+    ///         Column names are strings, matching the source-data field names
+    ///         -- either the file's header names or the names supplied by <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>.
+    ///         Requires that the source data have column names. Names are
+    ///         matched case-sensitively, and a name not present in the source
+    ///         will fail.
+    ///         An empty entry, acting as a placeholder meaning that no source
+    ///         column feeds the corresponding target column.
+    ///         Numbers and names cannot be mixed: a single non-numeric entry
+    ///         causes the entire list to be interpreted as names.
+    ///         If the target table does not exist, it is created with these
+    ///         columns in this order, and the list may name any subset of the
+    ///         source columns.
+    ///         If the target table already exists, the number of entries must
+    ///         equal the target table's column count. Use empty entries to pad
+    ///         the list to the target's width. Because the mapping is
+    ///         positional, this option can also reorder source columns into
+    ///         the target's column order -- for example 'C, B, A' for a target
+    ///         table whose columns are C, B, A.
+    ///         Note: specifying <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
+    ///         disables server-side population of target columns that no
+    ///         source column feeds. Such columns receive NULL instead of their
+    ///         default value, 'init_with_now', or 'init_with_uuid' value; if
+    ///         the column is non-nullable, the record is rejected. To have
+    ///         unfed target columns take their defaults, omit <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
+    ///         and rely on name-based matching, optionally with <see
     ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>.
     ///         </description>
     ///     </item>
@@ -45280,46 +46129,126 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>:
     ///         </term>
-    ///         <description>Specifies a comma-delimited list of columns from
-    ///         the source data to skip.  Mutually exclusive with <see
+    ///         <description>Specifies a comma-delimited list of source-data
+    ///         columns to exclude from the load. If more than one file is
+    ///         being loaded, this list applies to all files.
+    ///         Mutually exclusive with <see
     ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>.
-    ///         </description>
+    ///         Entries may be column names matching the source-data field
+    ///         names (the file's header names, or the names supplied by <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>,
+    ///         matched case-sensitively), or 1-based column numbers. Numbers
+    ///         are supported only for delimited-text sources. Name-based
+    ///         entries require the source data to have column names.
+    ///         Unlike <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>,
+    ///         this option does not change how the remaining source columns
+    ///         are matched to the target table. Matching remains by name and
+    ///         is case-insensitive, so the order and number of source columns
+    ///         need not correspond to the target table's columns.
+    ///         Excluding a source column that corresponds to a target table
+    ///         column causes that target column to be populated from its
+    ///         default value, 'init_with_*' property, or null.  This makes
+    ///         <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>
+    ///         the means of preferring a target column's default over a value
+    ///         present in the source data.
+    ///         Source columns that don't correspond to any target table column
+    ///         need not be listed; they are ignored.
+    ///         If the target table does not exist, the non-excluded source
+    ///         columns define the new table's columns, in source-data order.
+    ///         If the source data has no column names (no header row and no
+    ///         <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>)
+    ///         and this option is given as numbers, the remaining source
+    ///         columns are matched to target columns by position; the source
+    ///         column count must then equal the target table's column count
+    ///         plus the number of columns skipped.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.COMPRESSION_TYPE">COMPRESSION_TYPE</see>:
     ///         </term>
-    ///         <description>Source data compression type.
+    ///         <description>Source data compression type: which files are
+    ///         checked for compression. A checked file compressed as gzip,
+    ///         bzip2, zstd or lz4 is recognized by its format and
+    ///         decompressed; other files are read as is, so a load can mix
+    ///         compressed and uncompressed files. Compressed data that is
+    ///         corrupt or truncated fails the load. Only delimited_text and
+    ///         json files are decompressed; other file types accept only auto
+    ///         and none, and are read as is.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromFilesRequest.Options.NONE">NONE</see>:
     ///                 </term>
-    ///                 <description>No compression.</description>
+    ///                 <description>No decompression: files are read as is.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromFilesRequest.Options.AUTO">AUTO</see>:
     ///                 </term>
-    ///                 <description>Auto detect compression type.
-    ///                 </description>
+    ///                 <description>Decompress files whose names end in .gz,
+    ///                 .bz2, .zst or .lz4.</description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromFilesRequest.Options.GZIP">GZIP</see>:
     ///                 </term>
-    ///                 <description>gzip file compression.</description>
+    ///                 <description>Check every file, whatever its name. Named
+    ///                 for gzip, but any supported format is decompressed.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromFilesRequest.Options.BZIP2">BZIP2</see>:
     ///                 </term>
-    ///                 <description>bzip2 file compression.</description>
+    ///                 <description>Check every file, whatever its name. Named
+    ///                 for bzip2, but any supported format is decompressed.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.ZSTD">ZSTD</see>:
+    ///                 </term>
+    ///                 <description>Check every file, whatever its name. Named
+    ///                 for zstd, but any supported format is decompressed.
+    ///                 </description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
     ///         cref="InsertRecordsFromFilesRequest.Options.AUTO">AUTO</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.CREATE_TABLE_IF_NOT_EXISTS">CREATE_TABLE_IF_NOT_EXISTS</see>:
+    ///         </term>
+    ///         <description>If set to <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>,
+    ///         creates the table specified by <paramref name="table_name" />
+    ///         if it does not already exist.  If set to <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.FALSE">FALSE</see>,
+    ///         returns an error if the table does not already exist.  Not
+    ///         supported with <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.TABLE_PER_FILE">TABLE_PER_FILE</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -45364,6 +46293,34 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.ENABLE_INPLACE_UPDATES">ENABLE_INPLACE_UPDATES</see>:
+    ///         </term>
+    ///         <description>Applies only when upserting (when
+    ///         update_on_existing_pk is true). If set to true (the default),
+    ///         an existing record matched by primary key is modified in place.
+    ///         If set to false, the matched record is updated by deleting it
+    ///         and inserting a replacement (delete and insert), which prevents
+    ///         the change from being reflected in dependent materialized views
+    ///         until they are refreshed.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
     ///         </term>
     ///         <description>Specifies how errors should be handled upon
@@ -45389,7 +46346,9 @@ public partial class Kinetica
     ///                 <term><see
     ///                 cref="InsertRecordsFromFilesRequest.Options.IGNORE_BAD_RECORDS">IGNORE_BAD_RECORDS</see>:
     ///                 </term>
-    ///                 <description>Alias for skip.</description>
+    ///                 <description>Deprecated. Alias for <see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.SKIP">SKIP</see>.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
@@ -45727,6 +46686,13 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE">MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE</see>:
+    ///         </term>
+    ///         <description>Max records to skip due to schema related errors,
+    ///         before failing.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.MAX_RECORDS_TO_LOAD">MAX_RECORDS_TO_LOAD</see>:
     ///         </term>
     ///         <description>Limit the number of records to load in this
@@ -45742,28 +46708,54 @@ public partial class Kinetica
     ///         cref="InsertRecordsFromFilesRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>:
     ///         </term>
     ///         <description>Specifies a comma-delimited list of column names
-    ///         to be used as the source-data column names.  If the file has a
-    ///         header row (i.e., <see
+    ///         to be used as the source-data column names. Supported for
+    ///         delimited-text sources only.
+    ///         The i-th name in this list applies to the i-th column in the
+    ///         file. If the file has a header row (i.e., <see
     ///         cref="InsertRecordsFromFilesRequest.Options.TEXT_HAS_HEADER">TEXT_HAS_HEADER</see>
     ///         is <see
     ///         cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>),
-    ///         these names override the file's header names.  If the file has
-    ///         no header row, these names are used as the source-data column
-    ///         names. Either way, the i-th name in this list applies to the
-    ///         i-th column in the file, enabling name-based matching against
-    ///         the target table's columns (and use with <see
+    ///         these names override the file's header names. If the file has
+    ///         no header row, these names become the source-data column names.
+    ///         Naming the source columns enables name-based matching against
+    ///         the target table's columns, and permits name-based <see
     ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
     ///         / <see
-    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>).
-    ///         </description>
+    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>,
+    ///         which otherwise require a header row.
+    ///         Note: for a source with no header row, supplying this option
+    ///         changes how source columns are matched to target columns --
+    ///         from positional matching to matching by name. Target columns
+    ///         with no matching source column are then populated from their
+    ///         defaults or null rather than being filled positionally.
+    ///         The list is not validated against the file's actual column
+    ///         count. If it is shorter, the trailing source columns are left
+    ///         unnamed.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.NUM_TASKS_PER_RANK">NUM_TASKS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of tasks for reading file per rank. Default
-    ///         will be system configuration parameter,
-    ///         external_file_reader_num_tasks.</description>
+    ///         will be system configuration parameter, <a
+    ///         href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -45803,13 +46795,6 @@ public partial class Kinetica
     ///         cref="InsertRecordsFromFilesRequest.Options.SCHEMA_REGISTRY_MAX_CONSECUTIVE_CONNECTION_FAILURES">SCHEMA_REGISTRY_MAX_CONSECUTIVE_CONNECTION_FAILURES</see>:
     ///         </term>
     ///         <description>Max records to skip due to SR connection failures,
-    ///         before failing.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.Options.MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE">MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE</see>:
-    ///         </term>
-    ///         <description>Max records to skip due to schema related errors,
     ///         before failing.</description>
     ///     </item>
     ///     <item>
@@ -46033,6 +47018,19 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.TRANSFORMATIONS">TRANSFORMATIONS</see>:
+    ///         </term>
+    ///         <description>Comma-separated expressions, one per target table
+    ///         column.  Each expression is evaluated per record.  Empty
+    ///         entries (two consecutive commas) mean no transformation for
+    ///         that column -- the value is resolved from the input record,
+    ///         table default, NULL, or an error. Expressions may reference
+    ///         input columns by name or by position ($1 for the first input
+    ///         column, $2 for the second, etc.). The default value is ''.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.TRIM_SPACE">TRIM_SPACE</see>:
     ///         </term>
     ///         <description>If set to <see
@@ -46140,34 +47138,6 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.Options.ENABLE_INPLACE_UPDATES">ENABLE_INPLACE_UPDATES</see>:
-    ///         </term>
-    ///         <description>Applies only when upserting (when
-    ///         update_on_existing_pk is true). If set to true (the default),
-    ///         an existing record matched by primary key is modified in place.
-    ///         If set to false, the matched record is updated by deleting it
-    ///         and inserting a replacement (delete and insert), which prevents
-    ///         the change from being reflected in dependent materialized views
-    ///         until they are refreshed.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromFilesRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>:
     ///         </term>
     ///         <description>Specifies the record collision policy for
@@ -46207,19 +47177,6 @@ public partial class Kinetica
     ///         </list>
     ///         The default value is <see
     ///         cref="InsertRecordsFromFilesRequest.Options.FALSE">FALSE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.Options.TRANSFORMATIONS">TRANSFORMATIONS</see>:
-    ///         </term>
-    ///         <description>Comma-separated expressions, one per target table
-    ///         column.  Each expression is evaluated per record.  Empty
-    ///         entries (two consecutive commas) mean no transformation for
-    ///         that column -- the value is resolved from the input record,
-    ///         table default, NULL, or an error. Expressions may reference
-    ///         input columns by name or by position ($1 for the first input
-    ///         column, $2 for the second, etc.). The default value is ''.
     ///         </description>
     ///     </item>
     /// </list>
@@ -46312,21 +47269,63 @@ public partial class Kinetica
     /// <list type="bullet">
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.TYPE_ID">TYPE_ID</see>:
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.CHUNK_COLUMN_MAX_MEMORY">CHUNK_COLUMN_MAX_MEMORY</see>:
     ///         </term>
-    ///         <description>ID of a currently registered <a
-    ///         href="../../../concepts/types/" target="_top">type</a>.
+    ///         <description>Indicates the target maximum data size for each
+    ///         column in a chunk to be used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.CHUNK_MAX_MEMORY">CHUNK_MAX_MEMORY</see>:
+    ///         </term>
+    ///         <description>Indicates the target maximum data size for all
+    ///         columns in a chunk to be used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.CHUNK_SIZE">CHUNK_SIZE</see>:
+    ///         </term>
+    ///         <description>Indicates the number of records per chunk to be
+    ///         used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.COMPRESSION_CODEC">COMPRESSION_CODEC</see>:
+    ///         </term>
+    ///         <description>The default <a
+    ///         href="../../../concepts/column_compression/"
+    ///         target="_top">compression codec</a> for this table's columns.
     ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.NO_ERROR_IF_EXISTS">NO_ERROR_IF_EXISTS</see>:
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FOREIGN_KEYS">FOREIGN_KEYS</see>:
+    ///         </term>
+    ///         <description>Semicolon-separated list of <a
+    ///         href="../../../concepts/tables/#foreign-keys"
+    ///         target="_top">foreign keys</a>, of the format
+    ///         '(source_column_name [, ...]) references
+    ///         target_table_name(primary_key_column_name [, ...]) [as
+    ///         foreign_key_name]'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FOREIGN_SHARD_KEY">FOREIGN_SHARD_KEY</see>:
+    ///         </term>
+    ///         <description>Foreign shard key of the format 'source_column
+    ///         references shard_by_column from
+    ///         target_table(primary_key_column)'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.IS_AUTOMATIC_PARTITION">IS_AUTOMATIC_PARTITION</see>:
     ///         </term>
     ///         <description>If <see
     ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>,
-    ///         prevents an error from occurring if the table already exists
-    ///         and is of the given type.  If a table with the same name but a
-    ///         different type exists, it is still an error.
+    ///         a new partition will be created for values which don't fall
+    ///         into an existing partition.  Currently, only supported for <a
+    ///         href="../../../concepts/tables/#partitioning-by-list"
+    ///         target="_top">list partitions</a>.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -46386,22 +47385,86 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FOREIGN_KEYS">FOREIGN_KEYS</see>:
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.IS_RESULT_TABLE">IS_RESULT_TABLE</see>:
     ///         </term>
-    ///         <description>Semicolon-separated list of <a
-    ///         href="../../../concepts/tables/#foreign-keys"
-    ///         target="_top">foreign keys</a>, of the format
-    ///         '(source_column_name [, ...]) references
-    ///         target_table_name(primary_key_column_name [, ...]) [as
-    ///         foreign_key_name]'.</description>
+    ///         <description>Indicates whether the table is a <a
+    ///         href="../../../concepts/tables_memory_only/"
+    ///         target="_top">memory-only table</a>. A result table cannot
+    ///         contain columns with text_search <a
+    ///         href="../../../concepts/types/#data-handling"
+    ///         target="_top">data-handling</a>, and it will not be retained if
+    ///         the server is restarted.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FOREIGN_SHARD_KEY">FOREIGN_SHARD_KEY</see>:
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.NO_ERROR_IF_EXISTS">NO_ERROR_IF_EXISTS</see>:
     ///         </term>
-    ///         <description>Foreign shard key of the format 'source_column
-    ///         references shard_by_column from
-    ///         target_table(primary_key_column)'.</description>
+    ///         <description>If <see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>,
+    ///         prevents an error from occurring if the table already exists
+    ///         and is of the given type.  If a table with the same name but a
+    ///         different type exists, it is still an error.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>:
+    ///         </term>
+    ///         <description>Comma-separated list of partition definitions,
+    ///         whose format depends on the choice of <see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_TYPE">PARTITION_TYPE</see>.
+    ///         See <a href="../../../concepts/tables/#partitioning-by-range"
+    ///         target="_top">range partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-interval"
+    ///         target="_top">interval partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-list"
+    ///         target="_top">list partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-hash"
+    ///         target="_top">hash partitioning</a>, or <a
+    ///         href="../../../concepts/tables/#partitioning-by-series"
+    ///         target="_top">series partitioning</a> for example formats.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_KEYS">PARTITION_KEYS</see>:
+    ///         </term>
+    ///         <description>Comma-separated list of partition keys, which are
+    ///         the columns or column expressions by which records will be
+    ///         assigned to partitions defined by <see
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -46455,59 +47518,11 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_KEYS">PARTITION_KEYS</see>:
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.STRATEGY_DEFINITION">STRATEGY_DEFINITION</see>:
     ///         </term>
-    ///         <description>Comma-separated list of partition keys, which are
-    ///         the columns or column expressions by which records will be
-    ///         assigned to partitions defined by <see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>:
-    ///         </term>
-    ///         <description>Comma-separated list of partition definitions,
-    ///         whose format depends on the choice of <see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.PARTITION_TYPE">PARTITION_TYPE</see>.
-    ///         See <a href="../../../concepts/tables/#partitioning-by-range"
-    ///         target="_top">range partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-interval"
-    ///         target="_top">interval partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-list"
-    ///         target="_top">list partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-hash"
-    ///         target="_top">hash partitioning</a>, or <a
-    ///         href="../../../concepts/tables/#partitioning-by-series"
-    ///         target="_top">series partitioning</a> for example formats.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.IS_AUTOMATIC_PARTITION">IS_AUTOMATIC_PARTITION</see>:
-    ///         </term>
-    ///         <description>If <see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>,
-    ///         a new partition will be created for values which don't fall
-    ///         into an existing partition.  Currently, only supported for <a
-    ///         href="../../../concepts/tables/#partitioning-by-list"
-    ///         target="_top">list partitions</a>.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>.
-    ///         </description>
+    ///         <description>The <a
+    ///         href="../../../rm/concepts/#tier-strategies" target="_top">tier
+    ///         strategy</a> for the table and its columns.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -46519,68 +47534,10 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.CHUNK_SIZE">CHUNK_SIZE</see>:
+    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.TYPE_ID">TYPE_ID</see>:
     ///         </term>
-    ///         <description>Indicates the number of records per chunk to be
-    ///         used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.CHUNK_COLUMN_MAX_MEMORY">CHUNK_COLUMN_MAX_MEMORY</see>:
-    ///         </term>
-    ///         <description>Indicates the target maximum data size for each
-    ///         column in a chunk to be used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.CHUNK_MAX_MEMORY">CHUNK_MAX_MEMORY</see>:
-    ///         </term>
-    ///         <description>Indicates the target maximum data size for all
-    ///         columns in a chunk to be used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.IS_RESULT_TABLE">IS_RESULT_TABLE</see>:
-    ///         </term>
-    ///         <description>Indicates whether the table is a <a
-    ///         href="../../../concepts/tables_memory_only/"
-    ///         target="_top">memory-only table</a>. A result table cannot
-    ///         contain columns with text_search <a
-    ///         href="../../../concepts/types/#data-handling"
-    ///         target="_top">data-handling</a>, and it will not be retained if
-    ///         the server is restarted.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.FALSE">FALSE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.STRATEGY_DEFINITION">STRATEGY_DEFINITION</see>:
-    ///         </term>
-    ///         <description>The <a
-    ///         href="../../../rm/concepts/#tier-strategies" target="_top">tier
-    ///         strategy</a> for the table and its columns.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.CreateTableOptions.COMPRESSION_CODEC">COMPRESSION_CODEC</see>:
-    ///         </term>
-    ///         <description>The default <a
-    ///         href="../../../concepts/column_compression/"
-    ///         target="_top">compression codec</a> for this table's columns.
+    ///         <description>ID of a currently registered <a
+    ///         href="../../../concepts/types/" target="_top">type</a>.
     ///         </description>
     ///     </item>
     /// </list>
@@ -46589,16 +47546,33 @@ public partial class Kinetica
     /// <list type="bullet">
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.Options.BAD_RECORD_TABLE_NAME">BAD_RECORD_TABLE_NAME</see>:
+    ///         cref="InsertRecordsFromFilesRequest.Options.AVRO_SCHEMA">AVRO_SCHEMA</see>:
     ///         </term>
-    ///         <description>Name of a table to which records that were
-    ///         rejected are written. The bad-record-table has the following
-    ///         columns: line_number (long), line_rejected (string),
-    ///         error_message (string).  When <see
-    ///         cref="InsertRecordsFromFilesRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>
-    ///         is <see
-    ///         cref="InsertRecordsFromFilesRequest.Options.ABORT">ABORT</see>,
-    ///         bad records table is not populated.</description>
+    ///         <description>String representing the Avro schema, for data that
+    ///         includes only records (i.e. does not embed its own schema).
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.AVRO_SCHEMA_NO_INFERENCE">AVRO_SCHEMA_NO_INFERENCE</see>:
+    ///         </term>
+    ///         <description>Create table solely from the Avro schema
+    ///         definition, when <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.AVRO_SCHEMA">AVRO_SCHEMA</see>
+    ///         exists; do not infer from data.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list></description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -46619,6 +47593,19 @@ public partial class Kinetica
     ///         and total size of the table per rank is limited to <see
     ///         cref="InsertRecordsFromFilesRequest.Options.BAD_RECORD_TABLE_LIMIT">BAD_RECORD_TABLE_LIMIT</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.BAD_RECORD_TABLE_NAME">BAD_RECORD_TABLE_NAME</see>:
+    ///         </term>
+    ///         <description>Name of a table to which records that were
+    ///         rejected are written. The bad-record-table has the following
+    ///         columns: line_number (long), line_rejected (string),
+    ///         error_message (string).  When <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>
+    ///         is <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.ABORT">ABORT</see>,
+    ///         bad records table is not populated.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -46649,29 +47636,50 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>:
     ///         </term>
-    ///         <description>Specifies a comma-delimited list of columns from
-    ///         the source data to load.  If more than one file is being
-    ///         loaded, this list applies to all files.
-    ///         Column numbers can be specified discretely or as a range.  For
-    ///         example, a value of '5,7,1..3' will insert values from the
-    ///         fifth column in the source data into the first column in the
-    ///         target table, from the seventh column in the source data into
-    ///         the second column in the target table, and from the first
-    ///         through third columns in the source data into the third through
-    ///         fifth columns in the target table.
-    ///         If the source data contains a header, column names matching the
-    ///         file header names may be provided instead of column numbers.
-    ///         If the target table doesn't exist, the table will be created
-    ///         with the columns in this order.  If the target table does exist
-    ///         with columns in a different order than the source data, this
-    ///         list can be used to match the order of the target table.  For
-    ///         example, a value of 'C, B, A' will create a three column table
-    ///         with column C, followed by column B, followed by column A; or
-    ///         will insert those fields in that order into a table created
-    ///         with columns in that order.  If the target table exists, the
-    ///         column names must match the source data field names for a
-    ///         name-mapping to be successful.
+    ///         <description>Specifies a comma-delimited list of source-data
+    ///         columns that supply the target table's columns. If more than
+    ///         one file is being loaded, this list applies to all files.
     ///         Mutually exclusive with <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>.
+    ///         This list is a positional mapping onto the target table rather
+    ///         than a filter: the i-th entry identifies the source column that
+    ///         feeds the i-th column of the target table.
+    ///         Entries may be column numbers, column names, or empty.
+    ///         Column numbers are 1-based, specified discretely or as a range.
+    ///         For example, '5,7,,1..3' inserts the fifth source column into
+    ///         the first target column, the seventh into the second, null into
+    ///         the third, and the first through third into the fourth through
+    ///         sixth. A range may descend ('3..1') to reverse that group's
+    ///         order.  Zero is not a valid column number. Numbers are
+    ///         supported only for delimited-text and Avro sources.
+    ///         Column names are strings, matching the source-data field names
+    ///         -- either the file's header names or the names supplied by <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>.
+    ///         Requires that the source data have column names. Names are
+    ///         matched case-sensitively, and a name not present in the source
+    ///         will fail.
+    ///         An empty entry, acting as a placeholder meaning that no source
+    ///         column feeds the corresponding target column.
+    ///         Numbers and names cannot be mixed: a single non-numeric entry
+    ///         causes the entire list to be interpreted as names.
+    ///         If the target table does not exist, it is created with these
+    ///         columns in this order, and the list may name any subset of the
+    ///         source columns.
+    ///         If the target table already exists, the number of entries must
+    ///         equal the target table's column count. Use empty entries to pad
+    ///         the list to the target's width. Because the mapping is
+    ///         positional, this option can also reorder source columns into
+    ///         the target's column order -- for example 'C, B, A' for a target
+    ///         table whose columns are C, B, A.
+    ///         Note: specifying <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
+    ///         disables server-side population of target columns that no
+    ///         source column feeds. Such columns receive NULL instead of their
+    ///         default value, 'init_with_now', or 'init_with_uuid' value; if
+    ///         the column is non-nullable, the record is rejected. To have
+    ///         unfed target columns take their defaults, omit <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
+    ///         and rely on name-based matching, optionally with <see
     ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>.
     ///         </description>
     ///     </item>
@@ -46679,46 +47687,126 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>:
     ///         </term>
-    ///         <description>Specifies a comma-delimited list of columns from
-    ///         the source data to skip.  Mutually exclusive with <see
+    ///         <description>Specifies a comma-delimited list of source-data
+    ///         columns to exclude from the load. If more than one file is
+    ///         being loaded, this list applies to all files.
+    ///         Mutually exclusive with <see
     ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>.
-    ///         </description>
+    ///         Entries may be column names matching the source-data field
+    ///         names (the file's header names, or the names supplied by <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>,
+    ///         matched case-sensitively), or 1-based column numbers. Numbers
+    ///         are supported only for delimited-text sources. Name-based
+    ///         entries require the source data to have column names.
+    ///         Unlike <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>,
+    ///         this option does not change how the remaining source columns
+    ///         are matched to the target table. Matching remains by name and
+    ///         is case-insensitive, so the order and number of source columns
+    ///         need not correspond to the target table's columns.
+    ///         Excluding a source column that corresponds to a target table
+    ///         column causes that target column to be populated from its
+    ///         default value, 'init_with_*' property, or null.  This makes
+    ///         <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>
+    ///         the means of preferring a target column's default over a value
+    ///         present in the source data.
+    ///         Source columns that don't correspond to any target table column
+    ///         need not be listed; they are ignored.
+    ///         If the target table does not exist, the non-excluded source
+    ///         columns define the new table's columns, in source-data order.
+    ///         If the source data has no column names (no header row and no
+    ///         <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>)
+    ///         and this option is given as numbers, the remaining source
+    ///         columns are matched to target columns by position; the source
+    ///         column count must then equal the target table's column count
+    ///         plus the number of columns skipped.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.COMPRESSION_TYPE">COMPRESSION_TYPE</see>:
     ///         </term>
-    ///         <description>Source data compression type.
+    ///         <description>Source data compression type: which files are
+    ///         checked for compression. A checked file compressed as gzip,
+    ///         bzip2, zstd or lz4 is recognized by its format and
+    ///         decompressed; other files are read as is, so a load can mix
+    ///         compressed and uncompressed files. Compressed data that is
+    ///         corrupt or truncated fails the load. Only delimited_text and
+    ///         json files are decompressed; other file types accept only auto
+    ///         and none, and are read as is.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromFilesRequest.Options.NONE">NONE</see>:
     ///                 </term>
-    ///                 <description>No compression.</description>
+    ///                 <description>No decompression: files are read as is.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromFilesRequest.Options.AUTO">AUTO</see>:
     ///                 </term>
-    ///                 <description>Auto detect compression type.
-    ///                 </description>
+    ///                 <description>Decompress files whose names end in .gz,
+    ///                 .bz2, .zst or .lz4.</description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromFilesRequest.Options.GZIP">GZIP</see>:
     ///                 </term>
-    ///                 <description>gzip file compression.</description>
+    ///                 <description>Check every file, whatever its name. Named
+    ///                 for gzip, but any supported format is decompressed.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromFilesRequest.Options.BZIP2">BZIP2</see>:
     ///                 </term>
-    ///                 <description>bzip2 file compression.</description>
+    ///                 <description>Check every file, whatever its name. Named
+    ///                 for bzip2, but any supported format is decompressed.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.ZSTD">ZSTD</see>:
+    ///                 </term>
+    ///                 <description>Check every file, whatever its name. Named
+    ///                 for zstd, but any supported format is decompressed.
+    ///                 </description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
     ///         cref="InsertRecordsFromFilesRequest.Options.AUTO">AUTO</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.CREATE_TABLE_IF_NOT_EXISTS">CREATE_TABLE_IF_NOT_EXISTS</see>:
+    ///         </term>
+    ///         <description>If set to <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>,
+    ///         creates the table specified by <paramref name="table_name" />
+    ///         if it does not already exist.  If set to <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.FALSE">FALSE</see>,
+    ///         returns an error if the table does not already exist.  Not
+    ///         supported with <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.TABLE_PER_FILE">TABLE_PER_FILE</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -46763,6 +47851,34 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.ENABLE_INPLACE_UPDATES">ENABLE_INPLACE_UPDATES</see>:
+    ///         </term>
+    ///         <description>Applies only when upserting (when
+    ///         update_on_existing_pk is true). If set to true (the default),
+    ///         an existing record matched by primary key is modified in place.
+    ///         If set to false, the matched record is updated by deleting it
+    ///         and inserting a replacement (delete and insert), which prevents
+    ///         the change from being reflected in dependent materialized views
+    ///         until they are refreshed.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
     ///         </term>
     ///         <description>Specifies how errors should be handled upon
@@ -46788,7 +47904,9 @@ public partial class Kinetica
     ///                 <term><see
     ///                 cref="InsertRecordsFromFilesRequest.Options.IGNORE_BAD_RECORDS">IGNORE_BAD_RECORDS</see>:
     ///                 </term>
-    ///                 <description>Alias for skip.</description>
+    ///                 <description>Deprecated. Alias for <see
+    ///                 cref="InsertRecordsFromFilesRequest.Options.SKIP">SKIP</see>.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
@@ -47126,6 +48244,13 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE">MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE</see>:
+    ///         </term>
+    ///         <description>Max records to skip due to schema related errors,
+    ///         before failing.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.MAX_RECORDS_TO_LOAD">MAX_RECORDS_TO_LOAD</see>:
     ///         </term>
     ///         <description>Limit the number of records to load in this
@@ -47141,28 +48266,54 @@ public partial class Kinetica
     ///         cref="InsertRecordsFromFilesRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>:
     ///         </term>
     ///         <description>Specifies a comma-delimited list of column names
-    ///         to be used as the source-data column names.  If the file has a
-    ///         header row (i.e., <see
+    ///         to be used as the source-data column names. Supported for
+    ///         delimited-text sources only.
+    ///         The i-th name in this list applies to the i-th column in the
+    ///         file. If the file has a header row (i.e., <see
     ///         cref="InsertRecordsFromFilesRequest.Options.TEXT_HAS_HEADER">TEXT_HAS_HEADER</see>
     ///         is <see
     ///         cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>),
-    ///         these names override the file's header names.  If the file has
-    ///         no header row, these names are used as the source-data column
-    ///         names. Either way, the i-th name in this list applies to the
-    ///         i-th column in the file, enabling name-based matching against
-    ///         the target table's columns (and use with <see
+    ///         these names override the file's header names. If the file has
+    ///         no header row, these names become the source-data column names.
+    ///         Naming the source columns enables name-based matching against
+    ///         the target table's columns, and permits name-based <see
     ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
     ///         / <see
-    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>).
-    ///         </description>
+    ///         cref="InsertRecordsFromFilesRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>,
+    ///         which otherwise require a header row.
+    ///         Note: for a source with no header row, supplying this option
+    ///         changes how source columns are matched to target columns --
+    ///         from positional matching to matching by name. Target columns
+    ///         with no matching source column are then populated from their
+    ///         defaults or null rather than being filled positionally.
+    ///         The list is not validated against the file's actual column
+    ///         count. If it is shorter, the trailing source columns are left
+    ///         unnamed.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.NUM_TASKS_PER_RANK">NUM_TASKS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of tasks for reading file per rank. Default
-    ///         will be system configuration parameter,
-    ///         external_file_reader_num_tasks.</description>
+    ///         will be system configuration parameter, <a
+    ///         href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -47202,13 +48353,6 @@ public partial class Kinetica
     ///         cref="InsertRecordsFromFilesRequest.Options.SCHEMA_REGISTRY_MAX_CONSECUTIVE_CONNECTION_FAILURES">SCHEMA_REGISTRY_MAX_CONSECUTIVE_CONNECTION_FAILURES</see>:
     ///         </term>
     ///         <description>Max records to skip due to SR connection failures,
-    ///         before failing.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.Options.MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE">MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE</see>:
-    ///         </term>
-    ///         <description>Max records to skip due to schema related errors,
     ///         before failing.</description>
     ///     </item>
     ///     <item>
@@ -47432,6 +48576,19 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="InsertRecordsFromFilesRequest.Options.TRANSFORMATIONS">TRANSFORMATIONS</see>:
+    ///         </term>
+    ///         <description>Comma-separated expressions, one per target table
+    ///         column.  Each expression is evaluated per record.  Empty
+    ///         entries (two consecutive commas) mean no transformation for
+    ///         that column -- the value is resolved from the input record,
+    ///         table default, NULL, or an error. Expressions may reference
+    ///         input columns by name or by position ($1 for the first input
+    ///         column, $2 for the second, etc.). The default value is ''.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.TRIM_SPACE">TRIM_SPACE</see>:
     ///         </term>
     ///         <description>If set to <see
@@ -47539,34 +48696,6 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.Options.ENABLE_INPLACE_UPDATES">ENABLE_INPLACE_UPDATES</see>:
-    ///         </term>
-    ///         <description>Applies only when upserting (when
-    ///         update_on_existing_pk is true). If set to true (the default),
-    ///         an existing record matched by primary key is modified in place.
-    ///         If set to false, the matched record is updated by deleting it
-    ///         and inserting a replacement (delete and insert), which prevents
-    ///         the change from being reflected in dependent materialized views
-    ///         until they are refreshed.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromFilesRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="InsertRecordsFromFilesRequest.Options.TRUE">TRUE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
     ///         cref="InsertRecordsFromFilesRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>:
     ///         </term>
     ///         <description>Specifies the record collision policy for
@@ -47606,19 +48735,6 @@ public partial class Kinetica
     ///         </list>
     ///         The default value is <see
     ///         cref="InsertRecordsFromFilesRequest.Options.FALSE">FALSE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromFilesRequest.Options.TRANSFORMATIONS">TRANSFORMATIONS</see>:
-    ///         </term>
-    ///         <description>Comma-separated expressions, one per target table
-    ///         column.  Each expression is evaluated per record.  Empty
-    ///         entries (two consecutive commas) mean no transformation for
-    ///         that column -- the value is resolved from the input record,
-    ///         table default, NULL, or an error. Expressions may reference
-    ///         input columns by name or by position ($1 for the first input
-    ///         column, $2 for the second, etc.). The default value is ''.
     ///         </description>
     ///     </item>
     /// </list>
@@ -47704,21 +48820,63 @@ public partial class Kinetica
     /// <list type="bullet">
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TYPE_ID">TYPE_ID</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.CHUNK_COLUMN_MAX_MEMORY">CHUNK_COLUMN_MAX_MEMORY</see>:
     ///         </term>
-    ///         <description>ID of a currently registered <a
-    ///         href="../../../concepts/types/" target="_top">type</a>. The
-    ///         default value is ''.</description>
+    ///         <description>Indicates the target maximum data size for each
+    ///         column in a chunk to be used for this table.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.NO_ERROR_IF_EXISTS">NO_ERROR_IF_EXISTS</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.CHUNK_MAX_MEMORY">CHUNK_MAX_MEMORY</see>:
+    ///         </term>
+    ///         <description>Indicates the target maximum data size for all
+    ///         columns in a chunk to be used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.CHUNK_SIZE">CHUNK_SIZE</see>:
+    ///         </term>
+    ///         <description>Indicates the number of records per chunk to be
+    ///         used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.COMPRESSION_CODEC">COMPRESSION_CODEC</see>:
+    ///         </term>
+    ///         <description>The default <a
+    ///         href="../../../concepts/column_compression/"
+    ///         target="_top">compression codec</a> for this table's columns.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FOREIGN_KEYS">FOREIGN_KEYS</see>:
+    ///         </term>
+    ///         <description>Semicolon-separated list of <a
+    ///         href="../../../concepts/tables/#foreign-keys"
+    ///         target="_top">foreign keys</a>, of the format
+    ///         '(source_column_name [, ...]) references
+    ///         target_table_name(primary_key_column_name [, ...]) [as
+    ///         foreign_key_name]'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FOREIGN_SHARD_KEY">FOREIGN_SHARD_KEY</see>:
+    ///         </term>
+    ///         <description>Foreign shard key of the format 'source_column
+    ///         references shard_by_column from
+    ///         target_table(primary_key_column)'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.IS_AUTOMATIC_PARTITION">IS_AUTOMATIC_PARTITION</see>:
     ///         </term>
     ///         <description>If <see
     ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>,
-    ///         prevents an error from occurring if the table already exists
-    ///         and is of the given type.  If a table with the same ID but a
-    ///         different type exists, it is still an error.
+    ///         a new partition will be created for values which don't fall
+    ///         into an existing partition.  Currently only supported for <a
+    ///         href="../../../concepts/tables/#partitioning-by-list"
+    ///         target="_top">list partitions</a>.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -47778,22 +48936,86 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FOREIGN_KEYS">FOREIGN_KEYS</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.IS_RESULT_TABLE">IS_RESULT_TABLE</see>:
     ///         </term>
-    ///         <description>Semicolon-separated list of <a
-    ///         href="../../../concepts/tables/#foreign-keys"
-    ///         target="_top">foreign keys</a>, of the format
-    ///         '(source_column_name [, ...]) references
-    ///         target_table_name(primary_key_column_name [, ...]) [as
-    ///         foreign_key_name]'.</description>
+    ///         <description>Indicates whether the table is a <a
+    ///         href="../../../concepts/tables_memory_only/"
+    ///         target="_top">memory-only table</a>. A result table cannot
+    ///         contain columns with text_search <a
+    ///         href="../../../concepts/types/#data-handling"
+    ///         target="_top">data-handling</a>, and it will not be retained if
+    ///         the server is restarted.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FOREIGN_SHARD_KEY">FOREIGN_SHARD_KEY</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.NO_ERROR_IF_EXISTS">NO_ERROR_IF_EXISTS</see>:
     ///         </term>
-    ///         <description>Foreign shard key of the format 'source_column
-    ///         references shard_by_column from
-    ///         target_table(primary_key_column)'.</description>
+    ///         <description>If <see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>,
+    ///         prevents an error from occurring if the table already exists
+    ///         and is of the given type.  If a table with the same ID but a
+    ///         different type exists, it is still an error.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>:
+    ///         </term>
+    ///         <description>Comma-separated list of partition definitions,
+    ///         whose format depends on the choice of <see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_TYPE">PARTITION_TYPE</see>.
+    ///         See <a href="../../../concepts/tables/#partitioning-by-range"
+    ///         target="_top">range partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-interval"
+    ///         target="_top">interval partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-list"
+    ///         target="_top">list partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-hash"
+    ///         target="_top">hash partitioning</a>, or <a
+    ///         href="../../../concepts/tables/#partitioning-by-series"
+    ///         target="_top">series partitioning</a> for example formats.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_KEYS">PARTITION_KEYS</see>:
+    ///         </term>
+    ///         <description>Comma-separated list of partition keys, which are
+    ///         the columns or column expressions by which records will be
+    ///         assigned to partitions defined by <see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -47847,59 +49069,11 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_KEYS">PARTITION_KEYS</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.STRATEGY_DEFINITION">STRATEGY_DEFINITION</see>:
     ///         </term>
-    ///         <description>Comma-separated list of partition keys, which are
-    ///         the columns or column expressions by which records will be
-    ///         assigned to partitions defined by <see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>:
-    ///         </term>
-    ///         <description>Comma-separated list of partition definitions,
-    ///         whose format depends on the choice of <see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_TYPE">PARTITION_TYPE</see>.
-    ///         See <a href="../../../concepts/tables/#partitioning-by-range"
-    ///         target="_top">range partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-interval"
-    ///         target="_top">interval partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-list"
-    ///         target="_top">list partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-hash"
-    ///         target="_top">hash partitioning</a>, or <a
-    ///         href="../../../concepts/tables/#partitioning-by-series"
-    ///         target="_top">series partitioning</a> for example formats.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.IS_AUTOMATIC_PARTITION">IS_AUTOMATIC_PARTITION</see>:
-    ///         </term>
-    ///         <description>If <see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>,
-    ///         a new partition will be created for values which don't fall
-    ///         into an existing partition.  Currently only supported for <a
-    ///         href="../../../concepts/tables/#partitioning-by-list"
-    ///         target="_top">list partitions</a>.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>.
-    ///         </description>
+    ///         <description>The <a
+    ///         href="../../../rm/concepts/#tier-strategies" target="_top">tier
+    ///         strategy</a> for the table and its columns.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -47911,69 +49085,11 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.CHUNK_SIZE">CHUNK_SIZE</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TYPE_ID">TYPE_ID</see>:
     ///         </term>
-    ///         <description>Indicates the number of records per chunk to be
-    ///         used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.CHUNK_COLUMN_MAX_MEMORY">CHUNK_COLUMN_MAX_MEMORY</see>:
-    ///         </term>
-    ///         <description>Indicates the target maximum data size for each
-    ///         column in a chunk to be used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.CHUNK_MAX_MEMORY">CHUNK_MAX_MEMORY</see>:
-    ///         </term>
-    ///         <description>Indicates the target maximum data size for all
-    ///         columns in a chunk to be used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.IS_RESULT_TABLE">IS_RESULT_TABLE</see>:
-    ///         </term>
-    ///         <description>Indicates whether the table is a <a
-    ///         href="../../../concepts/tables_memory_only/"
-    ///         target="_top">memory-only table</a>. A result table cannot
-    ///         contain columns with text_search <a
-    ///         href="../../../concepts/types/#data-handling"
-    ///         target="_top">data-handling</a>, and it will not be retained if
-    ///         the server is restarted.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.STRATEGY_DEFINITION">STRATEGY_DEFINITION</see>:
-    ///         </term>
-    ///         <description>The <a
-    ///         href="../../../rm/concepts/#tier-strategies" target="_top">tier
-    ///         strategy</a> for the table and its columns.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.COMPRESSION_CODEC">COMPRESSION_CODEC</see>:
-    ///         </term>
-    ///         <description>The default <a
-    ///         href="../../../concepts/column_compression/"
-    ///         target="_top">compression codec</a> for this table's columns.
-    ///         </description>
+    ///         <description>ID of a currently registered <a
+    ///         href="../../../concepts/types/" target="_top">type</a>. The
+    ///         default value is ''.</description>
     ///     </item>
     /// </list>
     /// The default value is an empty Dictionary.</param>
@@ -47981,12 +49097,33 @@ public partial class Kinetica
     /// <list type="bullet">
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.Options.BAD_RECORD_TABLE_NAME">BAD_RECORD_TABLE_NAME</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.Options.AVRO_SCHEMA">AVRO_SCHEMA</see>:
     ///         </term>
-    ///         <description>Name of a table to which records that were
-    ///         rejected are written.  The bad-record-table has the following
-    ///         columns: line_number (long), line_rejected (string),
-    ///         error_message (string).</description>
+    ///         <description>String representing the Avro schema, for data that
+    ///         includes only records (i.e. does not embed its own schema).
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.AVRO_SCHEMA_NO_INFERENCE">AVRO_SCHEMA_NO_INFERENCE</see>:
+    ///         </term>
+    ///         <description>Create table solely from the Avro schema
+    ///         definition, when <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.AVRO_SCHEMA">AVRO_SCHEMA</see>
+    ///         exists; do not infer from data.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list></description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -48005,6 +49142,15 @@ public partial class Kinetica
     ///         bad-record-table per file/payload. Default value will be
     ///         'bad_record_table_limit' and total size of the table per rank
     ///         is limited to 'bad_record_table_limit'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.BAD_RECORD_TABLE_NAME">BAD_RECORD_TABLE_NAME</see>:
+    ///         </term>
+    ///         <description>Name of a table to which records that were
+    ///         rejected are written.  The bad-record-table has the following
+    ///         columns: line_number (long), line_rejected (string),
+    ///         error_message (string).</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -48035,29 +49181,50 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>:
     ///         </term>
-    ///         <description>Specifies a comma-delimited list of columns from
-    ///         the source data to load.  If more than one file is being
-    ///         loaded, this list applies to all files.
-    ///         Column numbers can be specified discretely or as a range.  For
-    ///         example, a value of '5,7,1..3' will insert values from the
-    ///         fifth column in the source data into the first column in the
-    ///         target table, from the seventh column in the source data into
-    ///         the second column in the target table, and from the first
-    ///         through third columns in the source data into the third through
-    ///         fifth columns in the target table.
-    ///         If the source data contains a header, column names matching the
-    ///         file header names may be provided instead of column numbers.
-    ///         If the target table doesn't exist, the table will be created
-    ///         with the columns in this order.  If the target table does exist
-    ///         with columns in a different order than the source data, this
-    ///         list can be used to match the order of the target table.  For
-    ///         example, a value of 'C, B, A' will create a three column table
-    ///         with column C, followed by column B, followed by column A; or
-    ///         will insert those fields in that order into a table created
-    ///         with columns in that order.  If the target table exists, the
-    ///         column names must match the source data field names for a
-    ///         name-mapping to be successful.
+    ///         <description>Specifies a comma-delimited list of source-data
+    ///         columns that supply the target table's columns. If more than
+    ///         one file is being loaded, this list applies to all files.
     ///         Mutually exclusive with <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>.
+    ///         This list is a positional mapping onto the target table rather
+    ///         than a filter: the i-th entry identifies the source column that
+    ///         feeds the i-th column of the target table.
+    ///         Entries may be column numbers, column names, or empty.
+    ///         Column numbers are 1-based, specified discretely or as a range.
+    ///         For example, '5,7,,1..3' inserts the fifth source column into
+    ///         the first target column, the seventh into the second, null into
+    ///         the third, and the first through third into the fourth through
+    ///         sixth. A range may descend ('3..1') to reverse that group's
+    ///         order.  Zero is not a valid column number. Numbers are
+    ///         supported only for delimited-text and Avro sources.
+    ///         Column names are strings, matching the source-data field names
+    ///         -- either the file's header names or the names supplied by <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>.
+    ///         Requires that the source data have column names. Names are
+    ///         matched case-sensitively, and a name not present in the source
+    ///         will fail.
+    ///         An empty entry, acting as a placeholder meaning that no source
+    ///         column feeds the corresponding target column.
+    ///         Numbers and names cannot be mixed: a single non-numeric entry
+    ///         causes the entire list to be interpreted as names.
+    ///         If the target table does not exist, it is created with these
+    ///         columns in this order, and the list may name any subset of the
+    ///         source columns.
+    ///         If the target table already exists, the number of entries must
+    ///         equal the target table's column count. Use empty entries to pad
+    ///         the list to the target's width. Because the mapping is
+    ///         positional, this option can also reorder source columns into
+    ///         the target's column order -- for example 'C, B, A' for a target
+    ///         table whose columns are C, B, A.
+    ///         Note: specifying <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
+    ///         disables server-side population of target columns that no
+    ///         source column feeds. Such columns receive NULL instead of their
+    ///         default value, 'init_with_now', or 'init_with_uuid' value; if
+    ///         the column is non-nullable, the record is rejected. To have
+    ///         unfed target columns take their defaults, omit <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
+    ///         and rely on name-based matching, optionally with <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>.
     ///         </description>
     ///     </item>
@@ -48065,46 +49232,121 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>:
     ///         </term>
-    ///         <description>Specifies a comma-delimited list of columns from
-    ///         the source data to skip.  Mutually exclusive with <see
+    ///         <description>Specifies a comma-delimited list of source-data
+    ///         columns to exclude from the load. If more than one file is
+    ///         being loaded, this list applies to all files.
+    ///         Mutually exclusive with <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>.
-    ///         </description>
+    ///         Entries may be column names matching the source-data field
+    ///         names (the file's header names, or the names supplied by <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>,
+    ///         matched case-sensitively), or 1-based column numbers. Numbers
+    ///         are supported only for delimited-text sources. Name-based
+    ///         entries require the source data to have column names.
+    ///         Unlike <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>,
+    ///         this option does not change how the remaining source columns
+    ///         are matched to the target table. Matching remains by name and
+    ///         is case-insensitive, so the order and number of source columns
+    ///         need not correspond to the target table's columns.
+    ///         Excluding a source column that corresponds to a target table
+    ///         column causes that target column to be populated from its
+    ///         default value, 'init_with_*' property, or null.  This makes
+    ///         <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>
+    ///         the means of preferring a target column's default over a value
+    ///         present in the source data.
+    ///         Source columns that don't correspond to any target table column
+    ///         need not be listed; they are ignored.
+    ///         If the target table does not exist, the non-excluded source
+    ///         columns define the new table's columns, in source-data order.
+    ///         If the source data has no column names (no header row and no
+    ///         <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>)
+    ///         and this option is given as numbers, the remaining source
+    ///         columns are matched to target columns by position; the source
+    ///         column count must then equal the target table's column count
+    ///         plus the number of columns skipped.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.COMPRESSION_TYPE">COMPRESSION_TYPE</see>:
     ///         </term>
-    ///         <description>Payload compression type.
+    ///         <description>Payload compression type. Unless it is none, a
+    ///         payload compressed as gzip, bzip2, zstd or lz4 is recognized by
+    ///         its format and decompressed; other payloads are read as is. A
+    ///         compressed payload that is corrupt or truncated fails the load.
+    ///         Only delimited_text and json payloads are decompressed; other
+    ///         file types accept only auto and none, and are read as is.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromPayloadRequest.Options.NONE">NONE</see>:
     ///                 </term>
-    ///                 <description>Uncompressed.</description>
+    ///                 <description>Uncompressed: the payload is read as is.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromPayloadRequest.Options.AUTO">AUTO</see>:
     ///                 </term>
-    ///                 <description>Default. Auto detect compression type.
-    ///                 </description>
+    ///                 <description>Default. Decompress the payload if it is
+    ///                 compressed.</description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromPayloadRequest.Options.GZIP">GZIP</see>:
     ///                 </term>
-    ///                 <description>gzip file compression.</description>
+    ///                 <description>Same as auto. Named for gzip, but any
+    ///                 supported format is decompressed.</description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromPayloadRequest.Options.BZIP2">BZIP2</see>:
     ///                 </term>
-    ///                 <description>bzip2 file compression.</description>
+    ///                 <description>Same as auto. Named for bzip2, but any
+    ///                 supported format is decompressed.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.ZSTD">ZSTD</see>:
+    ///                 </term>
+    ///                 <description>Same as auto. Named for zstd, but any
+    ///                 supported format is decompressed.</description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.AUTO">AUTO</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.CREATE_TABLE_IF_NOT_EXISTS">CREATE_TABLE_IF_NOT_EXISTS</see>:
+    ///         </term>
+    ///         <description>If set to <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>,
+    ///         creates the table specified by <paramref name="table_name" />
+    ///         if it does not already exist.  If set to <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.FALSE">FALSE</see>,
+    ///         returns an error if the table does not already exist.  Not
+    ///         supported with <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.TABLE_PER_FILE">TABLE_PER_FILE</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -48141,6 +49383,34 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.ENABLE_INPLACE_UPDATES">ENABLE_INPLACE_UPDATES</see>:
+    ///         </term>
+    ///         <description>Applies only when upserting (when
+    ///         update_on_existing_pk is true). If set to true (the default),
+    ///         an existing record matched by primary key is modified in place.
+    ///         If set to false, the matched record is updated by deleting it
+    ///         and inserting a replacement (delete and insert), which prevents
+    ///         the change from being reflected in dependent materialized views
+    ///         until they are refreshed.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
     ///         </term>
     ///         <description>Specifies how errors should be handled upon
@@ -48166,7 +49436,9 @@ public partial class Kinetica
     ///                 <term><see
     ///                 cref="InsertRecordsFromPayloadRequest.Options.IGNORE_BAD_RECORDS">IGNORE_BAD_RECORDS</see>:
     ///                 </term>
-    ///                 <description>Alias for skip.</description>
+    ///                 <description>Deprecated. Alias for <see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.SKIP">SKIP</see>.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
@@ -48427,6 +49699,13 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE">MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE</see>:
+    ///         </term>
+    ///         <description>Max records to skip due to schema related errors,
+    ///         before failing.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.MAX_RECORDS_TO_LOAD">MAX_RECORDS_TO_LOAD</see>:
     ///         </term>
     ///         <description>Limit the number of records to load in this
@@ -48440,28 +49719,53 @@ public partial class Kinetica
     ///         cref="InsertRecordsFromPayloadRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>:
     ///         </term>
     ///         <description>Specifies a comma-delimited list of column names
-    ///         to be used as the source-data column names.  If the payload has
-    ///         a header row (i.e., <see
+    ///         to be used as the source-data column names. Supported for
+    ///         delimited-text sources only.
+    ///         The i-th name in this list applies to the i-th column in the
+    ///         file. If the file has a header row (i.e., <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.TEXT_HAS_HEADER">TEXT_HAS_HEADER</see>
     ///         is <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>),
-    ///         these names override the payload's header names.  If the
-    ///         payload has no header row, these names are used as the
-    ///         source-data column names. Either way, the i-th name in this
-    ///         list applies to the i-th column in the payload, enabling
-    ///         name-based matching against the target table's columns (and use
-    ///         with <see
+    ///         these names override the file's header names. If the file has
+    ///         no header row, these names become the source-data column names.
+    ///         Naming the source columns enables name-based matching against
+    ///         the target table's columns, and permits name-based <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
     ///         / <see
-    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>).
-    ///         </description>
+    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>,
+    ///         which otherwise require a header row.
+    ///         Note: for a source with no header row, supplying this option
+    ///         changes how source columns are matched to target columns --
+    ///         from positional matching to matching by name. Target columns
+    ///         with no matching source column are then populated from their
+    ///         defaults or null rather than being filled positionally.
+    ///         The list is not validated against the file's actual column
+    ///         count. If it is shorter, the trailing source columns are left
+    ///         unnamed.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.NUM_TASKS_PER_RANK">NUM_TASKS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of tasks for reading file per rank. Default
-    ///         will be external_file_reader_num_tasks.</description>
+    ///         will be <a href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -48501,13 +49805,6 @@ public partial class Kinetica
     ///         cref="InsertRecordsFromPayloadRequest.Options.SCHEMA_REGISTRY_MAX_CONSECUTIVE_CONNECTION_FAILURES">SCHEMA_REGISTRY_MAX_CONSECUTIVE_CONNECTION_FAILURES</see>:
     ///         </term>
     ///         <description>Max records to skip due to SR connection failures,
-    ///         before failing.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.Options.MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE">MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE</see>:
-    ///         </term>
-    ///         <description>Max records to skip due to schema related errors,
     ///         before failing.</description>
     ///     </item>
     ///     <item>
@@ -48720,6 +50017,19 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.TRANSFORMATIONS">TRANSFORMATIONS</see>:
+    ///         </term>
+    ///         <description>Comma-separated expressions, one per target table
+    ///         column.  Each expression is evaluated per record.  Empty
+    ///         entries (two consecutive commas) mean no transformation for
+    ///         that column -- the value is resolved from the input record,
+    ///         table default, NULL, or an error. Expressions may reference
+    ///         input columns by name or by position ($1 for the first input
+    ///         column, $2 for the second, etc.). The default value is ''.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.TRIM_SPACE">TRIM_SPACE</see>:
     ///         </term>
     ///         <description>If set to <see
@@ -48827,34 +50137,6 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.Options.ENABLE_INPLACE_UPDATES">ENABLE_INPLACE_UPDATES</see>:
-    ///         </term>
-    ///         <description>Applies only when upserting (when
-    ///         update_on_existing_pk is true). If set to true (the default),
-    ///         an existing record matched by primary key is modified in place.
-    ///         If set to false, the matched record is updated by deleting it
-    ///         and inserting a replacement (delete and insert), which prevents
-    ///         the change from being reflected in dependent materialized views
-    ///         until they are refreshed.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromPayloadRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>:
     ///         </term>
     ///         <description>Specifies the record collision policy for
@@ -48894,19 +50176,6 @@ public partial class Kinetica
     ///         </list>
     ///         The default value is <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.FALSE">FALSE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.Options.TRANSFORMATIONS">TRANSFORMATIONS</see>:
-    ///         </term>
-    ///         <description>Comma-separated expressions, one per target table
-    ///         column.  Each expression is evaluated per record.  Empty
-    ///         entries (two consecutive commas) mean no transformation for
-    ///         that column -- the value is resolved from the input record,
-    ///         table default, NULL, or an error. Expressions may reference
-    ///         input columns by name or by position ($1 for the first input
-    ///         column, $2 for the second, etc.). The default value is ''.
     ///         </description>
     ///     </item>
     /// </list>
@@ -48954,21 +50223,63 @@ public partial class Kinetica
     /// <list type="bullet">
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TYPE_ID">TYPE_ID</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.CHUNK_COLUMN_MAX_MEMORY">CHUNK_COLUMN_MAX_MEMORY</see>:
     ///         </term>
-    ///         <description>ID of a currently registered <a
-    ///         href="../../../concepts/types/" target="_top">type</a>. The
-    ///         default value is ''.</description>
+    ///         <description>Indicates the target maximum data size for each
+    ///         column in a chunk to be used for this table.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.NO_ERROR_IF_EXISTS">NO_ERROR_IF_EXISTS</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.CHUNK_MAX_MEMORY">CHUNK_MAX_MEMORY</see>:
+    ///         </term>
+    ///         <description>Indicates the target maximum data size for all
+    ///         columns in a chunk to be used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.CHUNK_SIZE">CHUNK_SIZE</see>:
+    ///         </term>
+    ///         <description>Indicates the number of records per chunk to be
+    ///         used for this table.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.COMPRESSION_CODEC">COMPRESSION_CODEC</see>:
+    ///         </term>
+    ///         <description>The default <a
+    ///         href="../../../concepts/column_compression/"
+    ///         target="_top">compression codec</a> for this table's columns.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FOREIGN_KEYS">FOREIGN_KEYS</see>:
+    ///         </term>
+    ///         <description>Semicolon-separated list of <a
+    ///         href="../../../concepts/tables/#foreign-keys"
+    ///         target="_top">foreign keys</a>, of the format
+    ///         '(source_column_name [, ...]) references
+    ///         target_table_name(primary_key_column_name [, ...]) [as
+    ///         foreign_key_name]'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FOREIGN_SHARD_KEY">FOREIGN_SHARD_KEY</see>:
+    ///         </term>
+    ///         <description>Foreign shard key of the format 'source_column
+    ///         references shard_by_column from
+    ///         target_table(primary_key_column)'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.IS_AUTOMATIC_PARTITION">IS_AUTOMATIC_PARTITION</see>:
     ///         </term>
     ///         <description>If <see
     ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>,
-    ///         prevents an error from occurring if the table already exists
-    ///         and is of the given type.  If a table with the same ID but a
-    ///         different type exists, it is still an error.
+    ///         a new partition will be created for values which don't fall
+    ///         into an existing partition.  Currently only supported for <a
+    ///         href="../../../concepts/tables/#partitioning-by-list"
+    ///         target="_top">list partitions</a>.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -49028,22 +50339,86 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FOREIGN_KEYS">FOREIGN_KEYS</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.IS_RESULT_TABLE">IS_RESULT_TABLE</see>:
     ///         </term>
-    ///         <description>Semicolon-separated list of <a
-    ///         href="../../../concepts/tables/#foreign-keys"
-    ///         target="_top">foreign keys</a>, of the format
-    ///         '(source_column_name [, ...]) references
-    ///         target_table_name(primary_key_column_name [, ...]) [as
-    ///         foreign_key_name]'.</description>
+    ///         <description>Indicates whether the table is a <a
+    ///         href="../../../concepts/tables_memory_only/"
+    ///         target="_top">memory-only table</a>. A result table cannot
+    ///         contain columns with text_search <a
+    ///         href="../../../concepts/types/#data-handling"
+    ///         target="_top">data-handling</a>, and it will not be retained if
+    ///         the server is restarted.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FOREIGN_SHARD_KEY">FOREIGN_SHARD_KEY</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.NO_ERROR_IF_EXISTS">NO_ERROR_IF_EXISTS</see>:
     ///         </term>
-    ///         <description>Foreign shard key of the format 'source_column
-    ///         references shard_by_column from
-    ///         target_table(primary_key_column)'.</description>
+    ///         <description>If <see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>,
+    ///         prevents an error from occurring if the table already exists
+    ///         and is of the given type.  If a table with the same ID but a
+    ///         different type exists, it is still an error.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>:
+    ///         </term>
+    ///         <description>Comma-separated list of partition definitions,
+    ///         whose format depends on the choice of <see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_TYPE">PARTITION_TYPE</see>.
+    ///         See <a href="../../../concepts/tables/#partitioning-by-range"
+    ///         target="_top">range partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-interval"
+    ///         target="_top">interval partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-list"
+    ///         target="_top">list partitioning</a>, <a
+    ///         href="../../../concepts/tables/#partitioning-by-hash"
+    ///         target="_top">hash partitioning</a>, or <a
+    ///         href="../../../concepts/tables/#partitioning-by-series"
+    ///         target="_top">series partitioning</a> for example formats.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_KEYS">PARTITION_KEYS</see>:
+    ///         </term>
+    ///         <description>Comma-separated list of partition keys, which are
+    ///         the columns or column expressions by which records will be
+    ///         assigned to partitions defined by <see
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -49097,59 +50472,11 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_KEYS">PARTITION_KEYS</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.STRATEGY_DEFINITION">STRATEGY_DEFINITION</see>:
     ///         </term>
-    ///         <description>Comma-separated list of partition keys, which are
-    ///         the columns or column expressions by which records will be
-    ///         assigned to partitions defined by <see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_DEFINITIONS">PARTITION_DEFINITIONS</see>:
-    ///         </term>
-    ///         <description>Comma-separated list of partition definitions,
-    ///         whose format depends on the choice of <see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.PARTITION_TYPE">PARTITION_TYPE</see>.
-    ///         See <a href="../../../concepts/tables/#partitioning-by-range"
-    ///         target="_top">range partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-interval"
-    ///         target="_top">interval partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-list"
-    ///         target="_top">list partitioning</a>, <a
-    ///         href="../../../concepts/tables/#partitioning-by-hash"
-    ///         target="_top">hash partitioning</a>, or <a
-    ///         href="../../../concepts/tables/#partitioning-by-series"
-    ///         target="_top">series partitioning</a> for example formats.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.IS_AUTOMATIC_PARTITION">IS_AUTOMATIC_PARTITION</see>:
-    ///         </term>
-    ///         <description>If <see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>,
-    ///         a new partition will be created for values which don't fall
-    ///         into an existing partition.  Currently only supported for <a
-    ///         href="../../../concepts/tables/#partitioning-by-list"
-    ///         target="_top">list partitions</a>.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>.
-    ///         </description>
+    ///         <description>The <a
+    ///         href="../../../rm/concepts/#tier-strategies" target="_top">tier
+    ///         strategy</a> for the table and its columns.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -49161,69 +50488,11 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.CHUNK_SIZE">CHUNK_SIZE</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TYPE_ID">TYPE_ID</see>:
     ///         </term>
-    ///         <description>Indicates the number of records per chunk to be
-    ///         used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.CHUNK_COLUMN_MAX_MEMORY">CHUNK_COLUMN_MAX_MEMORY</see>:
-    ///         </term>
-    ///         <description>Indicates the target maximum data size for each
-    ///         column in a chunk to be used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.CHUNK_MAX_MEMORY">CHUNK_MAX_MEMORY</see>:
-    ///         </term>
-    ///         <description>Indicates the target maximum data size for all
-    ///         columns in a chunk to be used for this table.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.IS_RESULT_TABLE">IS_RESULT_TABLE</see>:
-    ///         </term>
-    ///         <description>Indicates whether the table is a <a
-    ///         href="../../../concepts/tables_memory_only/"
-    ///         target="_top">memory-only table</a>. A result table cannot
-    ///         contain columns with text_search <a
-    ///         href="../../../concepts/types/#data-handling"
-    ///         target="_top">data-handling</a>, and it will not be retained if
-    ///         the server is restarted.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.FALSE">FALSE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.STRATEGY_DEFINITION">STRATEGY_DEFINITION</see>:
-    ///         </term>
-    ///         <description>The <a
-    ///         href="../../../rm/concepts/#tier-strategies" target="_top">tier
-    ///         strategy</a> for the table and its columns.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.CreateTableOptions.COMPRESSION_CODEC">COMPRESSION_CODEC</see>:
-    ///         </term>
-    ///         <description>The default <a
-    ///         href="../../../concepts/column_compression/"
-    ///         target="_top">compression codec</a> for this table's columns.
-    ///         </description>
+    ///         <description>ID of a currently registered <a
+    ///         href="../../../concepts/types/" target="_top">type</a>. The
+    ///         default value is ''.</description>
     ///     </item>
     /// </list>
     /// The default value is an empty Dictionary.</param>
@@ -49231,12 +50500,33 @@ public partial class Kinetica
     /// <list type="bullet">
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.Options.BAD_RECORD_TABLE_NAME">BAD_RECORD_TABLE_NAME</see>:
+    ///         cref="InsertRecordsFromPayloadRequest.Options.AVRO_SCHEMA">AVRO_SCHEMA</see>:
     ///         </term>
-    ///         <description>Name of a table to which records that were
-    ///         rejected are written.  The bad-record-table has the following
-    ///         columns: line_number (long), line_rejected (string),
-    ///         error_message (string).</description>
+    ///         <description>String representing the Avro schema, for data that
+    ///         includes only records (i.e. does not embed its own schema).
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.AVRO_SCHEMA_NO_INFERENCE">AVRO_SCHEMA_NO_INFERENCE</see>:
+    ///         </term>
+    ///         <description>Create table solely from the Avro schema
+    ///         definition, when <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.AVRO_SCHEMA">AVRO_SCHEMA</see>
+    ///         exists; do not infer from data.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list></description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -49255,6 +50545,15 @@ public partial class Kinetica
     ///         bad-record-table per file/payload. Default value will be
     ///         'bad_record_table_limit' and total size of the table per rank
     ///         is limited to 'bad_record_table_limit'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.BAD_RECORD_TABLE_NAME">BAD_RECORD_TABLE_NAME</see>:
+    ///         </term>
+    ///         <description>Name of a table to which records that were
+    ///         rejected are written.  The bad-record-table has the following
+    ///         columns: line_number (long), line_rejected (string),
+    ///         error_message (string).</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -49285,29 +50584,50 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>:
     ///         </term>
-    ///         <description>Specifies a comma-delimited list of columns from
-    ///         the source data to load.  If more than one file is being
-    ///         loaded, this list applies to all files.
-    ///         Column numbers can be specified discretely or as a range.  For
-    ///         example, a value of '5,7,1..3' will insert values from the
-    ///         fifth column in the source data into the first column in the
-    ///         target table, from the seventh column in the source data into
-    ///         the second column in the target table, and from the first
-    ///         through third columns in the source data into the third through
-    ///         fifth columns in the target table.
-    ///         If the source data contains a header, column names matching the
-    ///         file header names may be provided instead of column numbers.
-    ///         If the target table doesn't exist, the table will be created
-    ///         with the columns in this order.  If the target table does exist
-    ///         with columns in a different order than the source data, this
-    ///         list can be used to match the order of the target table.  For
-    ///         example, a value of 'C, B, A' will create a three column table
-    ///         with column C, followed by column B, followed by column A; or
-    ///         will insert those fields in that order into a table created
-    ///         with columns in that order.  If the target table exists, the
-    ///         column names must match the source data field names for a
-    ///         name-mapping to be successful.
+    ///         <description>Specifies a comma-delimited list of source-data
+    ///         columns that supply the target table's columns. If more than
+    ///         one file is being loaded, this list applies to all files.
     ///         Mutually exclusive with <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>.
+    ///         This list is a positional mapping onto the target table rather
+    ///         than a filter: the i-th entry identifies the source column that
+    ///         feeds the i-th column of the target table.
+    ///         Entries may be column numbers, column names, or empty.
+    ///         Column numbers are 1-based, specified discretely or as a range.
+    ///         For example, '5,7,,1..3' inserts the fifth source column into
+    ///         the first target column, the seventh into the second, null into
+    ///         the third, and the first through third into the fourth through
+    ///         sixth. A range may descend ('3..1') to reverse that group's
+    ///         order.  Zero is not a valid column number. Numbers are
+    ///         supported only for delimited-text and Avro sources.
+    ///         Column names are strings, matching the source-data field names
+    ///         -- either the file's header names or the names supplied by <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>.
+    ///         Requires that the source data have column names. Names are
+    ///         matched case-sensitively, and a name not present in the source
+    ///         will fail.
+    ///         An empty entry, acting as a placeholder meaning that no source
+    ///         column feeds the corresponding target column.
+    ///         Numbers and names cannot be mixed: a single non-numeric entry
+    ///         causes the entire list to be interpreted as names.
+    ///         If the target table does not exist, it is created with these
+    ///         columns in this order, and the list may name any subset of the
+    ///         source columns.
+    ///         If the target table already exists, the number of entries must
+    ///         equal the target table's column count. Use empty entries to pad
+    ///         the list to the target's width. Because the mapping is
+    ///         positional, this option can also reorder source columns into
+    ///         the target's column order -- for example 'C, B, A' for a target
+    ///         table whose columns are C, B, A.
+    ///         Note: specifying <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
+    ///         disables server-side population of target columns that no
+    ///         source column feeds. Such columns receive NULL instead of their
+    ///         default value, 'init_with_now', or 'init_with_uuid' value; if
+    ///         the column is non-nullable, the record is rejected. To have
+    ///         unfed target columns take their defaults, omit <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
+    ///         and rely on name-based matching, optionally with <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>.
     ///         </description>
     ///     </item>
@@ -49315,46 +50635,121 @@ public partial class Kinetica
     ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>:
     ///         </term>
-    ///         <description>Specifies a comma-delimited list of columns from
-    ///         the source data to skip.  Mutually exclusive with <see
+    ///         <description>Specifies a comma-delimited list of source-data
+    ///         columns to exclude from the load. If more than one file is
+    ///         being loaded, this list applies to all files.
+    ///         Mutually exclusive with <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>.
-    ///         </description>
+    ///         Entries may be column names matching the source-data field
+    ///         names (the file's header names, or the names supplied by <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>,
+    ///         matched case-sensitively), or 1-based column numbers. Numbers
+    ///         are supported only for delimited-text sources. Name-based
+    ///         entries require the source data to have column names.
+    ///         Unlike <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>,
+    ///         this option does not change how the remaining source columns
+    ///         are matched to the target table. Matching remains by name and
+    ///         is case-insensitive, so the order and number of source columns
+    ///         need not correspond to the target table's columns.
+    ///         Excluding a source column that corresponds to a target table
+    ///         column causes that target column to be populated from its
+    ///         default value, 'init_with_*' property, or null.  This makes
+    ///         <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>
+    ///         the means of preferring a target column's default over a value
+    ///         present in the source data.
+    ///         Source columns that don't correspond to any target table column
+    ///         need not be listed; they are ignored.
+    ///         If the target table does not exist, the non-excluded source
+    ///         columns define the new table's columns, in source-data order.
+    ///         If the source data has no column names (no header row and no
+    ///         <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>)
+    ///         and this option is given as numbers, the remaining source
+    ///         columns are matched to target columns by position; the source
+    ///         column count must then equal the target table's column count
+    ///         plus the number of columns skipped.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.COMPRESSION_TYPE">COMPRESSION_TYPE</see>:
     ///         </term>
-    ///         <description>Payload compression type.
+    ///         <description>Payload compression type. Unless it is none, a
+    ///         payload compressed as gzip, bzip2, zstd or lz4 is recognized by
+    ///         its format and decompressed; other payloads are read as is. A
+    ///         compressed payload that is corrupt or truncated fails the load.
+    ///         Only delimited_text and json payloads are decompressed; other
+    ///         file types accept only auto and none, and are read as is.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromPayloadRequest.Options.NONE">NONE</see>:
     ///                 </term>
-    ///                 <description>Uncompressed.</description>
+    ///                 <description>Uncompressed: the payload is read as is.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromPayloadRequest.Options.AUTO">AUTO</see>:
     ///                 </term>
-    ///                 <description>Default. Auto detect compression type.
-    ///                 </description>
+    ///                 <description>Default. Decompress the payload if it is
+    ///                 compressed.</description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromPayloadRequest.Options.GZIP">GZIP</see>:
     ///                 </term>
-    ///                 <description>gzip file compression.</description>
+    ///                 <description>Same as auto. Named for gzip, but any
+    ///                 supported format is decompressed.</description>
     ///             </item>
     ///             <item>
     ///                 <term><see
     ///                 cref="InsertRecordsFromPayloadRequest.Options.BZIP2">BZIP2</see>:
     ///                 </term>
-    ///                 <description>bzip2 file compression.</description>
+    ///                 <description>Same as auto. Named for bzip2, but any
+    ///                 supported format is decompressed.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.ZSTD">ZSTD</see>:
+    ///                 </term>
+    ///                 <description>Same as auto. Named for zstd, but any
+    ///                 supported format is decompressed.</description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.AUTO">AUTO</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.CREATE_TABLE_IF_NOT_EXISTS">CREATE_TABLE_IF_NOT_EXISTS</see>:
+    ///         </term>
+    ///         <description>If set to <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>,
+    ///         creates the table specified by <paramref name="table_name" />
+    ///         if it does not already exist.  If set to <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.FALSE">FALSE</see>,
+    ///         returns an error if the table does not already exist.  Not
+    ///         supported with <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.TABLE_PER_FILE">TABLE_PER_FILE</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -49391,6 +50786,34 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.ENABLE_INPLACE_UPDATES">ENABLE_INPLACE_UPDATES</see>:
+    ///         </term>
+    ///         <description>Applies only when upserting (when
+    ///         update_on_existing_pk is true). If set to true (the default),
+    ///         an existing record matched by primary key is modified in place.
+    ///         If set to false, the matched record is updated by deleting it
+    ///         and inserting a replacement (delete and insert), which prevents
+    ///         the change from being reflected in dependent materialized views
+    ///         until they are refreshed.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>
+    ///                 </term>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.FALSE">FALSE</see>
+    ///                 </term>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
     ///         </term>
     ///         <description>Specifies how errors should be handled upon
@@ -49416,7 +50839,9 @@ public partial class Kinetica
     ///                 <term><see
     ///                 cref="InsertRecordsFromPayloadRequest.Options.IGNORE_BAD_RECORDS">IGNORE_BAD_RECORDS</see>:
     ///                 </term>
-    ///                 <description>Alias for skip.</description>
+    ///                 <description>Deprecated. Alias for <see
+    ///                 cref="InsertRecordsFromPayloadRequest.Options.SKIP">SKIP</see>.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
@@ -49677,6 +51102,13 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE">MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE</see>:
+    ///         </term>
+    ///         <description>Max records to skip due to schema related errors,
+    ///         before failing.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.MAX_RECORDS_TO_LOAD">MAX_RECORDS_TO_LOAD</see>:
     ///         </term>
     ///         <description>Limit the number of records to load in this
@@ -49690,28 +51122,53 @@ public partial class Kinetica
     ///         cref="InsertRecordsFromPayloadRequest.Options.NAME_COLUMNS_FROM_FILE">NAME_COLUMNS_FROM_FILE</see>:
     ///         </term>
     ///         <description>Specifies a comma-delimited list of column names
-    ///         to be used as the source-data column names.  If the payload has
-    ///         a header row (i.e., <see
+    ///         to be used as the source-data column names. Supported for
+    ///         delimited-text sources only.
+    ///         The i-th name in this list applies to the i-th column in the
+    ///         file. If the file has a header row (i.e., <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.TEXT_HAS_HEADER">TEXT_HAS_HEADER</see>
     ///         is <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>),
-    ///         these names override the payload's header names.  If the
-    ///         payload has no header row, these names are used as the
-    ///         source-data column names. Either way, the i-th name in this
-    ///         list applies to the i-th column in the payload, enabling
-    ///         name-based matching against the target table's columns (and use
-    ///         with <see
+    ///         these names override the file's header names. If the file has
+    ///         no header row, these names become the source-data column names.
+    ///         Naming the source columns enables name-based matching against
+    ///         the target table's columns, and permits name-based <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_LOAD">COLUMNS_TO_LOAD</see>
     ///         / <see
-    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>).
-    ///         </description>
+    ///         cref="InsertRecordsFromPayloadRequest.Options.COLUMNS_TO_SKIP">COLUMNS_TO_SKIP</see>,
+    ///         which otherwise require a header row.
+    ///         Note: for a source with no header row, supplying this option
+    ///         changes how source columns are matched to target columns --
+    ///         from positional matching to matching by name. Target columns
+    ///         with no matching source column are then populated from their
+    ///         defaults or null rather than being filled positionally.
+    ///         The list is not validated against the file's actual column
+    ///         count. If it is shorter, the trailing source columns are left
+    ///         unnamed.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.NUM_TASKS_PER_RANK">NUM_TASKS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of tasks for reading file per rank. Default
-    ///         will be external_file_reader_num_tasks.</description>
+    ///         will be <a href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -49751,13 +51208,6 @@ public partial class Kinetica
     ///         cref="InsertRecordsFromPayloadRequest.Options.SCHEMA_REGISTRY_MAX_CONSECUTIVE_CONNECTION_FAILURES">SCHEMA_REGISTRY_MAX_CONSECUTIVE_CONNECTION_FAILURES</see>:
     ///         </term>
     ///         <description>Max records to skip due to SR connection failures,
-    ///         before failing.</description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.Options.MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE">MAX_CONSECUTIVE_INVALID_SCHEMA_FAILURE</see>:
-    ///         </term>
-    ///         <description>Max records to skip due to schema related errors,
     ///         before failing.</description>
     ///     </item>
     ///     <item>
@@ -49970,6 +51420,19 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="InsertRecordsFromPayloadRequest.Options.TRANSFORMATIONS">TRANSFORMATIONS</see>:
+    ///         </term>
+    ///         <description>Comma-separated expressions, one per target table
+    ///         column.  Each expression is evaluated per record.  Empty
+    ///         entries (two consecutive commas) mean no transformation for
+    ///         that column -- the value is resolved from the input record,
+    ///         table default, NULL, or an error. Expressions may reference
+    ///         input columns by name or by position ($1 for the first input
+    ///         column, $2 for the second, etc.). The default value is ''.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.TRIM_SPACE">TRIM_SPACE</see>:
     ///         </term>
     ///         <description>If set to <see
@@ -50077,34 +51540,6 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.Options.ENABLE_INPLACE_UPDATES">ENABLE_INPLACE_UPDATES</see>:
-    ///         </term>
-    ///         <description>Applies only when upserting (when
-    ///         update_on_existing_pk is true). If set to true (the default),
-    ///         an existing record matched by primary key is modified in place.
-    ///         If set to false, the matched record is updated by deleting it
-    ///         and inserting a replacement (delete and insert), which prevents
-    ///         the change from being reflected in dependent materialized views
-    ///         until they are refreshed.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="InsertRecordsFromPayloadRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list>
-    ///         The default value is <see
-    ///         cref="InsertRecordsFromPayloadRequest.Options.TRUE">TRUE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
     ///         cref="InsertRecordsFromPayloadRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>:
     ///         </term>
     ///         <description>Specifies the record collision policy for
@@ -50144,19 +51579,6 @@ public partial class Kinetica
     ///         </list>
     ///         The default value is <see
     ///         cref="InsertRecordsFromPayloadRequest.Options.FALSE">FALSE</see>.
-    ///         </description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
-    ///         cref="InsertRecordsFromPayloadRequest.Options.TRANSFORMATIONS">TRANSFORMATIONS</see>:
-    ///         </term>
-    ///         <description>Comma-separated expressions, one per target table
-    ///         column.  Each expression is evaluated per record.  Empty
-    ///         entries (two consecutive commas) mean no transformation for
-    ///         that column -- the value is resolved from the input record,
-    ///         table default, NULL, or an error. Expressions may reference
-    ///         input columns by name or by position ($1 for the first input
-    ///         column, $2 for the second, etc.). The default value is ''.
     ///         </description>
     ///     </item>
     /// </list>
@@ -50554,7 +51976,9 @@ public partial class Kinetica
     ///                 <term><see
     ///                 cref="InsertRecordsFromQueryRequest.Options.IGNORE_BAD_RECORDS">IGNORE_BAD_RECORDS</see>:
     ///                 </term>
-    ///                 <description>Alias for skip.</description>
+    ///                 <description>Deprecated. Alias for <see
+    ///                 cref="InsertRecordsFromQueryRequest.Options.SKIP">SKIP</see>.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
@@ -50569,6 +51993,22 @@ public partial class Kinetica
     ///         The default value is <see
     ///         cref="InsertRecordsFromQueryRequest.Options.ABORT">ABORT</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromQueryRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromQueryRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -50679,7 +52119,9 @@ public partial class Kinetica
     ///         cref="InsertRecordsFromQueryRequest.Options.NUM_SPLITS_PER_RANK">NUM_SPLITS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of splits for reading data per rank.
-    ///         Default will be external_file_reader_num_tasks. The default
+    ///         Default will be <a
+    ///         href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>. The default
     ///         value is ''.</description>
     ///     </item>
     ///     <item>
@@ -50687,7 +52129,8 @@ public partial class Kinetica
     ///         cref="InsertRecordsFromQueryRequest.Options.NUM_TASKS_PER_RANK">NUM_TASKS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of tasks for reading data per rank. Default
-    ///         will be external_file_reader_num_tasks.</description>
+    ///         will be <a href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -51247,7 +52690,9 @@ public partial class Kinetica
     ///                 <term><see
     ///                 cref="InsertRecordsFromQueryRequest.Options.IGNORE_BAD_RECORDS">IGNORE_BAD_RECORDS</see>:
     ///                 </term>
-    ///                 <description>Alias for skip.</description>
+    ///                 <description>Deprecated. Alias for <see
+    ///                 cref="InsertRecordsFromQueryRequest.Options.SKIP">SKIP</see>.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
@@ -51262,6 +52707,22 @@ public partial class Kinetica
     ///         The default value is <see
     ///         cref="InsertRecordsFromQueryRequest.Options.ABORT">ABORT</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromQueryRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromQueryRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -51372,7 +52833,9 @@ public partial class Kinetica
     ///         cref="InsertRecordsFromQueryRequest.Options.NUM_SPLITS_PER_RANK">NUM_SPLITS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of splits for reading data per rank.
-    ///         Default will be external_file_reader_num_tasks. The default
+    ///         Default will be <a
+    ///         href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>. The default
     ///         value is ''.</description>
     ///     </item>
     ///     <item>
@@ -51380,7 +52843,8 @@ public partial class Kinetica
     ///         cref="InsertRecordsFromQueryRequest.Options.NUM_TASKS_PER_RANK">NUM_TASKS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of tasks for reading data per rank. Default
-    ///         will be external_file_reader_num_tasks.</description>
+    ///         will be <a href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -56566,6 +58030,41 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="RestoreBackupRequest.Options.CASCADE_FOREIGN_KEYS">CASCADE_FOREIGN_KEYS</see>:
+    ///         </term>
+    ///         <description>Whether to drop live foreign-key-referencing
+    ///         tables that are not themselves part of the backup, when the
+    ///         table they reference is being replaced. Only applies when <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         is <see
+    ///         cref="RestoreBackupRequest.Options.REPLACE">REPLACE</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.TRUE">TRUE</see>:
+    ///                 </term>
+    ///                 <description>Drop any live table whose foreign key
+    ///                 references a table being replaced, even when that table
+    ///                 is not in the backup and therefore will not be
+    ///                 restored.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.FALSE">FALSE</see>:
+    ///                 </term>
+    ///                 <description>Fail the restore of a table that is
+    ///                 referenced by a live foreign-key table which is not
+    ///                 part of the backup, rather than destroying data the
+    ///                 backup cannot restore.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="RestoreBackupRequest.Options.FALSE">FALSE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="RestoreBackupRequest.Options.CREATE_SCHEMA_IF_NOT_EXIST">CREATE_SCHEMA_IF_NOT_EXIST</see>:
     ///         </term>
     ///         <description>Behavior to apply when the schema containing any
@@ -56623,7 +58122,17 @@ public partial class Kinetica
     ///         cref="RestoreBackupRequest.Options.DRY_RUN">DRY_RUN</see>:
     ///         </term>
     ///         <description>Whether or not to perform a dry run of the
-    ///         restoration operation.
+    ///         restoration operation. With a <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         of <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>
+    ///         or <see
+    ///         cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+    ///         a dry run lists the objects the clean would drop in the <see
+    ///         cref="RestoreBackupResponse.Info.CLEAN_DROPPED_OBJECTS">CLEAN_DROPPED_OBJECTS</see>
+    ///         entry of the response <see
+    ///         cref="RestoreBackupResponse.info">info</see> map and drops
+    ///         nothing, and fails as the restore would if the clean is
+    ///         refused.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -56719,7 +58228,15 @@ public partial class Kinetica
     ///         </term>
     ///         <description>Whether or not all permissions of restored
     ///         principals should be restored or scoped to the restored
-    ///         objects.
+    ///         objects. When <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         is <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>
+    ///         or <see
+    ///         cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+    ///         the default is <see
+    ///         cref="RestoreBackupRequest.Options.TRUE">TRUE</see>: the clean
+    ///         drops each principal in scope along with all of its
+    ///         permissions, including those on objects it does not drop.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -56762,6 +58279,11 @@ public partial class Kinetica
     ///                 </term>
     ///                 <description>If an object to be restored already exists
     ///                 with the same name, replace it with the backup version.
+    ///                 Only objects in the backup are dropped; existing
+    ///                 objects that are not in the backup are kept, so the
+    ///                 result is a merge of the backup into the database. To
+    ///                 drop those as well, use <see
+    ///                 cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>.
     ///                 </description>
     ///             </item>
     ///             <item>
@@ -56775,6 +58297,67 @@ public partial class Kinetica
     ///                 This policy does not apply to non-schema objects.
     ///                 </description>
     ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>:
+    ///                 </term>
+    ///                 <description>Before restoring, drop every existing
+    ///                 object of each object type being restored, whether or
+    ///                 not that object is in the backup, including objects
+    ///                 that are not persisted; object types not being restored
+    ///                 are left untouched, and schemas are not dropped. Unlike
+    ///                 <see
+    ///                 cref="RestoreBackupRequest.Options.REPLACE">REPLACE</see>,
+    ///                 the clean is scoped by object type, not by name:
+    ///                 restoring a single table drops every table in the
+    ///                 database first, and the response warns when the objects
+    ///                 to restore name specific objects of a type rather than
+    ///                 all of them. Use <see
+    ///                 cref="RestoreBackupRequest.Options.DRY_RUN">DRY_RUN</see>
+    ///                 to list the objects that would be dropped. The restore
+    ///                 is refused, before anything is dropped, if an object
+    ///                 that would be dropped is still used by an object of a
+    ///                 type that is not being restored, or cannot be dropped,
+    ///                 such as a table locked by a backup in progress. As
+    ///                 graphs, contexts, table monitors and stored procedures
+    ///                 all depend on tables, restoring tables requires
+    ///                 restoring each of those types of which any objects
+    ///                 exist. A data sink generated for a monitor is dropped
+    ///                 along with the monitor, and a home directory only along
+    ///                 with its user. Objects created by other sessions while
+    ///                 the restore runs are not dropped. If the restore fails
+    ///                 after the clean, the dropped objects are not put back.
+    ///                 System objects, the data source being restored from and
+    ///                 its credential, the calling user and admin, with their
+    ///                 default schemas, home directories and resource groups,
+    ///                 and the calling user's roles are never dropped, nor are
+    ///                 the schemas holding any of these. Requires system
+    ///                 administrator permission.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>:
+    ///                 </term>
+    ///                 <description>Before restoring, drop every existing
+    ///                 object in the database, regardless of which objects are
+    ///                 being restored, including users, roles, non-system
+    ///                 schemas and objects that are not persisted. The restore
+    ///                 is refused, before anything is dropped, if an object
+    ///                 cannot be dropped, such as a table locked by a backup
+    ///                 in progress, or is still used by an object the clean
+    ///                 keeps, such as a resource group a system user is in; it
+    ///                 also requires <see
+    ///                 cref="RestoreBackupRequest.Options.CREATE_SCHEMA_IF_NOT_EXIST">CREATE_SCHEMA_IF_NOT_EXIST</see>
+    ///                 to be <see
+    ///                 cref="RestoreBackupRequest.Options.TRUE">TRUE</see>. If
+    ///                 the restore fails after the clean, the dropped objects
+    ///                 are not put back. System objects, the data source being
+    ///                 restored from and its credential, the calling user and
+    ///                 admin, with their default schemas, home directories and
+    ///                 resource groups, and the calling user's roles are never
+    ///                 dropped, nor are the schemas holding any of these.
+    ///                 Requires system administrator permission.</description>
+    ///             </item>
     ///         </list>
     ///         The default value is <see
     ///         cref="RestoreBackupRequest.Options.NONE">NONE</see>.
@@ -56787,12 +58370,11 @@ public partial class Kinetica
     ///         <description>Restore schema-based objects to alternate schema.
     ///         Value is a comma delimitted list of key:value pairs mapping the
     ///         original (source) schema name as it exists in the backup to a
-    ///         target (destination) schema namespace:
-    ///         '&lt;src&gt;:&lt;dst&gt;,&lt;src&gt;:&lt;dst&gt;,...'. Note
-    ///         that schema names are case sensitive and must adhere to the
-    ///         database schema <a href="../../../concepts/schemas/"
-    ///         target="_top">naming criteria</a>. The default value is ''.
-    ///         </description>
+    ///         target (destination) schema namespace: "src: dst [, src: dst [,
+    ///         ...]]". Note that schema names are case sensitive and must
+    ///         adhere to the database schema <a
+    ///         href="../../../concepts/schemas/" target="_top">naming
+    ///         criteria</a>. The default value is ''.</description>
     ///     </item>
     /// </list>
     /// The default value is an empty Dictionary.</param>
@@ -56986,6 +58568,41 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="RestoreBackupRequest.Options.CASCADE_FOREIGN_KEYS">CASCADE_FOREIGN_KEYS</see>:
+    ///         </term>
+    ///         <description>Whether to drop live foreign-key-referencing
+    ///         tables that are not themselves part of the backup, when the
+    ///         table they reference is being replaced. Only applies when <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         is <see
+    ///         cref="RestoreBackupRequest.Options.REPLACE">REPLACE</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.TRUE">TRUE</see>:
+    ///                 </term>
+    ///                 <description>Drop any live table whose foreign key
+    ///                 references a table being replaced, even when that table
+    ///                 is not in the backup and therefore will not be
+    ///                 restored.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.FALSE">FALSE</see>:
+    ///                 </term>
+    ///                 <description>Fail the restore of a table that is
+    ///                 referenced by a live foreign-key table which is not
+    ///                 part of the backup, rather than destroying data the
+    ///                 backup cannot restore.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="RestoreBackupRequest.Options.FALSE">FALSE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="RestoreBackupRequest.Options.CREATE_SCHEMA_IF_NOT_EXIST">CREATE_SCHEMA_IF_NOT_EXIST</see>:
     ///         </term>
     ///         <description>Behavior to apply when the schema containing any
@@ -57043,7 +58660,17 @@ public partial class Kinetica
     ///         cref="RestoreBackupRequest.Options.DRY_RUN">DRY_RUN</see>:
     ///         </term>
     ///         <description>Whether or not to perform a dry run of the
-    ///         restoration operation.
+    ///         restoration operation. With a <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         of <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>
+    ///         or <see
+    ///         cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+    ///         a dry run lists the objects the clean would drop in the <see
+    ///         cref="RestoreBackupResponse.Info.CLEAN_DROPPED_OBJECTS">CLEAN_DROPPED_OBJECTS</see>
+    ///         entry of the response <see
+    ///         cref="RestoreBackupResponse.info">info</see> map and drops
+    ///         nothing, and fails as the restore would if the clean is
+    ///         refused.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -57139,7 +58766,15 @@ public partial class Kinetica
     ///         </term>
     ///         <description>Whether or not all permissions of restored
     ///         principals should be restored or scoped to the restored
-    ///         objects.
+    ///         objects. When <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         is <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>
+    ///         or <see
+    ///         cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+    ///         the default is <see
+    ///         cref="RestoreBackupRequest.Options.TRUE">TRUE</see>: the clean
+    ///         drops each principal in scope along with all of its
+    ///         permissions, including those on objects it does not drop.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -57182,6 +58817,11 @@ public partial class Kinetica
     ///                 </term>
     ///                 <description>If an object to be restored already exists
     ///                 with the same name, replace it with the backup version.
+    ///                 Only objects in the backup are dropped; existing
+    ///                 objects that are not in the backup are kept, so the
+    ///                 result is a merge of the backup into the database. To
+    ///                 drop those as well, use <see
+    ///                 cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>.
     ///                 </description>
     ///             </item>
     ///             <item>
@@ -57195,6 +58835,67 @@ public partial class Kinetica
     ///                 This policy does not apply to non-schema objects.
     ///                 </description>
     ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>:
+    ///                 </term>
+    ///                 <description>Before restoring, drop every existing
+    ///                 object of each object type being restored, whether or
+    ///                 not that object is in the backup, including objects
+    ///                 that are not persisted; object types not being restored
+    ///                 are left untouched, and schemas are not dropped. Unlike
+    ///                 <see
+    ///                 cref="RestoreBackupRequest.Options.REPLACE">REPLACE</see>,
+    ///                 the clean is scoped by object type, not by name:
+    ///                 restoring a single table drops every table in the
+    ///                 database first, and the response warns when the objects
+    ///                 to restore name specific objects of a type rather than
+    ///                 all of them. Use <see
+    ///                 cref="RestoreBackupRequest.Options.DRY_RUN">DRY_RUN</see>
+    ///                 to list the objects that would be dropped. The restore
+    ///                 is refused, before anything is dropped, if an object
+    ///                 that would be dropped is still used by an object of a
+    ///                 type that is not being restored, or cannot be dropped,
+    ///                 such as a table locked by a backup in progress. As
+    ///                 graphs, contexts, table monitors and stored procedures
+    ///                 all depend on tables, restoring tables requires
+    ///                 restoring each of those types of which any objects
+    ///                 exist. A data sink generated for a monitor is dropped
+    ///                 along with the monitor, and a home directory only along
+    ///                 with its user. Objects created by other sessions while
+    ///                 the restore runs are not dropped. If the restore fails
+    ///                 after the clean, the dropped objects are not put back.
+    ///                 System objects, the data source being restored from and
+    ///                 its credential, the calling user and admin, with their
+    ///                 default schemas, home directories and resource groups,
+    ///                 and the calling user's roles are never dropped, nor are
+    ///                 the schemas holding any of these. Requires system
+    ///                 administrator permission.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>:
+    ///                 </term>
+    ///                 <description>Before restoring, drop every existing
+    ///                 object in the database, regardless of which objects are
+    ///                 being restored, including users, roles, non-system
+    ///                 schemas and objects that are not persisted. The restore
+    ///                 is refused, before anything is dropped, if an object
+    ///                 cannot be dropped, such as a table locked by a backup
+    ///                 in progress, or is still used by an object the clean
+    ///                 keeps, such as a resource group a system user is in; it
+    ///                 also requires <see
+    ///                 cref="RestoreBackupRequest.Options.CREATE_SCHEMA_IF_NOT_EXIST">CREATE_SCHEMA_IF_NOT_EXIST</see>
+    ///                 to be <see
+    ///                 cref="RestoreBackupRequest.Options.TRUE">TRUE</see>. If
+    ///                 the restore fails after the clean, the dropped objects
+    ///                 are not put back. System objects, the data source being
+    ///                 restored from and its credential, the calling user and
+    ///                 admin, with their default schemas, home directories and
+    ///                 resource groups, and the calling user's roles are never
+    ///                 dropped, nor are the schemas holding any of these.
+    ///                 Requires system administrator permission.</description>
+    ///             </item>
     ///         </list>
     ///         The default value is <see
     ///         cref="RestoreBackupRequest.Options.NONE">NONE</see>.
@@ -57207,12 +58908,11 @@ public partial class Kinetica
     ///         <description>Restore schema-based objects to alternate schema.
     ///         Value is a comma delimitted list of key:value pairs mapping the
     ///         original (source) schema name as it exists in the backup to a
-    ///         target (destination) schema namespace:
-    ///         '&lt;src&gt;:&lt;dst&gt;,&lt;src&gt;:&lt;dst&gt;,...'. Note
-    ///         that schema names are case sensitive and must adhere to the
-    ///         database schema <a href="../../../concepts/schemas/"
-    ///         target="_top">naming criteria</a>. The default value is ''.
-    ///         </description>
+    ///         target (destination) schema namespace: "src: dst [, src: dst [,
+    ///         ...]]". Note that schema names are case sensitive and must
+    ///         adhere to the database schema <a
+    ///         href="../../../concepts/schemas/" target="_top">naming
+    ///         criteria</a>. The default value is ''.</description>
     ///     </item>
     /// </list>
     /// The default value is an empty Dictionary.</param>
@@ -57662,7 +59362,9 @@ public partial class Kinetica
                                                                          options ), cancellationToken );
     }
 
-    /// <summary>Revokes a <a
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a <a
     /// href="../../../security/sec_concepts/#security-concepts-permissions-credential"
     /// target="_top">credential-level permission</a> from a user or role.
     /// </summary>
@@ -57678,7 +59380,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Revokes a <a
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a <a
     /// href="../../../security/sec_concepts/#security-concepts-permissions-credential"
     /// target="_top">credential-level permission</a> from a user or role.
     /// (async)</summary>
@@ -57697,7 +59401,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Revokes a <a
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a <a
     /// href="../../../security/sec_concepts/#security-concepts-permissions-credential"
     /// target="_top">credential-level permission</a> from a user or role.
     /// </summary>
@@ -57740,7 +59446,9 @@ public partial class Kinetica
                                                                                   options ) );
     }
 
-    /// <summary>Revokes a <a
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a <a
     /// href="../../../security/sec_concepts/#security-concepts-permissions-credential"
     /// target="_top">credential-level permission</a> from a user or role.
     /// (async)</summary>
@@ -57786,7 +59494,9 @@ public partial class Kinetica
                                                                                              options ), cancellationToken );
     }
 
-    /// <summary>Revokes a <a href="../../../concepts/data_sources/"
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a <a href="../../../concepts/data_sources/"
     /// target="_top">data source</a> permission from a user or role.</summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
@@ -57800,7 +59510,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Revokes a <a href="../../../concepts/data_sources/"
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a <a href="../../../concepts/data_sources/"
     /// target="_top">data source</a> permission from a user or role. (async)
     /// </summary>
     ///
@@ -57818,7 +59530,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Revokes a <a href="../../../concepts/data_sources/"
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a <a href="../../../concepts/data_sources/"
     /// target="_top">data source</a> permission from a user or role.</summary>
     ///
     /// <param name="name">Name of the user or role from which the permission
@@ -57859,7 +59573,9 @@ public partial class Kinetica
                                                                                   options ) );
     }
 
-    /// <summary>Revokes a <a href="../../../concepts/data_sources/"
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a <a href="../../../concepts/data_sources/"
     /// target="_top">data source</a> permission from a user or role. (async)
     /// </summary>
     ///
@@ -57904,7 +59620,9 @@ public partial class Kinetica
                                                                                              options ), cancellationToken );
     }
 
-    /// <summary>Revokes a <a href="../../../tools/kifs/"
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a <a href="../../../tools/kifs/"
     /// target="_top">KiFS</a> directory-level permission from a user or role.
     /// </summary>
     ///
@@ -57919,7 +59637,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Revokes a <a href="../../../tools/kifs/"
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a <a href="../../../tools/kifs/"
     /// target="_top">KiFS</a> directory-level permission from a user or role.
     /// (async)</summary>
     ///
@@ -57937,7 +59657,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Revokes a <a href="../../../tools/kifs/"
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a <a href="../../../tools/kifs/"
     /// target="_top">KiFS</a> directory-level permission from a user or role.
     /// </summary>
     ///
@@ -57980,7 +59702,9 @@ public partial class Kinetica
                                                                                 options ) );
     }
 
-    /// <summary>Revokes a <a href="../../../tools/kifs/"
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a <a href="../../../tools/kifs/"
     /// target="_top">KiFS</a> directory-level permission from a user or role.
     /// (async)</summary>
     ///
@@ -58026,7 +59750,10 @@ public partial class Kinetica
                                                                                            options ), cancellationToken );
     }
 
-    /// <summary>Revokes a proc-level permission from a user or role.</summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a proc-level permission from a user or role.
+    /// </summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
     /// operation.</param>
@@ -58039,7 +59766,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Revokes a proc-level permission from a user or role. (async)
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a proc-level permission from a user or role. (async)
     /// </summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
@@ -58056,7 +59785,10 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Revokes a proc-level permission from a user or role.</summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a proc-level permission from a user or role.
+    /// </summary>
     ///
     /// <param name="name">Name of the user or role from which the permission
     /// will be revoked. Must be an existing user or role.</param>
@@ -58092,7 +59824,9 @@ public partial class Kinetica
                                                                       proc_name, options ) );
     }
 
-    /// <summary>Revokes a proc-level permission from a user or role. (async)
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a proc-level permission from a user or role. (async)
     /// </summary>
     ///
     /// <param name="name">Name of the user or role from which the permission
@@ -58134,7 +59868,9 @@ public partial class Kinetica
                                                                                  options ), cancellationToken );
     }
 
-    /// <summary>Revokes a system-level permission from a user or role.
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a system-level permission from a user or role.
     /// </summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
@@ -58148,8 +59884,10 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Revokes a system-level permission from a user or role. (async)
-    /// </summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a system-level permission from a user or role.
+    /// (async)</summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
     /// operation.</param>
@@ -58165,7 +59903,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Revokes a system-level permission from a user or role.
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a system-level permission from a user or role.
     /// </summary>
     ///
     /// <param name="name">Name of the user or role from which the permission
@@ -58219,8 +59959,10 @@ public partial class Kinetica
                                                                           options ) );
     }
 
-    /// <summary>Revokes a system-level permission from a user or role. (async)
-    /// </summary>
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a system-level permission from a user or role.
+    /// (async)</summary>
     ///
     /// <param name="name">Name of the user or role from which the permission
     /// will be revoked. Must be an existing user or role.</param>
@@ -58276,7 +60018,9 @@ public partial class Kinetica
                                                                                      options ), cancellationToken );
     }
 
-    /// <summary>Revokes a table-level permission from a user or role.
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a table-level permission from a user or role.
     /// </summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
@@ -58290,7 +60034,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Revokes a table-level permission from a user or role. (async)
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a table-level permission from a user or role. (async)
     /// </summary>
     ///
     /// <param name="request_">Request object containing the parameters for the
@@ -58307,7 +60053,9 @@ public partial class Kinetica
         return actualResponse_;
     }
 
-    /// <summary>Revokes a table-level permission from a user or role.
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a table-level permission from a user or role.
     /// </summary>
     ///
     /// <param name="name">Name of the user or role from which the permission
@@ -58375,7 +60123,9 @@ public partial class Kinetica
                                                                         options ) );
     }
 
-    /// <summary>Revokes a table-level permission from a user or role. (async)
+    /// <summary>[DEPRECATED--please use <see
+    /// cref="revokePermission(RevokePermissionRequest)">revokePermission</see>
+    /// instead]  Revokes a table-level permission from a user or role. (async)
     /// </summary>
     ///
     /// <param name="name">Name of the user or role from which the permission
@@ -63913,6 +65663,50 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
+    ///         </term>
+    ///         <description>Specifies how record errors are handled during the
+    ///         update's reinsert (including any alternate insert records
+    ///         supplied via <paramref name="data" />).  When set, this option
+    ///         is authoritative for the reinsert.  Primary-key collision
+    ///         behavior is governed by <see
+    ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+    ///         and <see
+    ///         cref="RawUpdateRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+    ///                 </term>
+    ///                 <description>Records with bad column values are kept
+    ///                 when possible: the offending column is filled with its
+    ///                 default value if one exists, otherwise with null if the
+    ///                 column is nullable; if neither is possible the record
+    ///                 is skipped and reported.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.SKIP">SKIP</see>:
+    ///                 </term>
+    ///                 <description>Records with bad values are skipped and
+    ///                 reported; the rest of the batch is applied.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>:
+    ///                 </term>
+    ///                 <description>Stops the update and rejects the remaining
+    ///                 batch when any record is incorrect.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>:
     ///         </term>
     ///         <description>Specifies the record collision policy for updating
@@ -63970,6 +65764,22 @@ public partial class Kinetica
     ///         The default value is <see
     ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -64071,34 +65881,6 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="RawUpdateRecordsRequest.Options.ENABLE_WORKER_OOP_UPDATE">ENABLE_WORKER_OOP_UPDATE</see>:
-    ///         </term>
-    ///         <description>For an out-of-place update (delete and insert),
-    ///         controls where the replacement records are reinserted. If set
-    ///         to <see cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>,
-    ///         the workers that own the data reinsert them directly, avoiding
-    ///         a round trip through the head node; a shard-key change reshards
-    ///         the replacements to their new owning workers. If set to <see
-    ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>, the
-    ///         replacement records are reinserted from the head node.
-    ///         Overrides the {feature.enable_worker_oop_update}@ configuration
-    ///         default.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list></description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.TRUNCATE_STRINGS">TRUNCATE_STRINGS</see>:
     ///         </term>
     ///         <description>If set to <see
@@ -64158,9 +65940,10 @@ public partial class Kinetica
     ///         cref="RawUpdateRecordsRequest.Options.RECORD_ID">RECORD_ID</see>:
     ///         </term>
     ///         <description>ID of a single record to be updated (returned in
-    ///         the call to <see cref="insertRecords">insertRecords</see> or
-    ///         <see
-    ///         cref="getRecordsFromCollection">getRecordsFromCollection</see>).
+    ///         the call to <see
+    ///         cref="insertRecordsRaw(RawInsertRecordsRequest)">insertRecords</see>
+    ///         or <see
+    ///         cref="GetRecordsFromCollectionRequest">getRecordsFromCollection</see>).
     ///         </description>
     ///     </item>
     /// </list>
@@ -64271,6 +66054,50 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
+    ///         </term>
+    ///         <description>Specifies how record errors are handled during the
+    ///         update's reinsert (including any alternate insert records
+    ///         supplied via <paramref name="data" />).  When set, this option
+    ///         is authoritative for the reinsert.  Primary-key collision
+    ///         behavior is governed by <see
+    ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+    ///         and <see
+    ///         cref="RawUpdateRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+    ///                 </term>
+    ///                 <description>Records with bad column values are kept
+    ///                 when possible: the offending column is filled with its
+    ///                 default value if one exists, otherwise with null if the
+    ///                 column is nullable; if neither is possible the record
+    ///                 is skipped and reported.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.SKIP">SKIP</see>:
+    ///                 </term>
+    ///                 <description>Records with bad values are skipped and
+    ///                 reported; the rest of the batch is applied.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>:
+    ///                 </term>
+    ///                 <description>Stops the update and rejects the remaining
+    ///                 batch when any record is incorrect.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>:
     ///         </term>
     ///         <description>Specifies the record collision policy for updating
@@ -64328,6 +66155,22 @@ public partial class Kinetica
     ///         The default value is <see
     ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -64429,34 +66272,6 @@ public partial class Kinetica
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="RawUpdateRecordsRequest.Options.ENABLE_WORKER_OOP_UPDATE">ENABLE_WORKER_OOP_UPDATE</see>:
-    ///         </term>
-    ///         <description>For an out-of-place update (delete and insert),
-    ///         controls where the replacement records are reinserted. If set
-    ///         to <see cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>,
-    ///         the workers that own the data reinsert them directly, avoiding
-    ///         a round trip through the head node; a shard-key change reshards
-    ///         the replacements to their new owning workers. If set to <see
-    ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>, the
-    ///         replacement records are reinserted from the head node.
-    ///         Overrides the {feature.enable_worker_oop_update}@ configuration
-    ///         default.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list></description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.TRUNCATE_STRINGS">TRUNCATE_STRINGS</see>:
     ///         </term>
     ///         <description>If set to <see
@@ -64516,9 +66331,10 @@ public partial class Kinetica
     ///         cref="RawUpdateRecordsRequest.Options.RECORD_ID">RECORD_ID</see>:
     ///         </term>
     ///         <description>ID of a single record to be updated (returned in
-    ///         the call to <see cref="insertRecords">insertRecords</see> or
-    ///         <see
-    ///         cref="getRecordsFromCollection">getRecordsFromCollection</see>).
+    ///         the call to <see
+    ///         cref="insertRecordsRaw(RawInsertRecordsRequest)">insertRecords</see>
+    ///         or <see
+    ///         cref="GetRecordsFromCollectionRequest">getRecordsFromCollection</see>).
     ///         </description>
     ///     </item>
     /// </list>

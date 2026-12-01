@@ -11,7 +11,9 @@ namespace kinetica;
 /// <summary>A set of parameters for <see
 /// cref="Kinetica.grantPermissionDatasource(GrantPermissionDatasourceRequest)">Kinetica.grantPermissionDatasource</see>.
 /// </summary>
-/// <remarks><para>Grants a <a href="../../../concepts/data_sources/"
+/// <remarks><para>[DEPRECATED--please use <see
+/// cref="Kinetica.grantPermission(GrantPermissionRequest)">Kinetica.grantPermission</see>
+/// instead]  Grants a <a href="../../../concepts/data_sources/"
 /// target="_top">data source</a> permission to a user or role.</para>
 /// </remarks>
 public class GrantPermissionDatasourceRequest : KineticaData

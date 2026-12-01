@@ -323,7 +323,7 @@ public class RawInsertRecordsRequest : KineticaData
         ///         <term><see
         ///         cref="RawInsertRecordsRequest.Options.ABORT">ABORT</see>:
         ///         </term>
-        ///         <description>Stops the insertion and rejects the entire
+        ///         <description>Stops the insertion and rejects the remaining
         ///         batch when any record is incorrect.</description>
         ///     </item>
         /// </list>
@@ -342,8 +342,8 @@ public class RawInsertRecordsRequest : KineticaData
         /// of the batch is inserted.</summary>
         public const string SKIP = "skip";
 
-        /// <summary>Stops the insertion and rejects the entire batch when any
-        /// record is incorrect.</summary>
+        /// <summary>Stops the insertion and rejects the remaining batch when
+        /// any record is incorrect.</summary>
         public const string ABORT = "abort";
 
         /// <summary>If set to <see
@@ -719,8 +719,9 @@ public class RawInsertRecordsRequest : KineticaData
     ///                 <term><see
     ///                 cref="RawInsertRecordsRequest.Options.ABORT">ABORT</see>:
     ///                 </term>
-    ///                 <description>Stops the insertion and rejects the entire
-    ///                 batch when any record is incorrect.</description>
+    ///                 <description>Stops the insertion and rejects the
+    ///                 remaining batch when any record is incorrect.
+    ///                 </description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
@@ -1086,8 +1087,9 @@ public class RawInsertRecordsRequest : KineticaData
     ///                 <term><see
     ///                 cref="RawInsertRecordsRequest.Options.ABORT">ABORT</see>:
     ///                 </term>
-    ///                 <description>Stops the insertion and rejects the entire
-    ///                 batch when any record is incorrect.</description>
+    ///                 <description>Stops the insertion and rejects the
+    ///                 remaining batch when any record is incorrect.
+    ///                 </description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
@@ -1479,8 +1481,9 @@ public class RawInsertRecordsRequest : KineticaData
     ///                 <term><see
     ///                 cref="RawInsertRecordsRequest.Options.ABORT">ABORT</see>:
     ///                 </term>
-    ///                 <description>Stops the insertion and rejects the entire
-    ///                 batch when any record is incorrect.</description>
+    ///                 <description>Stops the insertion and rejects the
+    ///                 remaining batch when any record is incorrect.
+    ///                 </description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
@@ -1556,7 +1559,8 @@ public class RawInsertRecordsRequest : KineticaData
 } // end class RawInsertRecordsRequest
 
 /// <summary>A set of parameters for <see
-/// cref="Kinetica.insertRecords">Kinetica.insertRecords</see>.</summary>
+/// cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">Kinetica.insertRecords</see>.
+/// </summary>
 /// <remarks><para>Adds multiple records to the specified table. The operation
 /// is synchronous, meaning that a response will not be returned until all the
 /// records are fully inserted and available. The response payload provides the
@@ -1841,7 +1845,7 @@ public class InsertRecordsRequest<T> : KineticaData
         ///         <term><see
         ///         cref="RawInsertRecordsRequest.Options.ABORT">ABORT</see>:
         ///         </term>
-        ///         <description>Stops the insertion and rejects the entire
+        ///         <description>Stops the insertion and rejects the remaining
         ///         batch when any record is incorrect.</description>
         ///     </item>
         /// </list>
@@ -1860,8 +1864,8 @@ public class InsertRecordsRequest<T> : KineticaData
         /// of the batch is inserted.</summary>
         public const string SKIP = "skip";
 
-        /// <summary>Stops the insertion and rejects the entire batch when any
-        /// record is incorrect.</summary>
+        /// <summary>Stops the insertion and rejects the remaining batch when
+        /// any record is incorrect.</summary>
         public const string ABORT = "abort";
 
         /// <summary>If set to <see
@@ -2206,8 +2210,9 @@ public class InsertRecordsRequest<T> : KineticaData
     ///                 <term><see
     ///                 cref="RawInsertRecordsRequest.Options.ABORT">ABORT</see>:
     ///                 </term>
-    ///                 <description>Stops the insertion and rejects the entire
-    ///                 batch when any record is incorrect.</description>
+    ///                 <description>Stops the insertion and rejects the
+    ///                 remaining batch when any record is incorrect.
+    ///                 </description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
@@ -2570,8 +2575,9 @@ public class InsertRecordsRequest<T> : KineticaData
     ///                 <term><see
     ///                 cref="RawInsertRecordsRequest.Options.ABORT">ABORT</see>:
     ///                 </term>
-    ///                 <description>Stops the insertion and rejects the entire
-    ///                 batch when any record is incorrect.</description>
+    ///                 <description>Stops the insertion and rejects the
+    ///                 remaining batch when any record is incorrect.
+    ///                 </description>
     ///             </item>
     ///         </list>
     ///         The default value is <see
@@ -2642,7 +2648,8 @@ public class InsertRecordsRequest<T> : KineticaData
 } // end class InsertRecordsRequest
 
 /// <summary>A set of results returned by <see
-/// cref="Kinetica.insertRecords">Kinetica.insertRecords</see>.</summary>
+/// cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">Kinetica.insertRecords</see>.
+/// </summary>
 public class InsertRecordsResponse : KineticaData
 {
     /// <summary>A set of string constants for the parameter <see

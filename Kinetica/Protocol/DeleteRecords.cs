@@ -35,9 +35,10 @@ public class DeleteRecordsRequest : KineticaData
         public const string GLOBAL_EXPRESSION = "global_expression";
 
         /// <summary>A record ID identifying a single record, obtained at the
-        /// time of <see cref="Kinetica.insertRecords">insertion of the
-        /// record</see> or by calling <see
-        /// cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>
+        /// time of <see
+        /// cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">insertion
+        /// of the record</see> or by calling <see
+        /// cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>
         /// with the *return_record_ids* option.</summary>
         /// <remarks><para>This option cannot be used to delete records from <a
         /// href="../../../concepts/tables/#replication"
@@ -109,9 +110,10 @@ public class DeleteRecordsRequest : KineticaData
     ///         cref="DeleteRecordsRequest.Options.RECORD_ID">RECORD_ID</see>:
     ///         </term>
     ///         <description>A record ID identifying a single record, obtained
-    ///         at the time of <see cref="Kinetica.insertRecords">insertion of
-    ///         the record</see> or by calling <see
-    ///         cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>
+    ///         at the time of <see
+    ///         cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">insertion
+    ///         of the record</see> or by calling <see
+    ///         cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>
     ///         with the *return_record_ids* option. This option cannot be used
     ///         to delete records from <a
     ///         href="../../../concepts/tables/#replication"
@@ -181,9 +183,10 @@ public class DeleteRecordsRequest : KineticaData
     ///         cref="DeleteRecordsRequest.Options.RECORD_ID">RECORD_ID</see>:
     ///         </term>
     ///         <description>A record ID identifying a single record, obtained
-    ///         at the time of <see cref="Kinetica.insertRecords">insertion of
-    ///         the record</see> or by calling <see
-    ///         cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>
+    ///         at the time of <see
+    ///         cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">insertion
+    ///         of the record</see> or by calling <see
+    ///         cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>
     ///         with the *return_record_ids* option. This option cannot be used
     ///         to delete records from <a
     ///         href="../../../concepts/tables/#replication"

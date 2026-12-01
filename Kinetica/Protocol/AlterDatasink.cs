@@ -108,6 +108,9 @@ public class AlterDatasinkRequest : KineticaData
 
         /// <summary>Amazon IAM Role ARN which has required S3 permissions that
         /// can be assumed for the given S3 IAM user.</summary>
+        /// <remarks><para>Assuming the role requires access keys, from the
+        /// <c>CREDENTIAL</c>, or <c>USE_MANAGED_CREDENTIALS</c> set to true;
+        /// with neither, connecting to the bucket fails.</para></remarks>
         public const string S3_AWS_ROLE_ARN = "s3_aws_role_arn";
 
         /// <summary>Customer encryption algorithm used encrypting data.
@@ -470,6 +473,9 @@ public class AlterDatasinkRequest : KineticaData
     ///         </term>
     ///         <description>Amazon IAM Role ARN which has required S3
     ///         permissions that can be assumed for the given S3 IAM user.
+    ///         Assuming the role requires access keys, from the
+    ///         <c>CREDENTIAL</c>, or <c>USE_MANAGED_CREDENTIALS</c> set to
+    ///         true; with neither, connecting to the bucket fails.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -917,6 +923,9 @@ public class AlterDatasinkRequest : KineticaData
     ///         </term>
     ///         <description>Amazon IAM Role ARN which has required S3
     ///         permissions that can be assumed for the given S3 IAM user.
+    ///         Assuming the role requires access keys, from the
+    ///         <c>CREDENTIAL</c>, or <c>USE_MANAGED_CREDENTIALS</c> set to
+    ///         true; with neither, connecting to the bucket fails.
     ///         </description>
     ///     </item>
     ///     <item>

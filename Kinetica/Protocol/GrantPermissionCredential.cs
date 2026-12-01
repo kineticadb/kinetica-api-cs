@@ -11,7 +11,9 @@ namespace kinetica;
 /// <summary>A set of parameters for <see
 /// cref="Kinetica.grantPermissionCredential(GrantPermissionCredentialRequest)">Kinetica.grantPermissionCredential</see>.
 /// </summary>
-/// <remarks><para>Grants a <a
+/// <remarks><para>[DEPRECATED--please use <see
+/// cref="Kinetica.grantPermission(GrantPermissionRequest)">Kinetica.grantPermission</see>
+/// instead]  Grants a <a
 /// href="../../../security/sec_concepts/#security-concepts-permissions-credential"
 /// target="_top">credential-level permission</a> to a user or role.</para>
 /// </remarks>

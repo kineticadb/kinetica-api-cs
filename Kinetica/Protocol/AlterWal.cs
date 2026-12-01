@@ -29,7 +29,8 @@ public class AlterWalRequest : KineticaData
         /// <remarks><para>Must be at least two.</para></remarks>
         public const string SEGMENT_COUNT = "segment_count";
 
-        /// <summary>Maximum size of an individual segment file.</summary>
+        /// <summary>How write-ahead log entries are synchronized to disk.
+        /// </summary>
         /// <remarks><para>Supported values:</para>
         /// <list type="bullet">
         ///     <item>
@@ -188,7 +189,8 @@ public class AlterWalRequest : KineticaData
     ///         <term><see
     ///         cref="AlterWalRequest.Options.SYNC_POLICY">SYNC_POLICY</see>:
     ///         </term>
-    ///         <description>Maximum size of an individual segment file.
+    ///         <description>How write-ahead log entries are synchronized to
+    ///         disk.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -349,7 +351,8 @@ public class AlterWalRequest : KineticaData
     ///         <term><see
     ///         cref="AlterWalRequest.Options.SYNC_POLICY">SYNC_POLICY</see>:
     ///         </term>
-    ///         <description>Maximum size of an individual segment file.
+    ///         <description>How write-ahead log entries are synchronized to
+    ///         disk.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>

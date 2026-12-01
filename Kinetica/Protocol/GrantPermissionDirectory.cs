@@ -11,9 +11,10 @@ namespace kinetica;
 /// <summary>A set of parameters for <see
 /// cref="Kinetica.grantPermissionDirectory(GrantPermissionDirectoryRequest)">Kinetica.grantPermissionDirectory</see>.
 /// </summary>
-/// <remarks><para>Grants a <a href="../../../tools/kifs/"
-/// target="_top">KiFS</a> directory-level permission to a user or role.</para>
-/// </remarks>
+/// <remarks><para>[DEPRECATED--please use <see
+/// cref="Kinetica.grantPermission(GrantPermissionRequest)">Kinetica.grantPermission</see>
+/// instead]  Grants a <a href="../../../tools/kifs/" target="_top">KiFS</a>
+/// directory-level permission to a user or role.</para></remarks>
 public class GrantPermissionDirectoryRequest : KineticaData
 {
     /// <summary>A set of string constants for the parameter <see

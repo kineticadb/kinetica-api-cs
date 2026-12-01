@@ -39,8 +39,8 @@ public class ExecuteSqlRequest : KineticaData
 {
     /// <summary>A set of string constants for the parameter <see
     /// cref="ExecuteSqlRequest.encoding" />.</summary>
-    /// <remarks><para>Specifies the encoding for returned records; either
-    /// 'binary' or 'json'.</para></remarks>
+    /// <remarks><para>Specifies the encoding for returned records; one of
+    /// 'binary', 'json' or 'arrow'.</para></remarks>
     public struct Encoding
     {
         /// <summary>A constant for the <see cref="ExecuteSqlRequest.Encoding"
@@ -50,6 +50,11 @@ public class ExecuteSqlRequest : KineticaData
         /// <summary>A constant for the <see cref="ExecuteSqlRequest.Encoding"
         /// /> options.</summary>
         public const string JSON = "json";
+
+        /// <summary>Indicates that the returned records should be encoded as
+        /// an Arrow IPC stream, returned in <see
+        /// cref="ExecuteSqlResponse.data">data</see>.</summary>
+        public const string ARROW = "arrow";
     } // end struct Encoding
 
     /// <summary>A set of string constants for the parameter <see
@@ -84,7 +89,9 @@ public class ExecuteSqlRequest : KineticaData
         /// cref="ExecuteSqlRequest.Options" /> options.</summary>
         public const string FALSE = "false";
 
-        /// <summary>If <see cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>,
+        /// <summary>[DEPRECATED--please use <see
+        /// cref="ExecuteSqlRequest.Options.DISTRIBUTED_OPERATIONS">DISTRIBUTED_OPERATIONS</see>
+        /// instead] If <see cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>,
         /// enables the use of distributed joins in servicing the given query.
         /// </summary>
         /// <remarks><para> Any query requiring a distributed join will
@@ -106,12 +113,27 @@ public class ExecuteSqlRequest : KineticaData
         /// </remarks>
         public const string DISTRIBUTED_JOINS = "distributed_joins";
 
-        /// <summary>If <see cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>,
-        /// enables the use of distributed operations in servicing the given
+        /// <summary>Controls whether distributed operations (resharding,
+        /// replication) can be used by the query planner to service the given
         /// query.</summary>
-        /// <remarks><para> Any query requiring a distributed join will
-        /// succeed, though hints can be used in the query to change the
-        /// distribution of the source data to allow the query to succeed.
+        /// <remarks><para> If <see
+        /// cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>, enables the use
+        /// of distributed operations in servicing the given query. The planner
+        /// may redistribute data among the cluster's ranks, either resharding
+        /// it on the needed columns or replicating it, so that operations on
+        /// data that is not already distributed compatibly can run.  This
+        /// applies to joins between tables that are not sharded on their join
+        /// columns, or that mix sharded and replicated tables, and to set
+        /// operations (UNION, INTERSECT, EXCEPT) over inputs with differing
+        /// distributions.  It also lets the planner shard intermediate
+        /// results, such as aggregations on their grouping columns, to reduce
+        /// the data that later steps of the query must move.</para>
+        /// <para>If <see cref="ExecuteSqlRequest.Options.FALSE">FALSE</see>,
+        /// no data is redistributed, and any query requiring a distributed
+        /// join or set operation will fail; hints can be used in the query to
+        /// change the distribution of the source data to allow the query to
+        /// succeed.  This option has no effect when the data being queried is
+        /// in a single shard.
         /// Supported values:</para>
         /// <list type="bullet">
         ///     <item>
@@ -451,8 +473,8 @@ public class ExecuteSqlRequest : KineticaData
     /// results. The default value is -9999.</para></remarks>
     public long limit { get; set; } = -9999;
 
-    /// <summary>Specifies the encoding for returned records; either 'binary'
-    /// or 'json'.</summary>
+    /// <summary>Specifies the encoding for returned records; one of 'binary',
+    /// 'json' or 'arrow'.</summary>
     /// <remarks><para>Supported values:</para>
     /// <list type="bullet">
     ///     <item>
@@ -462,6 +484,13 @@ public class ExecuteSqlRequest : KineticaData
     ///     <item>
     ///         <term><see cref="ExecuteSqlRequest.Encoding.JSON">JSON</see>
     ///         </term>
+    ///     </item>
+    ///     <item>
+    ///         <term><see cref="ExecuteSqlRequest.Encoding.ARROW">ARROW</see>:
+    ///         </term>
+    ///         <description>Indicates that the returned records should be
+    ///         encoded as an Arrow IPC stream, returned in <see
+    ///         cref="ExecuteSqlResponse.data">data</see>.</description>
     ///     </item>
     /// </list>
     /// <para>The default value is <see
@@ -510,7 +539,9 @@ public class ExecuteSqlRequest : KineticaData
     ///         <term><see
     ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_JOINS">DISTRIBUTED_JOINS</see>:
     ///         </term>
-    ///         <description>If <see
+    ///         <description>[DEPRECATED--please use <see
+    ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_OPERATIONS">DISTRIBUTED_OPERATIONS</see>
+    ///         instead] If <see
     ///         cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>, enables the
     ///         use of distributed joins in servicing the given query.  Any
     ///         query requiring a distributed join will succeed, though hints
@@ -536,12 +567,27 @@ public class ExecuteSqlRequest : KineticaData
     ///         <term><see
     ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_OPERATIONS">DISTRIBUTED_OPERATIONS</see>:
     ///         </term>
-    ///         <description>If <see
-    ///         cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>, enables the
-    ///         use of distributed operations in servicing the given query.
-    ///         Any query requiring a distributed join will succeed, though
-    ///         hints can be used in the query to change the distribution of
-    ///         the source data to allow the query to succeed.
+    ///         <description>Controls whether distributed operations
+    ///         (resharding, replication) can be used by the query planner to
+    ///         service the given query.
+    ///         If <see cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>,
+    ///         enables the use of distributed operations in servicing the
+    ///         given query. The planner may redistribute data among the
+    ///         cluster's ranks, either resharding it on the needed columns or
+    ///         replicating it, so that operations on data that is not already
+    ///         distributed compatibly can run.  This applies to joins between
+    ///         tables that are not sharded on their join columns, or that mix
+    ///         sharded and replicated tables, and to set operations (UNION,
+    ///         INTERSECT, EXCEPT) over inputs with differing distributions.
+    ///         It also lets the planner shard intermediate results, such as
+    ///         aggregations on their grouping columns, to reduce the data that
+    ///         later steps of the query must move.
+    ///         If <see cref="ExecuteSqlRequest.Options.FALSE">FALSE</see>, no
+    ///         data is redistributed, and any query requiring a distributed
+    ///         join or set operation will fail; hints can be used in the query
+    ///         to change the distribution of the source data to allow the
+    ///         query to succeed.  This option has no effect when the data
+    ///         being queried is in a single shard.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -980,7 +1026,9 @@ public class ExecuteSqlRequest : KineticaData
     ///         <term><see
     ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_JOINS">DISTRIBUTED_JOINS</see>:
     ///         </term>
-    ///         <description>If <see
+    ///         <description>[DEPRECATED--please use <see
+    ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_OPERATIONS">DISTRIBUTED_OPERATIONS</see>
+    ///         instead] If <see
     ///         cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>, enables the
     ///         use of distributed joins in servicing the given query.  Any
     ///         query requiring a distributed join will succeed, though hints
@@ -1006,12 +1054,27 @@ public class ExecuteSqlRequest : KineticaData
     ///         <term><see
     ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_OPERATIONS">DISTRIBUTED_OPERATIONS</see>:
     ///         </term>
-    ///         <description>If <see
-    ///         cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>, enables the
-    ///         use of distributed operations in servicing the given query.
-    ///         Any query requiring a distributed join will succeed, though
-    ///         hints can be used in the query to change the distribution of
-    ///         the source data to allow the query to succeed.
+    ///         <description>Controls whether distributed operations
+    ///         (resharding, replication) can be used by the query planner to
+    ///         service the given query.
+    ///         If <see cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>,
+    ///         enables the use of distributed operations in servicing the
+    ///         given query. The planner may redistribute data among the
+    ///         cluster's ranks, either resharding it on the needed columns or
+    ///         replicating it, so that operations on data that is not already
+    ///         distributed compatibly can run.  This applies to joins between
+    ///         tables that are not sharded on their join columns, or that mix
+    ///         sharded and replicated tables, and to set operations (UNION,
+    ///         INTERSECT, EXCEPT) over inputs with differing distributions.
+    ///         It also lets the planner shard intermediate results, such as
+    ///         aggregations on their grouping columns, to reduce the data that
+    ///         later steps of the query must move.
+    ///         If <see cref="ExecuteSqlRequest.Options.FALSE">FALSE</see>, no
+    ///         data is redistributed, and any query requiring a distributed
+    ///         join or set operation will fail; hints can be used in the query
+    ///         to change the distribution of the source data to allow the
+    ///         query to succeed.  This option has no effect when the data
+    ///         being queried is in a single shard.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -1424,8 +1487,8 @@ public class ExecuteSqlRequest : KineticaData
     /// see if more records exist in the result to be fetched, and <paramref
     /// name="offset" /> and <paramref name="limit" /> to request subsequent
     /// pages of results. The default value is -9999.</param>
-    /// <param name="encoding">Specifies the encoding for returned records;
-    /// either 'binary' or 'json'.
+    /// <param name="encoding">Specifies the encoding for returned records; one
+    /// of 'binary', 'json' or 'arrow'.
     /// Supported values:
     /// <list type="bullet">
     ///     <item>
@@ -1435,6 +1498,13 @@ public class ExecuteSqlRequest : KineticaData
     ///     <item>
     ///         <term><see cref="ExecuteSqlRequest.Encoding.JSON">JSON</see>
     ///         </term>
+    ///     </item>
+    ///     <item>
+    ///         <term><see cref="ExecuteSqlRequest.Encoding.ARROW">ARROW</see>:
+    ///         </term>
+    ///         <description>Indicates that the returned records should be
+    ///         encoded as an Arrow IPC stream, returned in <see
+    ///         cref="ExecuteSqlResponse.data">data</see>.</description>
     ///     </item>
     /// </list>
     /// The default value is <see
@@ -1475,7 +1545,9 @@ public class ExecuteSqlRequest : KineticaData
     ///         <term><see
     ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_JOINS">DISTRIBUTED_JOINS</see>:
     ///         </term>
-    ///         <description>If <see
+    ///         <description>[DEPRECATED--please use <see
+    ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_OPERATIONS">DISTRIBUTED_OPERATIONS</see>
+    ///         instead] If <see
     ///         cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>, enables the
     ///         use of distributed joins in servicing the given query.  Any
     ///         query requiring a distributed join will succeed, though hints
@@ -1501,12 +1573,27 @@ public class ExecuteSqlRequest : KineticaData
     ///         <term><see
     ///         cref="ExecuteSqlRequest.Options.DISTRIBUTED_OPERATIONS">DISTRIBUTED_OPERATIONS</see>:
     ///         </term>
-    ///         <description>If <see
-    ///         cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>, enables the
-    ///         use of distributed operations in servicing the given query.
-    ///         Any query requiring a distributed join will succeed, though
-    ///         hints can be used in the query to change the distribution of
-    ///         the source data to allow the query to succeed.
+    ///         <description>Controls whether distributed operations
+    ///         (resharding, replication) can be used by the query planner to
+    ///         service the given query.
+    ///         If <see cref="ExecuteSqlRequest.Options.TRUE">TRUE</see>,
+    ///         enables the use of distributed operations in servicing the
+    ///         given query. The planner may redistribute data among the
+    ///         cluster's ranks, either resharding it on the needed columns or
+    ///         replicating it, so that operations on data that is not already
+    ///         distributed compatibly can run.  This applies to joins between
+    ///         tables that are not sharded on their join columns, or that mix
+    ///         sharded and replicated tables, and to set operations (UNION,
+    ///         INTERSECT, EXCEPT) over inputs with differing distributions.
+    ///         It also lets the planner shard intermediate results, such as
+    ///         aggregations on their grouping columns, to reduce the data that
+    ///         later steps of the query must move.
+    ///         If <see cref="ExecuteSqlRequest.Options.FALSE">FALSE</see>, no
+    ///         data is redistributed, and any query requiring a distributed
+    ///         join or set operation will fail; hints can be used in the query
+    ///         to change the distribution of the source data to allow the
+    ///         query to succeed.  This option has no effect when the data
+    ///         being queried is in a single shard.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>

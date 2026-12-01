@@ -11,8 +11,10 @@ namespace kinetica;
 /// <summary>A set of parameters for <see
 /// cref="Kinetica.revokePermissionSystem(RevokePermissionSystemRequest)">Kinetica.revokePermissionSystem</see>.
 /// </summary>
-/// <remarks><para>Revokes a system-level permission from a user or role.
-/// </para></remarks>
+/// <remarks><para>[DEPRECATED--please use <see
+/// cref="Kinetica.revokePermission(RevokePermissionRequest)">Kinetica.revokePermission</see>
+/// instead]  Revokes a system-level permission from a user or role.</para>
+/// </remarks>
 public class RevokePermissionSystemRequest : KineticaData
 {
     /// <summary>A set of string constants for the parameter <see

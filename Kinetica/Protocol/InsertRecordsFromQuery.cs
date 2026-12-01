@@ -324,7 +324,9 @@ public class InsertRecordsFromQueryRequest : KineticaData
         ///         <term><see
         ///         cref="InsertRecordsFromQueryRequest.Options.IGNORE_BAD_RECORDS">IGNORE_BAD_RECORDS</see>:
         ///         </term>
-        ///         <description>Alias for skip.</description>
+        ///         <description>Deprecated. Alias for <see
+        ///         cref="InsertRecordsFromQueryRequest.Options.SKIP">SKIP</see>.
+        ///         </description>
         ///     </item>
         ///     <item>
         ///         <term><see
@@ -348,7 +350,10 @@ public class InsertRecordsFromQueryRequest : KineticaData
         /// <summary>Malformed records are skipped.</summary>
         public const string SKIP = "skip";
 
-        /// <summary>Alias for skip.</summary>
+        /// <summary>Deprecated.</summary>
+        /// <remarks><para>Alias for <see
+        /// cref="InsertRecordsFromQueryRequest.Options.SKIP">SKIP</see>.
+        /// </para></remarks>
         public const string IGNORE_BAD_RECORDS = "ignore_bad_records";
 
         /// <summary>Stops current insertion and aborts entire operation when
@@ -356,6 +361,16 @@ public class InsertRecordsFromQueryRequest : KineticaData
         /// <remarks><para> Primary key collisions are considered abortable
         /// errors in this mode.</para></remarks>
         public const string ABORT = "abort";
+
+        /// <summary>The record with higher value for the column resolves the
+        /// primary-key insert conflict.</summary>
+        /// <remarks><para>The default value is ''.</para></remarks>
+        public const string PK_CONFLICT_PREDICATE_HIGHER = "pk_conflict_predicate_higher";
+
+        /// <summary>The record with lower value for the column resolves the
+        /// primary-key insert conflict.</summary>
+        /// <remarks><para>The default value is ''.</para></remarks>
+        public const string PK_CONFLICT_PREDICATE_LOWER = "pk_conflict_predicate_lower";
 
         /// <summary>Specifies the record collision error-suppression policy
         /// for inserting into a table with a <a
@@ -475,13 +490,16 @@ public class InsertRecordsFromQueryRequest : KineticaData
         public const string JDBC_SESSION_INIT_STATEMENT = "jdbc_session_init_statement";
 
         /// <summary>Number of splits for reading data per rank.</summary>
-        /// <remarks><para>Default will be external_file_reader_num_tasks. The
-        /// default value is ''.</para></remarks>
+        /// <remarks><para>Default will be <a
+        /// href="../../../config/#config-main-external-files"
+        /// target="_top">external_file_reader_num_tasks</a>. The default value
+        /// is ''.</para></remarks>
         public const string NUM_SPLITS_PER_RANK = "num_splits_per_rank";
 
         /// <summary>Number of tasks for reading data per rank.</summary>
-        /// <remarks><para>Default will be external_file_reader_num_tasks.
-        /// </para></remarks>
+        /// <remarks><para>Default will be <a
+        /// href="../../../config/#config-main-external-files"
+        /// target="_top">external_file_reader_num_tasks</a>.</para></remarks>
         public const string NUM_TASKS_PER_RANK = "num_tasks_per_rank";
 
         /// <summary>Comma separated list of column names, to set as primary
@@ -999,7 +1017,9 @@ public class InsertRecordsFromQueryRequest : KineticaData
     ///                 <term><see
     ///                 cref="InsertRecordsFromQueryRequest.Options.IGNORE_BAD_RECORDS">IGNORE_BAD_RECORDS</see>:
     ///                 </term>
-    ///                 <description>Alias for skip.</description>
+    ///                 <description>Deprecated. Alias for <see
+    ///                 cref="InsertRecordsFromQueryRequest.Options.SKIP">SKIP</see>.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
@@ -1014,6 +1034,22 @@ public class InsertRecordsFromQueryRequest : KineticaData
     ///         The default value is <see
     ///         cref="InsertRecordsFromQueryRequest.Options.ABORT">ABORT</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromQueryRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromQueryRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -1124,7 +1160,9 @@ public class InsertRecordsFromQueryRequest : KineticaData
     ///         cref="InsertRecordsFromQueryRequest.Options.NUM_SPLITS_PER_RANK">NUM_SPLITS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of splits for reading data per rank.
-    ///         Default will be external_file_reader_num_tasks. The default
+    ///         Default will be <a
+    ///         href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>. The default
     ///         value is ''.</description>
     ///     </item>
     ///     <item>
@@ -1132,7 +1170,8 @@ public class InsertRecordsFromQueryRequest : KineticaData
     ///         cref="InsertRecordsFromQueryRequest.Options.NUM_TASKS_PER_RANK">NUM_TASKS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of tasks for reading data per rank. Default
-    ///         will be external_file_reader_num_tasks.</description>
+    ///         will be <a href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -1684,7 +1723,9 @@ public class InsertRecordsFromQueryRequest : KineticaData
     ///                 <term><see
     ///                 cref="InsertRecordsFromQueryRequest.Options.IGNORE_BAD_RECORDS">IGNORE_BAD_RECORDS</see>:
     ///                 </term>
-    ///                 <description>Alias for skip.</description>
+    ///                 <description>Deprecated. Alias for <see
+    ///                 cref="InsertRecordsFromQueryRequest.Options.SKIP">SKIP</see>.
+    ///                 </description>
     ///             </item>
     ///             <item>
     ///                 <term><see
@@ -1699,6 +1740,22 @@ public class InsertRecordsFromQueryRequest : KineticaData
     ///         The default value is <see
     ///         cref="InsertRecordsFromQueryRequest.Options.ABORT">ABORT</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromQueryRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="InsertRecordsFromQueryRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -1809,7 +1866,9 @@ public class InsertRecordsFromQueryRequest : KineticaData
     ///         cref="InsertRecordsFromQueryRequest.Options.NUM_SPLITS_PER_RANK">NUM_SPLITS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of splits for reading data per rank.
-    ///         Default will be external_file_reader_num_tasks. The default
+    ///         Default will be <a
+    ///         href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>. The default
     ///         value is ''.</description>
     ///     </item>
     ///     <item>
@@ -1817,7 +1876,8 @@ public class InsertRecordsFromQueryRequest : KineticaData
     ///         cref="InsertRecordsFromQueryRequest.Options.NUM_TASKS_PER_RANK">NUM_TASKS_PER_RANK</see>:
     ///         </term>
     ///         <description>Number of tasks for reading data per rank. Default
-    ///         will be external_file_reader_num_tasks.</description>
+    ///         will be <a href="../../../config/#config-main-external-files"
+    ///         target="_top">external_file_reader_num_tasks</a>.</description>
     ///     </item>
     ///     <item>
     ///         <term><see

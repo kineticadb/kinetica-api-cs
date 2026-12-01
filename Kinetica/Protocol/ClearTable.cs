@@ -61,9 +61,11 @@ public class ClearTableRequest : KineticaData
     /// href="../../../concepts/tables/#table-name-resolution"
     /// target="_top">name resolution rules</a>.</summary>
     /// <remarks><para>Must be an existing table. Empty string clears all
-    /// available tables, though this behavior is be prevented by default via
-    /// gpudb.conf parameter 'disable_clear_all'. The default value is ''.
-    /// </para></remarks>
+    /// available tables, though this behavior is prevented by default via
+    /// system configuration parameter <a
+    /// href="../../../config/#config-main-general"
+    /// target="_top">disable_clear_all</a>. The default value is ''.</para>
+    /// </remarks>
     public string table_name { get; set; } = "";
 
     /// <summary>No longer used.</summary>
@@ -115,9 +117,10 @@ public class ClearTableRequest : KineticaData
     /// [schema_name.]table_name format, using standard <a
     /// href="../../../concepts/tables/#table-name-resolution"
     /// target="_top">name resolution rules</a>. Must be an existing table.
-    /// Empty string clears all available tables, though this behavior is be
-    /// prevented by default via gpudb.conf parameter 'disable_clear_all'. The
-    /// default value is ''.</param>
+    /// Empty string clears all available tables, though this behavior is
+    /// prevented by default via system configuration parameter <a
+    /// href="../../../config/#config-main-general"
+    /// target="_top">disable_clear_all</a>. The default value is ''.</param>
     /// <param name="authorization">No longer used. User can pass an empty
     /// string. The default value is ''.</param>
     /// <param name="options">Optional parameters.

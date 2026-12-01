@@ -17,10 +17,10 @@ namespace kinetica;
 /// cref="Kinetica.createTriggerByRange(CreateTriggerByRangeRequest)">Kinetica.createTriggerByRange</see>.)
 /// Once the trigger has been activated, any record added to the listed
 /// tables(s) via <see
-/// cref="Kinetica.insertRecords">Kinetica.insertRecords</see> with the chosen
-/// columns' values falling within the specified region will trip the trigger.
-/// All such records will be queued at the trigger port (by default '9001' but
-/// able to be retrieved via <see
+/// cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">Kinetica.insertRecords</see>
+/// with the chosen columns' values falling within the specified region will
+/// trip the trigger. All such records will be queued at the trigger port (by
+/// default '9001' but able to be retrieved via <see
 /// cref="Kinetica.showSystemStatus(ShowSystemStatusRequest)">Kinetica.showSystemStatus</see>)
 /// for any listening client to collect. Active triggers can be cancelled by
 /// using the <see
