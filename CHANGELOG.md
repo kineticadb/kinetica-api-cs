@@ -3,6 +3,16 @@
 
 ## Version 7.2
 
+### Version 7.2.3.6 - 2026-12-01
+
+#### Changed
+
+- Switched `User-Agent` header to `X-Kinetica-Client` instead.
+
+#### Notes
+-   Check CHANGELOG-FUNCTIONS.md for endpoint-related changes.
+
+
 ### Version 7.2.3.5 - 2026-07-20
 
 #### Added

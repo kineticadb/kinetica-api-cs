@@ -60,9 +60,10 @@ public class ClearTablesRequest : KineticaData
     /// href="../../../concepts/tables/#table-name-resolution"
     /// target="_top">name resolution rules</a>.</summary>
     /// <remarks><para>Must be existing tables. Empty list clears all available
-    /// tables, though this behavior is be prevented by default via gpudb.conf
-    /// parameter 'disable_clear_all'. The default value is an empty List.
-    /// </para></remarks>
+    /// tables, though this behavior is prevented by default via system
+    /// configuration parameter <a href="../../../config/#config-main-general"
+    /// target="_top">disable_clear_all</a>. The default value is an empty
+    /// List.</para></remarks>
     public IList<string> table_names { get; set; } = new List<string>();
 
     /// <summary>Optional parameters.</summary>
@@ -110,9 +111,11 @@ public class ClearTablesRequest : KineticaData
     /// [schema_name.]table_name format, using standard <a
     /// href="../../../concepts/tables/#table-name-resolution"
     /// target="_top">name resolution rules</a>. Must be existing tables. Empty
-    /// list clears all available tables, though this behavior is be prevented
-    /// by default via gpudb.conf parameter 'disable_clear_all'. The default
-    /// value is an empty List.</param>
+    /// list clears all available tables, though this behavior is prevented by
+    /// default via system configuration parameter <a
+    /// href="../../../config/#config-main-general"
+    /// target="_top">disable_clear_all</a>. The default value is an empty
+    /// List.</param>
     /// <param name="options">Optional parameters.
     /// <list type="bullet">
     ///     <item>

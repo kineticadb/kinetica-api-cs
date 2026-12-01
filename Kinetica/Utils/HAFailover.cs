@@ -470,6 +470,8 @@ public class HAFailoverManager
                             Logger.LogWarning(
                                 "Disabling auto-discovery & multi-head operations: cluster reachable with " +
                                 "user-given URL <{UserUrl}> but not with server-known URL <{ServerUrl}>. " +
+                                "The rank URLs are configured on the cluster and may not be routable " +
+                                "from every client network. " +
                                 "Reprocessing the connection without auto-discovery; database commands will " +
                                 "still work via the head node, but multi-head operations (BulkInserter, " +
                                 "RecordRetriever) will be unavailable.",

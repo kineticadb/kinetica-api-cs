@@ -14,10 +14,10 @@ namespace kinetica;
 /// <remarks><para>Sets up a simple range trigger for a column_name for one or
 /// more tables. Once the trigger has been activated, any record added to the
 /// listed tables(s) via <see
-/// cref="Kinetica.insertRecords">Kinetica.insertRecords</see> with the chosen
-/// column_name's value falling within the specified range will trip the
-/// trigger. All such records will be queued at the trigger port (by default
-/// '9001' but able to be retrieved via <see
+/// cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">Kinetica.insertRecords</see>
+/// with the chosen column_name's value falling within the specified range will
+/// trip the trigger. All such records will be queued at the trigger port (by
+/// default '9001' but able to be retrieved via <see
 /// cref="Kinetica.showSystemStatus(ShowSystemStatusRequest)">Kinetica.showSystemStatus</see>)
 /// for any listening client to collect. Active triggers can be cancelled by
 /// using the <see

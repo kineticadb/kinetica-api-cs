@@ -121,6 +121,61 @@ public class RawUpdateRecordsRequest : KineticaData
         /// cref="RawUpdateRecordsRequest.Options" /> options.</summary>
         public const string FALSE = "false";
 
+        /// <summary>Specifies how record errors are handled during the
+        /// update's reinsert (including any alternate insert records supplied
+        /// via <see cref="RawUpdateRecordsRequest.records_to_insert" />).
+        /// </summary>
+        /// <remarks><para> When set, this option is authoritative for the
+        /// reinsert.  Primary-key collision behavior is governed by <see
+        /// cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+        /// and <see
+        /// cref="RawUpdateRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>.
+        /// Supported values:</para>
+        /// <list type="bullet">
+        ///     <item>
+        ///         <term><see
+        ///         cref="RawUpdateRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+        ///         </term>
+        ///         <description>Records with bad column values are kept when
+        ///         possible: the offending column is filled with its default
+        ///         value if one exists, otherwise with null if the column is
+        ///         nullable; if neither is possible the record is skipped and
+        ///         reported.</description>
+        ///     </item>
+        ///     <item>
+        ///         <term><see
+        ///         cref="RawUpdateRecordsRequest.Options.SKIP">SKIP</see>:
+        ///         </term>
+        ///         <description>Records with bad values are skipped and
+        ///         reported; the rest of the batch is applied.</description>
+        ///     </item>
+        ///     <item>
+        ///         <term><see
+        ///         cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>:
+        ///         </term>
+        ///         <description>Stops the update and rejects the remaining
+        ///         batch when any record is incorrect.</description>
+        ///     </item>
+        /// </list>
+        /// <para>The default value is <see
+        /// cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>.</para>
+        /// </remarks>
+        public const string ERROR_HANDLING = "error_handling";
+
+        /// <summary>Records with bad column values are kept when possible: the
+        /// offending column is filled with its default value if one exists,
+        /// otherwise with null if the column is nullable; if neither is
+        /// possible the record is skipped and reported.</summary>
+        public const string PERMISSIVE = "permissive";
+
+        /// <summary>Records with bad values are skipped and reported; the rest
+        /// of the batch is applied.</summary>
+        public const string SKIP = "skip";
+
+        /// <summary>Stops the update and rejects the remaining batch when any
+        /// record is incorrect.</summary>
+        public const string ABORT = "abort";
+
         /// <summary>Specifies the record collision policy for updating a table
         /// with a <a href="../../../concepts/tables/#primary-keys"
         /// target="_top">primary key</a>.</summary>
@@ -181,6 +236,16 @@ public class RawUpdateRecordsRequest : KineticaData
         /// cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>.</para>
         /// </remarks>
         public const string UPDATE_ON_EXISTING_PK = "update_on_existing_pk";
+
+        /// <summary>The record with higher value for the column resolves the
+        /// primary-key insert conflict.</summary>
+        /// <remarks><para>The default value is ''.</para></remarks>
+        public const string PK_CONFLICT_PREDICATE_HIGHER = "pk_conflict_predicate_higher";
+
+        /// <summary>The record with lower value for the column resolves the
+        /// primary-key insert conflict.</summary>
+        /// <remarks><para>The default value is ''.</para></remarks>
+        public const string PK_CONFLICT_PREDICATE_LOWER = "pk_conflict_predicate_lower";
 
         /// <summary>Specifies the record collision error-suppression policy
         /// for updating a table with a <a
@@ -270,31 +335,6 @@ public class RawUpdateRecordsRequest : KineticaData
         /// </remarks>
         public const string ENABLE_INPLACE_UPDATES = "enable_inplace_updates";
 
-        /// <summary>For an out-of-place update (delete and insert), controls
-        /// where the replacement records are reinserted.</summary>
-        /// <remarks><para>If set to <see
-        /// cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>, the workers
-        /// that own the data reinsert them directly, avoiding a round trip
-        /// through the head node; a shard-key change reshards the replacements
-        /// to their new owning workers. If set to <see
-        /// cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>, the
-        /// replacement records are reinserted from the head node. Overrides
-        /// the {feature.enable_worker_oop_update}@ configuration default.
-        /// Supported values:</para>
-        /// <list type="bullet">
-        ///     <item>
-        ///         <term><see
-        ///         cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>
-        ///         </term>
-        ///     </item>
-        ///     <item>
-        ///         <term><see
-        ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>
-        ///         </term>
-        ///     </item>
-        /// </list></remarks>
-        public const string ENABLE_WORKER_OOP_UPDATE = "enable_worker_oop_update";
-
         /// <summary>If set to <see
         /// cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>, any strings
         /// which are too long for their charN string fields will be truncated
@@ -350,7 +390,7 @@ public class RawUpdateRecordsRequest : KineticaData
         /// to <see
         /// cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">Kinetica.insertRecordsRaw</see>
         /// or <see
-        /// cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>).
+        /// cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>).
         /// </summary>
         public const string RECORD_ID = "record_id";
     } // end struct Options
@@ -456,6 +496,51 @@ public class RawUpdateRecordsRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
+    ///         </term>
+    ///         <description>Specifies how record errors are handled during the
+    ///         update's reinsert (including any alternate insert records
+    ///         supplied via <see
+    ///         cref="RawUpdateRecordsRequest.records_to_insert" />).  When
+    ///         set, this option is authoritative for the reinsert.
+    ///         Primary-key collision behavior is governed by <see
+    ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+    ///         and <see
+    ///         cref="RawUpdateRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+    ///                 </term>
+    ///                 <description>Records with bad column values are kept
+    ///                 when possible: the offending column is filled with its
+    ///                 default value if one exists, otherwise with null if the
+    ///                 column is nullable; if neither is possible the record
+    ///                 is skipped and reported.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.SKIP">SKIP</see>:
+    ///                 </term>
+    ///                 <description>Records with bad values are skipped and
+    ///                 reported; the rest of the batch is applied.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>:
+    ///                 </term>
+    ///                 <description>Stops the update and rejects the remaining
+    ///                 batch when any record is incorrect.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>:
     ///         </term>
     ///         <description>Specifies the record collision policy for updating
@@ -518,6 +603,22 @@ public class RawUpdateRecordsRequest : KineticaData
     ///         The default value is <see
     ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -619,34 +720,6 @@ public class RawUpdateRecordsRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="RawUpdateRecordsRequest.Options.ENABLE_WORKER_OOP_UPDATE">ENABLE_WORKER_OOP_UPDATE</see>:
-    ///         </term>
-    ///         <description>For an out-of-place update (delete and insert),
-    ///         controls where the replacement records are reinserted. If set
-    ///         to <see cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>,
-    ///         the workers that own the data reinsert them directly, avoiding
-    ///         a round trip through the head node; a shard-key change reshards
-    ///         the replacements to their new owning workers. If set to <see
-    ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>, the
-    ///         replacement records are reinserted from the head node.
-    ///         Overrides the {feature.enable_worker_oop_update}@ configuration
-    ///         default.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list></description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.TRUNCATE_STRINGS">TRUNCATE_STRINGS</see>:
     ///         </term>
     ///         <description>If set to <see
@@ -710,7 +783,7 @@ public class RawUpdateRecordsRequest : KineticaData
     ///         the call to <see
     ///         cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">Kinetica.insertRecordsRaw</see>
     ///         or <see
-    ///         cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>).
+    ///         cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>).
     ///         </description>
     ///     </item>
     /// </list>
@@ -784,6 +857,50 @@ public class RawUpdateRecordsRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
+    ///         </term>
+    ///         <description>Specifies how record errors are handled during the
+    ///         update's reinsert (including any alternate insert records
+    ///         supplied via <paramref name="records_to_insert" />).  When set,
+    ///         this option is authoritative for the reinsert.  Primary-key
+    ///         collision behavior is governed by <see
+    ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+    ///         and <see
+    ///         cref="RawUpdateRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+    ///                 </term>
+    ///                 <description>Records with bad column values are kept
+    ///                 when possible: the offending column is filled with its
+    ///                 default value if one exists, otherwise with null if the
+    ///                 column is nullable; if neither is possible the record
+    ///                 is skipped and reported.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.SKIP">SKIP</see>:
+    ///                 </term>
+    ///                 <description>Records with bad values are skipped and
+    ///                 reported; the rest of the batch is applied.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>:
+    ///                 </term>
+    ///                 <description>Stops the update and rejects the remaining
+    ///                 batch when any record is incorrect.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>:
     ///         </term>
     ///         <description>Specifies the record collision policy for updating
@@ -844,6 +961,22 @@ public class RawUpdateRecordsRequest : KineticaData
     ///         The default value is <see
     ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -945,34 +1078,6 @@ public class RawUpdateRecordsRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="RawUpdateRecordsRequest.Options.ENABLE_WORKER_OOP_UPDATE">ENABLE_WORKER_OOP_UPDATE</see>:
-    ///         </term>
-    ///         <description>For an out-of-place update (delete and insert),
-    ///         controls where the replacement records are reinserted. If set
-    ///         to <see cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>,
-    ///         the workers that own the data reinsert them directly, avoiding
-    ///         a round trip through the head node; a shard-key change reshards
-    ///         the replacements to their new owning workers. If set to <see
-    ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>, the
-    ///         replacement records are reinserted from the head node.
-    ///         Overrides the {feature.enable_worker_oop_update}@ configuration
-    ///         default.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list></description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.TRUNCATE_STRINGS">TRUNCATE_STRINGS</see>:
     ///         </term>
     ///         <description>If set to <see
@@ -1035,7 +1140,7 @@ public class RawUpdateRecordsRequest : KineticaData
     ///         the call to <see
     ///         cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">Kinetica.insertRecordsRaw</see>
     ///         or <see
-    ///         cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>).
+    ///         cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>).
     ///         </description>
     ///     </item>
     /// </list>
@@ -1141,6 +1246,50 @@ public class RawUpdateRecordsRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
+    ///         </term>
+    ///         <description>Specifies how record errors are handled during the
+    ///         update's reinsert (including any alternate insert records
+    ///         supplied via <paramref name="records_to_insert" />).  When set,
+    ///         this option is authoritative for the reinsert.  Primary-key
+    ///         collision behavior is governed by <see
+    ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+    ///         and <see
+    ///         cref="RawUpdateRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+    ///                 </term>
+    ///                 <description>Records with bad column values are kept
+    ///                 when possible: the offending column is filled with its
+    ///                 default value if one exists, otherwise with null if the
+    ///                 column is nullable; if neither is possible the record
+    ///                 is skipped and reported.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.SKIP">SKIP</see>:
+    ///                 </term>
+    ///                 <description>Records with bad values are skipped and
+    ///                 reported; the rest of the batch is applied.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>:
+    ///                 </term>
+    ///                 <description>Stops the update and rejects the remaining
+    ///                 batch when any record is incorrect.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>:
     ///         </term>
     ///         <description>Specifies the record collision policy for updating
@@ -1201,6 +1350,22 @@ public class RawUpdateRecordsRequest : KineticaData
     ///         The default value is <see
     ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -1302,34 +1467,6 @@ public class RawUpdateRecordsRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="RawUpdateRecordsRequest.Options.ENABLE_WORKER_OOP_UPDATE">ENABLE_WORKER_OOP_UPDATE</see>:
-    ///         </term>
-    ///         <description>For an out-of-place update (delete and insert),
-    ///         controls where the replacement records are reinserted. If set
-    ///         to <see cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>,
-    ///         the workers that own the data reinsert them directly, avoiding
-    ///         a round trip through the head node; a shard-key change reshards
-    ///         the replacements to their new owning workers. If set to <see
-    ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>, the
-    ///         replacement records are reinserted from the head node.
-    ///         Overrides the {feature.enable_worker_oop_update}@ configuration
-    ///         default.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list></description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.TRUNCATE_STRINGS">TRUNCATE_STRINGS</see>:
     ///         </term>
     ///         <description>If set to <see
@@ -1392,7 +1529,7 @@ public class RawUpdateRecordsRequest : KineticaData
     ///         the call to <see
     ///         cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">Kinetica.insertRecordsRaw</see>
     ///         or <see
-    ///         cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>).
+    ///         cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>).
     ///         </description>
     ///     </item>
     /// </list>
@@ -1416,7 +1553,8 @@ public class RawUpdateRecordsRequest : KineticaData
 } // end class RawUpdateRecordsRequest
 
 /// <summary>A set of parameters for <see
-/// cref="Kinetica.updateRecords">Kinetica.updateRecords</see>.</summary>
+/// cref="Kinetica.updateRecordsRaw(RawUpdateRecordsRequest)">Kinetica.updateRecords</see>.
+/// </summary>
 /// <remarks><para>Runs multiple predicate-based updates in a single call.
 /// With the list of given expressions, any matching record's column values
 /// will be updated as provided in <see
@@ -1495,6 +1633,61 @@ public class UpdateRecordsRequest<T> : KineticaData
         /// cref="RawUpdateRecordsRequest.Options" /> options.</summary>
         public const string FALSE = "false";
 
+        /// <summary>Specifies how record errors are handled during the
+        /// update's reinsert (including any alternate insert records supplied
+        /// via <see cref="RawUpdateRecordsRequest.records_to_insert" />).
+        /// </summary>
+        /// <remarks><para> When set, this option is authoritative for the
+        /// reinsert.  Primary-key collision behavior is governed by <see
+        /// cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+        /// and <see
+        /// cref="RawUpdateRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>.
+        /// Supported values:</para>
+        /// <list type="bullet">
+        ///     <item>
+        ///         <term><see
+        ///         cref="RawUpdateRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+        ///         </term>
+        ///         <description>Records with bad column values are kept when
+        ///         possible: the offending column is filled with its default
+        ///         value if one exists, otherwise with null if the column is
+        ///         nullable; if neither is possible the record is skipped and
+        ///         reported.</description>
+        ///     </item>
+        ///     <item>
+        ///         <term><see
+        ///         cref="RawUpdateRecordsRequest.Options.SKIP">SKIP</see>:
+        ///         </term>
+        ///         <description>Records with bad values are skipped and
+        ///         reported; the rest of the batch is applied.</description>
+        ///     </item>
+        ///     <item>
+        ///         <term><see
+        ///         cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>:
+        ///         </term>
+        ///         <description>Stops the update and rejects the remaining
+        ///         batch when any record is incorrect.</description>
+        ///     </item>
+        /// </list>
+        /// <para>The default value is <see
+        /// cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>.</para>
+        /// </remarks>
+        public const string ERROR_HANDLING = "error_handling";
+
+        /// <summary>Records with bad column values are kept when possible: the
+        /// offending column is filled with its default value if one exists,
+        /// otherwise with null if the column is nullable; if neither is
+        /// possible the record is skipped and reported.</summary>
+        public const string PERMISSIVE = "permissive";
+
+        /// <summary>Records with bad values are skipped and reported; the rest
+        /// of the batch is applied.</summary>
+        public const string SKIP = "skip";
+
+        /// <summary>Stops the update and rejects the remaining batch when any
+        /// record is incorrect.</summary>
+        public const string ABORT = "abort";
+
         /// <summary>Specifies the record collision policy for updating a table
         /// with a <a href="../../../concepts/tables/#primary-keys"
         /// target="_top">primary key</a>.</summary>
@@ -1553,6 +1746,16 @@ public class UpdateRecordsRequest<T> : KineticaData
         /// cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>.</para>
         /// </remarks>
         public const string UPDATE_ON_EXISTING_PK = "update_on_existing_pk";
+
+        /// <summary>The record with higher value for the column resolves the
+        /// primary-key insert conflict.</summary>
+        /// <remarks><para>The default value is ''.</para></remarks>
+        public const string PK_CONFLICT_PREDICATE_HIGHER = "pk_conflict_predicate_higher";
+
+        /// <summary>The record with lower value for the column resolves the
+        /// primary-key insert conflict.</summary>
+        /// <remarks><para>The default value is ''.</para></remarks>
+        public const string PK_CONFLICT_PREDICATE_LOWER = "pk_conflict_predicate_lower";
 
         /// <summary>Specifies the record collision error-suppression policy
         /// for updating a table with a <a
@@ -1642,31 +1845,6 @@ public class UpdateRecordsRequest<T> : KineticaData
         /// </remarks>
         public const string ENABLE_INPLACE_UPDATES = "enable_inplace_updates";
 
-        /// <summary>For an out-of-place update (delete and insert), controls
-        /// where the replacement records are reinserted.</summary>
-        /// <remarks><para>If set to <see
-        /// cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>, the workers
-        /// that own the data reinsert them directly, avoiding a round trip
-        /// through the head node; a shard-key change reshards the replacements
-        /// to their new owning workers. If set to <see
-        /// cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>, the
-        /// replacement records are reinserted from the head node. Overrides
-        /// the {feature.enable_worker_oop_update}@ configuration default.
-        /// Supported values:</para>
-        /// <list type="bullet">
-        ///     <item>
-        ///         <term><see
-        ///         cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>
-        ///         </term>
-        ///     </item>
-        ///     <item>
-        ///         <term><see
-        ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>
-        ///         </term>
-        ///     </item>
-        /// </list></remarks>
-        public const string ENABLE_WORKER_OOP_UPDATE = "enable_worker_oop_update";
-
         /// <summary>If set to <see
         /// cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>, any strings
         /// which are too long for their charN string fields will be truncated
@@ -1719,9 +1897,10 @@ public class UpdateRecordsRequest<T> : KineticaData
         public const string USE_EXPRESSIONS_IN_NEW_VALUES_MAPS = "use_expressions_in_new_values_maps";
 
         /// <summary>ID of a single record to be updated (returned in the call
-        /// to <see cref="Kinetica.insertRecords">Kinetica.insertRecords</see>
+        /// to <see
+        /// cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">Kinetica.insertRecords</see>
         /// or <see
-        /// cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>).
+        /// cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>).
         /// </summary>
         public const string RECORD_ID = "record_id";
     } // end struct Options
@@ -1799,6 +1978,51 @@ public class UpdateRecordsRequest<T> : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
+    ///         </term>
+    ///         <description>Specifies how record errors are handled during the
+    ///         update's reinsert (including any alternate insert records
+    ///         supplied via <see
+    ///         cref="RawUpdateRecordsRequest.records_to_insert" />).  When
+    ///         set, this option is authoritative for the reinsert.
+    ///         Primary-key collision behavior is governed by <see
+    ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+    ///         and <see
+    ///         cref="RawUpdateRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+    ///                 </term>
+    ///                 <description>Records with bad column values are kept
+    ///                 when possible: the offending column is filled with its
+    ///                 default value if one exists, otherwise with null if the
+    ///                 column is nullable; if neither is possible the record
+    ///                 is skipped and reported.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.SKIP">SKIP</see>:
+    ///                 </term>
+    ///                 <description>Records with bad values are skipped and
+    ///                 reported; the rest of the batch is applied.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>:
+    ///                 </term>
+    ///                 <description>Stops the update and rejects the remaining
+    ///                 batch when any record is incorrect.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>:
     ///         </term>
     ///         <description>Specifies the record collision policy for updating
@@ -1858,6 +2082,22 @@ public class UpdateRecordsRequest<T> : KineticaData
     ///         The default value is <see
     ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -1959,34 +2199,6 @@ public class UpdateRecordsRequest<T> : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="RawUpdateRecordsRequest.Options.ENABLE_WORKER_OOP_UPDATE">ENABLE_WORKER_OOP_UPDATE</see>:
-    ///         </term>
-    ///         <description>For an out-of-place update (delete and insert),
-    ///         controls where the replacement records are reinserted. If set
-    ///         to <see cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>,
-    ///         the workers that own the data reinsert them directly, avoiding
-    ///         a round trip through the head node; a shard-key change reshards
-    ///         the replacements to their new owning workers. If set to <see
-    ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>, the
-    ///         replacement records are reinserted from the head node.
-    ///         Overrides the {feature.enable_worker_oop_update}@ configuration
-    ///         default.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list></description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.TRUNCATE_STRINGS">TRUNCATE_STRINGS</see>:
     ///         </term>
     ///         <description>If set to <see
@@ -2048,9 +2260,9 @@ public class UpdateRecordsRequest<T> : KineticaData
     ///         </term>
     ///         <description>ID of a single record to be updated (returned in
     ///         the call to <see
-    ///         cref="Kinetica.insertRecords">Kinetica.insertRecords</see> or
-    ///         <see
-    ///         cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>).
+    ///         cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">Kinetica.insertRecords</see>
+    ///         or <see
+    ///         cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>).
     ///         </description>
     ///     </item>
     /// </list>
@@ -2124,6 +2336,50 @@ public class UpdateRecordsRequest<T> : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
+    ///         </term>
+    ///         <description>Specifies how record errors are handled during the
+    ///         update's reinsert (including any alternate insert records
+    ///         supplied via <paramref name="data" />).  When set, this option
+    ///         is authoritative for the reinsert.  Primary-key collision
+    ///         behavior is governed by <see
+    ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+    ///         and <see
+    ///         cref="RawUpdateRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+    ///                 </term>
+    ///                 <description>Records with bad column values are kept
+    ///                 when possible: the offending column is filled with its
+    ///                 default value if one exists, otherwise with null if the
+    ///                 column is nullable; if neither is possible the record
+    ///                 is skipped and reported.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.SKIP">SKIP</see>:
+    ///                 </term>
+    ///                 <description>Records with bad values are skipped and
+    ///                 reported; the rest of the batch is applied.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>:
+    ///                 </term>
+    ///                 <description>Stops the update and rejects the remaining
+    ///                 batch when any record is incorrect.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="RawUpdateRecordsRequest.Options.ABORT">ABORT</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>:
     ///         </term>
     ///         <description>Specifies the record collision policy for updating
@@ -2181,6 +2437,22 @@ public class UpdateRecordsRequest<T> : KineticaData
     ///         The default value is <see
     ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>.
     ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_HIGHER">PK_CONFLICT_PREDICATE_HIGHER</see>:
+    ///         </term>
+    ///         <description>The record with higher value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RawUpdateRecordsRequest.Options.PK_CONFLICT_PREDICATE_LOWER">PK_CONFLICT_PREDICATE_LOWER</see>:
+    ///         </term>
+    ///         <description>The record with lower value for the column
+    ///         resolves the primary-key insert conflict. The default value is
+    ///         ''.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -2282,34 +2554,6 @@ public class UpdateRecordsRequest<T> : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="RawUpdateRecordsRequest.Options.ENABLE_WORKER_OOP_UPDATE">ENABLE_WORKER_OOP_UPDATE</see>:
-    ///         </term>
-    ///         <description>For an out-of-place update (delete and insert),
-    ///         controls where the replacement records are reinserted. If set
-    ///         to <see cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>,
-    ///         the workers that own the data reinsert them directly, avoiding
-    ///         a round trip through the head node; a shard-key change reshards
-    ///         the replacements to their new owning workers. If set to <see
-    ///         cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>, the
-    ///         replacement records are reinserted from the head node.
-    ///         Overrides the {feature.enable_worker_oop_update}@ configuration
-    ///         default.
-    ///         Supported values:
-    ///         <list type="bullet">
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.TRUE">TRUE</see>
-    ///                 </term>
-    ///             </item>
-    ///             <item>
-    ///                 <term><see
-    ///                 cref="RawUpdateRecordsRequest.Options.FALSE">FALSE</see>
-    ///                 </term>
-    ///             </item>
-    ///         </list></description>
-    ///     </item>
-    ///     <item>
-    ///         <term><see
     ///         cref="RawUpdateRecordsRequest.Options.TRUNCATE_STRINGS">TRUNCATE_STRINGS</see>:
     ///         </term>
     ///         <description>If set to <see
@@ -2370,9 +2614,9 @@ public class UpdateRecordsRequest<T> : KineticaData
     ///         </term>
     ///         <description>ID of a single record to be updated (returned in
     ///         the call to <see
-    ///         cref="Kinetica.insertRecords">Kinetica.insertRecords</see> or
-    ///         <see
-    ///         cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>).
+    ///         cref="Kinetica.insertRecordsRaw(RawInsertRecordsRequest)">Kinetica.insertRecords</see>
+    ///         or <see
+    ///         cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>).
     ///         </description>
     ///     </item>
     /// </list>
@@ -2392,7 +2636,8 @@ public class UpdateRecordsRequest<T> : KineticaData
 } // end class UpdateRecordsRequest
 
 /// <summary>A set of results returned by <see
-/// cref="Kinetica.updateRecords">Kinetica.updateRecords</see>.</summary>
+/// cref="Kinetica.updateRecordsRaw(RawUpdateRecordsRequest)">Kinetica.updateRecords</see>.
+/// </summary>
 public class UpdateRecordsResponse : KineticaData
 {
     /// <summary>Total number of records updated.</summary>

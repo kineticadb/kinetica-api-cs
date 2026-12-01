@@ -142,6 +142,37 @@ public class RestoreBackupRequest : KineticaData
         /// cref="RestoreBackupRequest.Options" /> options.</summary>
         public const string FALSE = "false";
 
+        /// <summary>Whether to drop live foreign-key-referencing tables that
+        /// are not themselves part of the backup, when the table they
+        /// reference is being replaced.</summary>
+        /// <remarks><para>Only applies when <see
+        /// cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+        /// is <see cref="RestoreBackupRequest.Options.REPLACE">REPLACE</see>.
+        /// Supported values:</para>
+        /// <list type="bullet">
+        ///     <item>
+        ///         <term><see
+        ///         cref="RestoreBackupRequest.Options.TRUE">TRUE</see>:</term>
+        ///         <description>Drop any live table whose foreign key
+        ///         references a table being replaced, even when that table is
+        ///         not in the backup and therefore will not be restored.
+        ///         </description>
+        ///     </item>
+        ///     <item>
+        ///         <term><see
+        ///         cref="RestoreBackupRequest.Options.FALSE">FALSE</see>:
+        ///         </term>
+        ///         <description>Fail the restore of a table that is referenced
+        ///         by a live foreign-key table which is not part of the
+        ///         backup, rather than destroying data the backup cannot
+        ///         restore.</description>
+        ///     </item>
+        /// </list>
+        /// <para>The default value is <see
+        /// cref="RestoreBackupRequest.Options.FALSE">FALSE</see>.</para>
+        /// </remarks>
+        public const string CASCADE_FOREIGN_KEYS = "cascade_foreign_keys";
+
         /// <summary>Behavior to apply when the schema containing any database
         /// object to restore does not already exist.</summary>
         /// <remarks><para>Supported values:</para>
@@ -188,7 +219,16 @@ public class RestoreBackupRequest : KineticaData
 
         /// <summary>Whether or not to perform a dry run of the restoration
         /// operation.</summary>
-        /// <remarks><para>Supported values:</para>
+        /// <remarks><para>With a <see
+        /// cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+        /// of <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see> or
+        /// <see cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+        /// a dry run lists the objects the clean would drop in the <see
+        /// cref="RestoreBackupResponse.Info.CLEAN_DROPPED_OBJECTS">CLEAN_DROPPED_OBJECTS</see>
+        /// entry of the response <see
+        /// cref="RestoreBackupResponse.info">info</see> map and drops nothing,
+        /// and fails as the restore would if the clean is refused.
+        /// Supported values:</para>
         /// <list type="bullet">
         ///     <item>
         ///         <term><see
@@ -279,7 +319,15 @@ public class RestoreBackupRequest : KineticaData
 
         /// <summary>Whether or not all permissions of restored principals
         /// should be restored or scoped to the restored objects.</summary>
-        /// <remarks><para>Supported values:</para>
+        /// <remarks><para>When <see
+        /// cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+        /// is <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see> or
+        /// <see cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+        /// the default is <see
+        /// cref="RestoreBackupRequest.Options.TRUE">TRUE</see>: the clean
+        /// drops each principal in scope along with all of its permissions,
+        /// including those on objects it does not drop.
+        /// Supported values:</para>
         /// <list type="bullet">
         ///     <item>
         ///         <term><see
@@ -315,6 +363,11 @@ public class RestoreBackupRequest : KineticaData
         ///         </term>
         ///         <description>If an object to be restored already exists
         ///         with the same name, replace it with the backup version.
+        ///         Only objects in the backup are dropped; existing objects
+        ///         that are not in the backup are kept, so the result is a
+        ///         merge of the backup into the database. To drop those as
+        ///         well, use <see
+        ///         cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>.
         ///         </description>
         ///     </item>
         ///     <item>
@@ -328,6 +381,64 @@ public class RestoreBackupRequest : KineticaData
         ///         This policy does not apply to non-schema objects.
         ///         </description>
         ///     </item>
+        ///     <item>
+        ///         <term><see
+        ///         cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>:
+        ///         </term>
+        ///         <description>Before restoring, drop every existing object
+        ///         of each object type being restored, whether or not that
+        ///         object is in the backup, including objects that are not
+        ///         persisted; object types not being restored are left
+        ///         untouched, and schemas are not dropped. Unlike <see
+        ///         cref="RestoreBackupRequest.Options.REPLACE">REPLACE</see>,
+        ///         the clean is scoped by object type, not by name: restoring
+        ///         a single table drops every table in the database first, and
+        ///         the response warns when the objects to restore name
+        ///         specific objects of a type rather than all of them. Use
+        ///         <see
+        ///         cref="RestoreBackupRequest.Options.DRY_RUN">DRY_RUN</see>
+        ///         to list the objects that would be dropped. The restore is
+        ///         refused, before anything is dropped, if an object that
+        ///         would be dropped is still used by an object of a type that
+        ///         is not being restored, or cannot be dropped, such as a
+        ///         table locked by a backup in progress. As graphs, contexts,
+        ///         table monitors and stored procedures all depend on tables,
+        ///         restoring tables requires restoring each of those types of
+        ///         which any objects exist. A data sink generated for a
+        ///         monitor is dropped along with the monitor, and a home
+        ///         directory only along with its user. Objects created by
+        ///         other sessions while the restore runs are not dropped. If
+        ///         the restore fails after the clean, the dropped objects are
+        ///         not put back. System objects, the data source being
+        ///         restored from and its credential, the calling user and
+        ///         admin, with their default schemas, home directories and
+        ///         resource groups, and the calling user's roles are never
+        ///         dropped, nor are the schemas holding any of these. Requires
+        ///         system administrator permission.</description>
+        ///     </item>
+        ///     <item>
+        ///         <term><see
+        ///         cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>:
+        ///         </term>
+        ///         <description>Before restoring, drop every existing object
+        ///         in the database, regardless of which objects are being
+        ///         restored, including users, roles, non-system schemas and
+        ///         objects that are not persisted. The restore is refused,
+        ///         before anything is dropped, if an object cannot be dropped,
+        ///         such as a table locked by a backup in progress, or is still
+        ///         used by an object the clean keeps, such as a resource group
+        ///         a system user is in; it also requires <see
+        ///         cref="RestoreBackupRequest.Options.CREATE_SCHEMA_IF_NOT_EXIST">CREATE_SCHEMA_IF_NOT_EXIST</see>
+        ///         to be <see
+        ///         cref="RestoreBackupRequest.Options.TRUE">TRUE</see>. If the
+        ///         restore fails after the clean, the dropped objects are not
+        ///         put back. System objects, the data source being restored
+        ///         from and its credential, the calling user and admin, with
+        ///         their default schemas, home directories and resource
+        ///         groups, and the calling user's roles are never dropped, nor
+        ///         are the schemas holding any of these. Requires system
+        ///         administrator permission.</description>
+        ///     </item>
         /// </list>
         /// <para>The default value is <see
         /// cref="RestoreBackupRequest.Options.NONE">NONE</see>.</para>
@@ -340,6 +451,11 @@ public class RestoreBackupRequest : KineticaData
 
         /// <summary>If an object to be restored already exists with the same
         /// name, replace it with the backup version.</summary>
+        /// <remarks><para>Only objects in the backup are dropped; existing
+        /// objects that are not in the backup are kept, so the result is a
+        /// merge of the backup into the database. To drop those as well, use
+        /// <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>.</para>
+        /// </remarks>
         public const string REPLACE = "replace";
 
         /// <summary>If an object to be restored already exists with the same
@@ -350,14 +466,62 @@ public class RestoreBackupRequest : KineticaData
         /// </para></remarks>
         public const string RENAME = "rename";
 
+        /// <summary>Before restoring, drop every existing object of each
+        /// object type being restored, whether or not that object is in the
+        /// backup, including objects that are not persisted; object types not
+        /// being restored are left untouched, and schemas are not dropped.
+        /// </summary>
+        /// <remarks><para>Unlike <see
+        /// cref="RestoreBackupRequest.Options.REPLACE">REPLACE</see>, the
+        /// clean is scoped by object type, not by name: restoring a single
+        /// table drops every table in the database first, and the response
+        /// warns when the objects to restore name specific objects of a type
+        /// rather than all of them. Use <see
+        /// cref="RestoreBackupRequest.Options.DRY_RUN">DRY_RUN</see> to list
+        /// the objects that would be dropped. The restore is refused, before
+        /// anything is dropped, if an object that would be dropped is still
+        /// used by an object of a type that is not being restored, or cannot
+        /// be dropped, such as a table locked by a backup in progress. As
+        /// graphs, contexts, table monitors and stored procedures all depend
+        /// on tables, restoring tables requires restoring each of those types
+        /// of which any objects exist. A data sink generated for a monitor is
+        /// dropped along with the monitor, and a home directory only along
+        /// with its user. Objects created by other sessions while the restore
+        /// runs are not dropped. If the restore fails after the clean, the
+        /// dropped objects are not put back. System objects, the data source
+        /// being restored from and its credential, the calling user and admin,
+        /// with their default schemas, home directories and resource groups,
+        /// and the calling user's roles are never dropped, nor are the schemas
+        /// holding any of these. Requires system administrator permission.
+        /// </para></remarks>
+        public const string CLEAN = "clean";
+
+        /// <summary>Before restoring, drop every existing object in the
+        /// database, regardless of which objects are being restored, including
+        /// users, roles, non-system schemas and objects that are not
+        /// persisted.</summary>
+        /// <remarks><para>The restore is refused, before anything is dropped,
+        /// if an object cannot be dropped, such as a table locked by a backup
+        /// in progress, or is still used by an object the clean keeps, such as
+        /// a resource group a system user is in; it also requires <see
+        /// cref="RestoreBackupRequest.Options.CREATE_SCHEMA_IF_NOT_EXIST">CREATE_SCHEMA_IF_NOT_EXIST</see>
+        /// to be <see cref="RestoreBackupRequest.Options.TRUE">TRUE</see>. If
+        /// the restore fails after the clean, the dropped objects are not put
+        /// back. System objects, the data source being restored from and its
+        /// credential, the calling user and admin, with their default schemas,
+        /// home directories and resource groups, and the calling user's roles
+        /// are never dropped, nor are the schemas holding any of these.
+        /// Requires system administrator permission.</para></remarks>
+        public const string CLEAN_ALL = "clean_all";
+
         /// <summary>Restore schema-based objects to alternate schema.
         /// </summary>
         /// <remarks><para>Value is a comma delimitted list of key:value pairs
         /// mapping the original (source) schema name as it exists in the
-        /// backup to a target (destination) schema namespace:
-        /// '&lt;src&gt;:&lt;dst&gt;,&lt;src&gt;:&lt;dst&gt;,...'. Note that
-        /// schema names are case sensitive and must adhere to the database
-        /// schema <a href="../../../concepts/schemas/" target="_top">naming
+        /// backup to a target (destination) schema namespace: "src: dst [,
+        /// src: dst [, ...]]". Note that schema names are case sensitive and
+        /// must adhere to the database schema <a
+        /// href="../../../concepts/schemas/" target="_top">naming
         /// criteria</a>. The default value is ''.</para></remarks>
         public const string TARGET_SCHEMA_MAP = "target_schema_map";
     } // end struct Options
@@ -542,6 +706,41 @@ public class RestoreBackupRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="RestoreBackupRequest.Options.CASCADE_FOREIGN_KEYS">CASCADE_FOREIGN_KEYS</see>:
+    ///         </term>
+    ///         <description>Whether to drop live foreign-key-referencing
+    ///         tables that are not themselves part of the backup, when the
+    ///         table they reference is being replaced. Only applies when <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         is <see
+    ///         cref="RestoreBackupRequest.Options.REPLACE">REPLACE</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.TRUE">TRUE</see>:
+    ///                 </term>
+    ///                 <description>Drop any live table whose foreign key
+    ///                 references a table being replaced, even when that table
+    ///                 is not in the backup and therefore will not be
+    ///                 restored.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.FALSE">FALSE</see>:
+    ///                 </term>
+    ///                 <description>Fail the restore of a table that is
+    ///                 referenced by a live foreign-key table which is not
+    ///                 part of the backup, rather than destroying data the
+    ///                 backup cannot restore.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="RestoreBackupRequest.Options.FALSE">FALSE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="RestoreBackupRequest.Options.CREATE_SCHEMA_IF_NOT_EXIST">CREATE_SCHEMA_IF_NOT_EXIST</see>:
     ///         </term>
     ///         <description>Behavior to apply when the schema containing any
@@ -599,7 +798,17 @@ public class RestoreBackupRequest : KineticaData
     ///         cref="RestoreBackupRequest.Options.DRY_RUN">DRY_RUN</see>:
     ///         </term>
     ///         <description>Whether or not to perform a dry run of the
-    ///         restoration operation.
+    ///         restoration operation. With a <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         of <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>
+    ///         or <see
+    ///         cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+    ///         a dry run lists the objects the clean would drop in the <see
+    ///         cref="RestoreBackupResponse.Info.CLEAN_DROPPED_OBJECTS">CLEAN_DROPPED_OBJECTS</see>
+    ///         entry of the response <see
+    ///         cref="RestoreBackupResponse.info">info</see> map and drops
+    ///         nothing, and fails as the restore would if the clean is
+    ///         refused.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -695,7 +904,15 @@ public class RestoreBackupRequest : KineticaData
     ///         </term>
     ///         <description>Whether or not all permissions of restored
     ///         principals should be restored or scoped to the restored
-    ///         objects.
+    ///         objects. When <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         is <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>
+    ///         or <see
+    ///         cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+    ///         the default is <see
+    ///         cref="RestoreBackupRequest.Options.TRUE">TRUE</see>: the clean
+    ///         drops each principal in scope along with all of its
+    ///         permissions, including those on objects it does not drop.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -738,6 +955,11 @@ public class RestoreBackupRequest : KineticaData
     ///                 </term>
     ///                 <description>If an object to be restored already exists
     ///                 with the same name, replace it with the backup version.
+    ///                 Only objects in the backup are dropped; existing
+    ///                 objects that are not in the backup are kept, so the
+    ///                 result is a merge of the backup into the database. To
+    ///                 drop those as well, use <see
+    ///                 cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>.
     ///                 </description>
     ///             </item>
     ///             <item>
@@ -751,6 +973,67 @@ public class RestoreBackupRequest : KineticaData
     ///                 This policy does not apply to non-schema objects.
     ///                 </description>
     ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>:
+    ///                 </term>
+    ///                 <description>Before restoring, drop every existing
+    ///                 object of each object type being restored, whether or
+    ///                 not that object is in the backup, including objects
+    ///                 that are not persisted; object types not being restored
+    ///                 are left untouched, and schemas are not dropped. Unlike
+    ///                 <see
+    ///                 cref="RestoreBackupRequest.Options.REPLACE">REPLACE</see>,
+    ///                 the clean is scoped by object type, not by name:
+    ///                 restoring a single table drops every table in the
+    ///                 database first, and the response warns when the objects
+    ///                 to restore name specific objects of a type rather than
+    ///                 all of them. Use <see
+    ///                 cref="RestoreBackupRequest.Options.DRY_RUN">DRY_RUN</see>
+    ///                 to list the objects that would be dropped. The restore
+    ///                 is refused, before anything is dropped, if an object
+    ///                 that would be dropped is still used by an object of a
+    ///                 type that is not being restored, or cannot be dropped,
+    ///                 such as a table locked by a backup in progress. As
+    ///                 graphs, contexts, table monitors and stored procedures
+    ///                 all depend on tables, restoring tables requires
+    ///                 restoring each of those types of which any objects
+    ///                 exist. A data sink generated for a monitor is dropped
+    ///                 along with the monitor, and a home directory only along
+    ///                 with its user. Objects created by other sessions while
+    ///                 the restore runs are not dropped. If the restore fails
+    ///                 after the clean, the dropped objects are not put back.
+    ///                 System objects, the data source being restored from and
+    ///                 its credential, the calling user and admin, with their
+    ///                 default schemas, home directories and resource groups,
+    ///                 and the calling user's roles are never dropped, nor are
+    ///                 the schemas holding any of these. Requires system
+    ///                 administrator permission.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>:
+    ///                 </term>
+    ///                 <description>Before restoring, drop every existing
+    ///                 object in the database, regardless of which objects are
+    ///                 being restored, including users, roles, non-system
+    ///                 schemas and objects that are not persisted. The restore
+    ///                 is refused, before anything is dropped, if an object
+    ///                 cannot be dropped, such as a table locked by a backup
+    ///                 in progress, or is still used by an object the clean
+    ///                 keeps, such as a resource group a system user is in; it
+    ///                 also requires <see
+    ///                 cref="RestoreBackupRequest.Options.CREATE_SCHEMA_IF_NOT_EXIST">CREATE_SCHEMA_IF_NOT_EXIST</see>
+    ///                 to be <see
+    ///                 cref="RestoreBackupRequest.Options.TRUE">TRUE</see>. If
+    ///                 the restore fails after the clean, the dropped objects
+    ///                 are not put back. System objects, the data source being
+    ///                 restored from and its credential, the calling user and
+    ///                 admin, with their default schemas, home directories and
+    ///                 resource groups, and the calling user's roles are never
+    ///                 dropped, nor are the schemas holding any of these.
+    ///                 Requires system administrator permission.</description>
+    ///             </item>
     ///         </list>
     ///         The default value is <see
     ///         cref="RestoreBackupRequest.Options.NONE">NONE</see>.
@@ -763,12 +1046,11 @@ public class RestoreBackupRequest : KineticaData
     ///         <description>Restore schema-based objects to alternate schema.
     ///         Value is a comma delimitted list of key:value pairs mapping the
     ///         original (source) schema name as it exists in the backup to a
-    ///         target (destination) schema namespace:
-    ///         '&lt;src&gt;:&lt;dst&gt;,&lt;src&gt;:&lt;dst&gt;,...'. Note
-    ///         that schema names are case sensitive and must adhere to the
-    ///         database schema <a href="../../../concepts/schemas/"
-    ///         target="_top">naming criteria</a>. The default value is ''.
-    ///         </description>
+    ///         target (destination) schema namespace: "src: dst [, src: dst [,
+    ///         ...]]". Note that schema names are case sensitive and must
+    ///         adhere to the database schema <a
+    ///         href="../../../concepts/schemas/" target="_top">naming
+    ///         criteria</a>. The default value is ''.</description>
     ///     </item>
     /// </list>
     /// <para>The default value is an empty Dictionary.</para></remarks>
@@ -954,6 +1236,41 @@ public class RestoreBackupRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="RestoreBackupRequest.Options.CASCADE_FOREIGN_KEYS">CASCADE_FOREIGN_KEYS</see>:
+    ///         </term>
+    ///         <description>Whether to drop live foreign-key-referencing
+    ///         tables that are not themselves part of the backup, when the
+    ///         table they reference is being replaced. Only applies when <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         is <see
+    ///         cref="RestoreBackupRequest.Options.REPLACE">REPLACE</see>.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.TRUE">TRUE</see>:
+    ///                 </term>
+    ///                 <description>Drop any live table whose foreign key
+    ///                 references a table being replaced, even when that table
+    ///                 is not in the backup and therefore will not be
+    ///                 restored.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.FALSE">FALSE</see>:
+    ///                 </term>
+    ///                 <description>Fail the restore of a table that is
+    ///                 referenced by a live foreign-key table which is not
+    ///                 part of the backup, rather than destroying data the
+    ///                 backup cannot restore.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="RestoreBackupRequest.Options.FALSE">FALSE</see>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="RestoreBackupRequest.Options.CREATE_SCHEMA_IF_NOT_EXIST">CREATE_SCHEMA_IF_NOT_EXIST</see>:
     ///         </term>
     ///         <description>Behavior to apply when the schema containing any
@@ -1011,7 +1328,17 @@ public class RestoreBackupRequest : KineticaData
     ///         cref="RestoreBackupRequest.Options.DRY_RUN">DRY_RUN</see>:
     ///         </term>
     ///         <description>Whether or not to perform a dry run of the
-    ///         restoration operation.
+    ///         restoration operation. With a <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         of <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>
+    ///         or <see
+    ///         cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+    ///         a dry run lists the objects the clean would drop in the <see
+    ///         cref="RestoreBackupResponse.Info.CLEAN_DROPPED_OBJECTS">CLEAN_DROPPED_OBJECTS</see>
+    ///         entry of the response <see
+    ///         cref="RestoreBackupResponse.info">info</see> map and drops
+    ///         nothing, and fails as the restore would if the clean is
+    ///         refused.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -1107,7 +1434,15 @@ public class RestoreBackupRequest : KineticaData
     ///         </term>
     ///         <description>Whether or not all permissions of restored
     ///         principals should be restored or scoped to the restored
-    ///         objects.
+    ///         objects. When <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         is <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>
+    ///         or <see
+    ///         cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+    ///         the default is <see
+    ///         cref="RestoreBackupRequest.Options.TRUE">TRUE</see>: the clean
+    ///         drops each principal in scope along with all of its
+    ///         permissions, including those on objects it does not drop.
     ///         Supported values:
     ///         <list type="bullet">
     ///             <item>
@@ -1150,6 +1485,11 @@ public class RestoreBackupRequest : KineticaData
     ///                 </term>
     ///                 <description>If an object to be restored already exists
     ///                 with the same name, replace it with the backup version.
+    ///                 Only objects in the backup are dropped; existing
+    ///                 objects that are not in the backup are kept, so the
+    ///                 result is a merge of the backup into the database. To
+    ///                 drop those as well, use <see
+    ///                 cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>.
     ///                 </description>
     ///             </item>
     ///             <item>
@@ -1163,6 +1503,67 @@ public class RestoreBackupRequest : KineticaData
     ///                 This policy does not apply to non-schema objects.
     ///                 </description>
     ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>:
+    ///                 </term>
+    ///                 <description>Before restoring, drop every existing
+    ///                 object of each object type being restored, whether or
+    ///                 not that object is in the backup, including objects
+    ///                 that are not persisted; object types not being restored
+    ///                 are left untouched, and schemas are not dropped. Unlike
+    ///                 <see
+    ///                 cref="RestoreBackupRequest.Options.REPLACE">REPLACE</see>,
+    ///                 the clean is scoped by object type, not by name:
+    ///                 restoring a single table drops every table in the
+    ///                 database first, and the response warns when the objects
+    ///                 to restore name specific objects of a type rather than
+    ///                 all of them. Use <see
+    ///                 cref="RestoreBackupRequest.Options.DRY_RUN">DRY_RUN</see>
+    ///                 to list the objects that would be dropped. The restore
+    ///                 is refused, before anything is dropped, if an object
+    ///                 that would be dropped is still used by an object of a
+    ///                 type that is not being restored, or cannot be dropped,
+    ///                 such as a table locked by a backup in progress. As
+    ///                 graphs, contexts, table monitors and stored procedures
+    ///                 all depend on tables, restoring tables requires
+    ///                 restoring each of those types of which any objects
+    ///                 exist. A data sink generated for a monitor is dropped
+    ///                 along with the monitor, and a home directory only along
+    ///                 with its user. Objects created by other sessions while
+    ///                 the restore runs are not dropped. If the restore fails
+    ///                 after the clean, the dropped objects are not put back.
+    ///                 System objects, the data source being restored from and
+    ///                 its credential, the calling user and admin, with their
+    ///                 default schemas, home directories and resource groups,
+    ///                 and the calling user's roles are never dropped, nor are
+    ///                 the schemas holding any of these. Requires system
+    ///                 administrator permission.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>:
+    ///                 </term>
+    ///                 <description>Before restoring, drop every existing
+    ///                 object in the database, regardless of which objects are
+    ///                 being restored, including users, roles, non-system
+    ///                 schemas and objects that are not persisted. The restore
+    ///                 is refused, before anything is dropped, if an object
+    ///                 cannot be dropped, such as a table locked by a backup
+    ///                 in progress, or is still used by an object the clean
+    ///                 keeps, such as a resource group a system user is in; it
+    ///                 also requires <see
+    ///                 cref="RestoreBackupRequest.Options.CREATE_SCHEMA_IF_NOT_EXIST">CREATE_SCHEMA_IF_NOT_EXIST</see>
+    ///                 to be <see
+    ///                 cref="RestoreBackupRequest.Options.TRUE">TRUE</see>. If
+    ///                 the restore fails after the clean, the dropped objects
+    ///                 are not put back. System objects, the data source being
+    ///                 restored from and its credential, the calling user and
+    ///                 admin, with their default schemas, home directories and
+    ///                 resource groups, and the calling user's roles are never
+    ///                 dropped, nor are the schemas holding any of these.
+    ///                 Requires system administrator permission.</description>
+    ///             </item>
     ///         </list>
     ///         The default value is <see
     ///         cref="RestoreBackupRequest.Options.NONE">NONE</see>.
@@ -1175,12 +1576,11 @@ public class RestoreBackupRequest : KineticaData
     ///         <description>Restore schema-based objects to alternate schema.
     ///         Value is a comma delimitted list of key:value pairs mapping the
     ///         original (source) schema name as it exists in the backup to a
-    ///         target (destination) schema namespace:
-    ///         '&lt;src&gt;:&lt;dst&gt;,&lt;src&gt;:&lt;dst&gt;,...'. Note
-    ///         that schema names are case sensitive and must adhere to the
-    ///         database schema <a href="../../../concepts/schemas/"
-    ///         target="_top">naming criteria</a>. The default value is ''.
-    ///         </description>
+    ///         target (destination) schema namespace: "src: dst [, src: dst [,
+    ///         ...]]". Note that schema names are case sensitive and must
+    ///         adhere to the database schema <a
+    ///         href="../../../concepts/schemas/" target="_top">naming
+    ///         criteria</a>. The default value is ''.</description>
     ///     </item>
     /// </list>
     /// The default value is an empty Dictionary.</param>
@@ -1201,6 +1601,35 @@ public class RestoreBackupRequest : KineticaData
 /// </summary>
 public class RestoreBackupResponse : KineticaData
 {
+    /// <summary>A set of string constants for the parameter <see
+    /// cref="RestoreBackupResponse.info" />.</summary>
+    /// <remarks><para>Additional information.</para></remarks>
+    public struct Info
+    {
+        /// <summary>If <see
+        /// cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+        /// is <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see> or
+        /// <see cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+        /// the objects the clean dropped before restoring, grouped by type,
+        /// e.g. 'table: s.a, s.b; user: u1; schema: s'.</summary>
+        /// <remarks><para>When <see
+        /// cref="RestoreBackupRequest.Options.DRY_RUN">DRY_RUN</see> is <see
+        /// cref="RestoreBackupRequest.Options.TRUE">TRUE</see>, the objects it
+        /// would drop. A long list ends with the number of objects left out.
+        /// </para></remarks>
+        public const string CLEAN_DROPPED_OBJECTS = "clean_dropped_objects";
+
+        /// <summary>If <see
+        /// cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+        /// is <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see> or
+        /// <see cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+        /// comma-separated list of objects in the backup that the clean kept
+        /// on the target, such as the calling user, and that the restore
+        /// therefore left as they were instead of restoring them, e.g. user
+        /// 'u1', directory '~u1'.</summary>
+        public const string CLEAN_KEPT_OBJECTS = "clean_kept_objects";
+    } // end struct Info
+
     /// <summary>Value of <see
     /// cref="RestoreBackupRequest.backup_name">backup_name</see>.</summary>
     public string backup_name { get; set; }
@@ -1230,5 +1659,38 @@ public class RestoreBackupResponse : KineticaData
     public IDictionary<string, string> failed_objects { get; set; } = new Dictionary<string, string>();
 
     /// <summary>Additional information.</summary>
+    /// <remarks><list type="bullet">
+    ///     <item>
+    ///         <term><see
+    ///         cref="RestoreBackupResponse.Info.CLEAN_DROPPED_OBJECTS">CLEAN_DROPPED_OBJECTS</see>:
+    ///         </term>
+    ///         <description>If <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         is <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>
+    ///         or <see
+    ///         cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+    ///         the objects the clean dropped before restoring, grouped by
+    ///         type, e.g. 'table: s.a, s.b; user: u1; schema: s'. When <see
+    ///         cref="RestoreBackupRequest.Options.DRY_RUN">DRY_RUN</see> is
+    ///         <see cref="RestoreBackupRequest.Options.TRUE">TRUE</see>, the
+    ///         objects it would drop. A long list ends with the number of
+    ///         objects left out.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="RestoreBackupResponse.Info.CLEAN_KEPT_OBJECTS">CLEAN_KEPT_OBJECTS</see>:
+    ///         </term>
+    ///         <description>If <see
+    ///         cref="RestoreBackupRequest.Options.RESTORE_POLICY">RESTORE_POLICY</see>
+    ///         is <see cref="RestoreBackupRequest.Options.CLEAN">CLEAN</see>
+    ///         or <see
+    ///         cref="RestoreBackupRequest.Options.CLEAN_ALL">CLEAN_ALL</see>,
+    ///         comma-separated list of objects in the backup that the clean
+    ///         kept on the target, such as the calling user, and that the
+    ///         restore therefore left as they were instead of restoring them,
+    ///         e.g. user 'u1', directory '~u1'.</description>
+    ///     </item>
+    /// </list>
+    /// <para>The default value is an empty Dictionary.</para></remarks>
     public IDictionary<string, string> info { get; set; } = new Dictionary<string, string>();
 } // end class RestoreBackupResponse

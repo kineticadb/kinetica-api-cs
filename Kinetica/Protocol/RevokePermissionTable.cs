@@ -11,7 +11,9 @@ namespace kinetica;
 /// <summary>A set of parameters for <see
 /// cref="Kinetica.revokePermissionTable(RevokePermissionTableRequest)">Kinetica.revokePermissionTable</see>.
 /// </summary>
-/// <remarks><para>Revokes a table-level permission from a user or role.</para>
+/// <remarks><para>[DEPRECATED--please use <see
+/// cref="Kinetica.revokePermission(RevokePermissionRequest)">Kinetica.revokePermission</see>
+/// instead]  Revokes a table-level permission from a user or role.</para>
 /// </remarks>
 public class RevokePermissionTableRequest : KineticaData
 {

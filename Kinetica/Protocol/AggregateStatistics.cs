@@ -43,7 +43,8 @@ namespace kinetica;
 /// <para>A second, comma-separated value can be added to the <see
 /// cref="AggregateStatisticsRequest.Stats.PERCENTILE">PERCENTILE</see>
 /// statistic to calculate percentile resolution, e.g., a 50th percentile with
-/// 200 resolution would be 'percentile(50,200)'.</para>
+/// 200 resolution would be 'percentile(50,200)'. The allowable range of the
+/// percentile resolution is 10 to 10000, with a default value of 100.</para>
 /// <para>The weighted average statistic requires a weight column to be
 /// specified in <see
 /// cref="AggregateStatisticsRequest.Options.WEIGHT_COLUMN_NAME">WEIGHT_COLUMN_NAME</see>.
@@ -123,13 +124,18 @@ public class AggregateStatisticsRequest : KineticaData
         /// column(s) (percentile(50.0) will be an approximation of the
         /// median).</summary>
         /// <remarks><para>Add a second, comma-separated value to calculate
-        /// percentile resolution, e.g., 'percentile(75,150)'.</para></remarks>
+        /// percentile resolution, e.g., 'percentile(75,150)'. The resolution
+        /// must be between 10 and 10000; the default is 100.</para></remarks>
         public const string PERCENTILE = "percentile";
 
         /// <summary>Estimate (via t-digest) of the percentile rank of the
         /// given value in the column(s) (if the given value is the median of
         /// the column(s), percentile_rank(&lt;median&gt;) will return
         /// approximately 50.0).</summary>
+        /// <remarks><para>Add a second, comma-separated value to calculate
+        /// percentile resolution, e.g., 'percentile_rank(1234.56,150)'. The
+        /// resolution must be between 10 and 10000; the default is 100.</para>
+        /// </remarks>
         public const string PERCENTILE_RANK = "percentile_rank";
     } // end struct Stats
 
@@ -250,7 +256,8 @@ public class AggregateStatisticsRequest : KineticaData
     ///         <description>Estimate (via t-digest) of the given percentile of
     ///         the column(s) (percentile(50.0) will be an approximation of the
     ///         median). Add a second, comma-separated value to calculate
-    ///         percentile resolution, e.g., 'percentile(75,150)'.
+    ///         percentile resolution, e.g., 'percentile(75,150)'. The
+    ///         resolution must be between 10 and 10000; the default is 100.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -260,7 +267,10 @@ public class AggregateStatisticsRequest : KineticaData
     ///         <description>Estimate (via t-digest) of the percentile rank of
     ///         the given value in the column(s) (if the given value is the
     ///         median of the column(s), percentile_rank(&lt;median&gt;) will
-    ///         return approximately 50.0).</description>
+    ///         return approximately 50.0). Add a second, comma-separated value
+    ///         to calculate percentile resolution, e.g.,
+    ///         'percentile_rank(1234.56,150)'. The resolution must be between
+    ///         10 and 10000; the default is 100.</description>
     ///     </item>
     /// </list></remarks>
     public string stats { get; set; }
@@ -390,7 +400,8 @@ public class AggregateStatisticsRequest : KineticaData
     ///         <description>Estimate (via t-digest) of the given percentile of
     ///         the column(s) (percentile(50.0) will be an approximation of the
     ///         median). Add a second, comma-separated value to calculate
-    ///         percentile resolution, e.g., 'percentile(75,150)'.
+    ///         percentile resolution, e.g., 'percentile(75,150)'. The
+    ///         resolution must be between 10 and 10000; the default is 100.
     ///         </description>
     ///     </item>
     ///     <item>
@@ -400,7 +411,10 @@ public class AggregateStatisticsRequest : KineticaData
     ///         <description>Estimate (via t-digest) of the percentile rank of
     ///         the given value in the column(s) (if the given value is the
     ///         median of the column(s), percentile_rank(&lt;median&gt;) will
-    ///         return approximately 50.0).</description>
+    ///         return approximately 50.0). Add a second, comma-separated value
+    ///         to calculate percentile resolution, e.g.,
+    ///         'percentile_rank(1234.56,150)'. The resolution must be between
+    ///         10 and 10000; the default is 100.</description>
     ///     </item>
     /// </list></param>
     /// <param name="options">Optional parameters.

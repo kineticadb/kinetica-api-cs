@@ -9,6 +9,12 @@ namespace kinetica;
 /// </summary>
 internal sealed class HttpClientTransport : IHttpTransport, IDisposable
 {
+    /// <summary>
+    /// The HTTP header in which the client application and this API identify
+    /// themselves to the server. The API does not set User-Agent.
+    /// </summary>
+    internal const string HeaderClient = "X-Kinetica-Client";
+
     private readonly HttpClient _client;
     private readonly bool _ownsClient;
 
@@ -73,10 +79,10 @@ internal sealed class HttpClientTransport : IHttpTransport, IDisposable
         byte[] body,
         string contentType,
         string? authorization,
-        string? userAgent,
+        string? clientHeader,
         CancellationToken cancellationToken)
     {
-        using var request = BuildRequest(url, body, contentType, authorization, userAgent);
+        using var request = BuildRequest(url, body, contentType, authorization, clientHeader);
         using var response = _client.Send(request, cancellationToken);
         return ReadOrThrow(response, cancellationToken);
     }
@@ -89,10 +95,10 @@ internal sealed class HttpClientTransport : IHttpTransport, IDisposable
         byte[] body,
         string contentType,
         string? authorization,
-        string? userAgent,
+        string? clientHeader,
         CancellationToken cancellationToken)
     {
-        using var request = BuildRequest(url, body, contentType, authorization, userAgent);
+        using var request = BuildRequest(url, body, contentType, authorization, clientHeader);
         using var response = await _client
             .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
             .ConfigureAwait(false);
@@ -112,7 +118,7 @@ internal sealed class HttpClientTransport : IHttpTransport, IDisposable
         byte[] body,
         string contentType,
         string? authorization,
-        string? userAgent)
+        string? clientHeader)
     {
         var request = new HttpRequestMessage(HttpMethod.Post, url)
         {
@@ -141,9 +147,9 @@ internal sealed class HttpClientTransport : IHttpTransport, IDisposable
             }
         }
 
-        if (!string.IsNullOrEmpty(userAgent))
+        if (!string.IsNullOrEmpty(clientHeader))
         {
-            request.Headers.TryAddWithoutValidation("User-Agent", userAgent);
+            request.Headers.TryAddWithoutValidation(HeaderClient, clientHeader);
         }
 
         return request;

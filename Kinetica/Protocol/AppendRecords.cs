@@ -57,6 +57,64 @@ public class AppendRecordsRequest : KineticaData
         /// </para></remarks>
         public const string ORDER_BY = "order_by";
 
+        /// <summary>Specifies how record errors are handled while appending
+        /// source table records into the target table.</summary>
+        /// <remarks><para> Currently this governs primary-key collision
+        /// behavior: <see cref="AppendRecordsRequest.Options.SKIP">SKIP</see>
+        /// and <see
+        /// cref="AppendRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>
+        /// drop the colliding source records and continue, while <see
+        /// cref="AppendRecordsRequest.Options.ABORT">ABORT</see> rejects the
+        /// batch.  Explicit <see
+        /// cref="AppendRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+        /// or <see
+        /// cref="AppendRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>
+        /// take precedence over this option.
+        /// Supported values:</para>
+        /// <list type="bullet">
+        ///     <item>
+        ///         <term><see
+        ///         cref="AppendRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+        ///         </term>
+        ///         <description>Source records that cannot be appended (e.g. a
+        ///         primary-key collision) are skipped and reported; the rest
+        ///         of the batch is appended.</description>
+        ///     </item>
+        ///     <item>
+        ///         <term><see
+        ///         cref="AppendRecordsRequest.Options.SKIP">SKIP</see>:</term>
+        ///         <description>Source records that cannot be appended are
+        ///         skipped and reported; the rest of the batch is appended.
+        ///         </description>
+        ///     </item>
+        ///     <item>
+        ///         <term><see
+        ///         cref="AppendRecordsRequest.Options.ABORT">ABORT</see>:
+        ///         </term>
+        ///         <description>A source record that cannot be appended (e.g.
+        ///         a primary-key collision) raises an error.  This is the
+        ///         default.</description>
+        ///     </item>
+        /// </list>
+        /// <para>The default value is <see
+        /// cref="AppendRecordsRequest.Options.ABORT">ABORT</see>.</para>
+        /// </remarks>
+        public const string ERROR_HANDLING = "error_handling";
+
+        /// <summary>Source records that cannot be appended (e.g. a primary-key
+        /// collision) are skipped and reported; the rest of the batch is
+        /// appended.</summary>
+        public const string PERMISSIVE = "permissive";
+
+        /// <summary>Source records that cannot be appended are skipped and
+        /// reported; the rest of the batch is appended.</summary>
+        public const string SKIP = "skip";
+
+        /// <summary>A source record that cannot be appended (e.g. a
+        /// primary-key collision) raises an error.</summary>
+        /// <remarks><para> This is the default.</para></remarks>
+        public const string ABORT = "abort";
+
         /// <summary>Specifies the record collision policy for inserting source
         /// table records (specified by <see
         /// cref="AppendRecordsRequest.source_table_name" />) into a target
@@ -275,6 +333,54 @@ public class AppendRecordsRequest : KineticaData
     ///         columns do not have to be present in <see
     ///         cref="AppendRecordsRequest.field_map" />. The default value is
     ///         ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AppendRecordsRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
+    ///         </term>
+    ///         <description>Specifies how record errors are handled while
+    ///         appending source table records into the target table.
+    ///         Currently this governs primary-key collision behavior: <see
+    ///         cref="AppendRecordsRequest.Options.SKIP">SKIP</see> and <see
+    ///         cref="AppendRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>
+    ///         drop the colliding source records and continue, while <see
+    ///         cref="AppendRecordsRequest.Options.ABORT">ABORT</see> rejects
+    ///         the batch.  Explicit <see
+    ///         cref="AppendRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+    ///         or <see
+    ///         cref="AppendRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>
+    ///         take precedence over this option.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AppendRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+    ///                 </term>
+    ///                 <description>Source records that cannot be appended
+    ///                 (e.g. a primary-key collision) are skipped and
+    ///                 reported; the rest of the batch is appended.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AppendRecordsRequest.Options.SKIP">SKIP</see>:
+    ///                 </term>
+    ///                 <description>Source records that cannot be appended are
+    ///                 skipped and reported; the rest of the batch is
+    ///                 appended.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AppendRecordsRequest.Options.ABORT">ABORT</see>:
+    ///                 </term>
+    ///                 <description>A source record that cannot be appended
+    ///                 (e.g. a primary-key collision) raises an error.  This
+    ///                 is the default.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="AppendRecordsRequest.Options.ABORT">ABORT</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -510,6 +616,54 @@ public class AppendRecordsRequest : KineticaData
     ///         cref="AppendRecordsRequest.Options.ORDER_BY">ORDER_BY</see>
     ///         columns do not have to be present in <paramref name="field_map"
     ///         />. The default value is ''.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AppendRecordsRequest.Options.ERROR_HANDLING">ERROR_HANDLING</see>:
+    ///         </term>
+    ///         <description>Specifies how record errors are handled while
+    ///         appending source table records into the target table.
+    ///         Currently this governs primary-key collision behavior: <see
+    ///         cref="AppendRecordsRequest.Options.SKIP">SKIP</see> and <see
+    ///         cref="AppendRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>
+    ///         drop the colliding source records and continue, while <see
+    ///         cref="AppendRecordsRequest.Options.ABORT">ABORT</see> rejects
+    ///         the batch.  Explicit <see
+    ///         cref="AppendRecordsRequest.Options.UPDATE_ON_EXISTING_PK">UPDATE_ON_EXISTING_PK</see>
+    ///         or <see
+    ///         cref="AppendRecordsRequest.Options.IGNORE_EXISTING_PK">IGNORE_EXISTING_PK</see>
+    ///         take precedence over this option.
+    ///         Supported values:
+    ///         <list type="bullet">
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AppendRecordsRequest.Options.PERMISSIVE">PERMISSIVE</see>:
+    ///                 </term>
+    ///                 <description>Source records that cannot be appended
+    ///                 (e.g. a primary-key collision) are skipped and
+    ///                 reported; the rest of the batch is appended.
+    ///                 </description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AppendRecordsRequest.Options.SKIP">SKIP</see>:
+    ///                 </term>
+    ///                 <description>Source records that cannot be appended are
+    ///                 skipped and reported; the rest of the batch is
+    ///                 appended.</description>
+    ///             </item>
+    ///             <item>
+    ///                 <term><see
+    ///                 cref="AppendRecordsRequest.Options.ABORT">ABORT</see>:
+    ///                 </term>
+    ///                 <description>A source record that cannot be appended
+    ///                 (e.g. a primary-key collision) raises an error.  This
+    ///                 is the default.</description>
+    ///             </item>
+    ///         </list>
+    ///         The default value is <see
+    ///         cref="AppendRecordsRequest.Options.ABORT">ABORT</see>.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see

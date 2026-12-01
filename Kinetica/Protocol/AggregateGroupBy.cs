@@ -85,6 +85,11 @@ public class AggregateGroupByRequest : KineticaData
         /// <summary>Indicates that the returned records should be
         /// JSON-encoded.</summary>
         public const string JSON = "json";
+
+        /// <summary>Indicates that the returned records should be encoded as
+        /// an Arrow IPC stream, returned in <see
+        /// cref="AggregateGroupByResponse.data">data</see>.</summary>
+        public const string ARROW = "arrow";
     } // end struct Encoding
 
     /// <summary>A set of string constants for the parameter <see
@@ -623,6 +628,14 @@ public class AggregateGroupByRequest : KineticaData
     ///         cref="AggregateGroupByRequest.Encoding.JSON">JSON</see>:</term>
     ///         <description>Indicates that the returned records should be
     ///         JSON-encoded.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AggregateGroupByRequest.Encoding.ARROW">ARROW</see>:
+    ///         </term>
+    ///         <description>Indicates that the returned records should be
+    ///         encoded as an Arrow IPC stream, returned in <see
+    ///         cref="AggregateGroupByResponse.data">data</see>.</description>
     ///     </item>
     /// </list>
     /// <para>The default value is <see
@@ -1750,6 +1763,14 @@ public class AggregateGroupByRequest : KineticaData
     ///         <description>Indicates that the returned records should be
     ///         JSON-encoded.</description>
     ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AggregateGroupByRequest.Encoding.ARROW">ARROW</see>:
+    ///         </term>
+    ///         <description>Indicates that the returned records should be
+    ///         encoded as an Arrow IPC stream, returned in <see
+    ///         cref="AggregateGroupByResponse.data">data</see>.</description>
+    ///     </item>
     /// </list>
     /// The default value is <see
     /// cref="AggregateGroupByRequest.Encoding.BINARY">BINARY</see>.</param>
@@ -2297,6 +2318,15 @@ public class RawAggregateGroupByResponse : KineticaData
     /// <remarks><para>Additional information.</para></remarks>
     public struct Info
     {
+        /// <summary>Number of records written to the result table.</summary>
+        /// <remarks><para> Present only when <see
+        /// cref="AggregateGroupByRequest.Options.RESULT_TABLE">RESULT_TABLE</see>
+        /// was given.  Unlike <see
+        /// cref="RawAggregateGroupByResponse.total_number_of_records" />, this
+        /// is the post-limit/offset count, i.e. the number of records the
+        /// result table actually holds.</para></remarks>
+        public const string COUNT = "count";
+
         /// <summary>The fully qualified name of the table (i.e. including the
         /// schema) used to store the results.</summary>
         public const string QUALIFIED_RESULT_TABLE_NAME = "qualified_result_table_name";
@@ -2328,6 +2358,18 @@ public class RawAggregateGroupByResponse : KineticaData
     /// <remarks><list type="bullet">
     ///     <item>
     ///         <term><see
+    ///         cref="RawAggregateGroupByResponse.Info.COUNT">COUNT</see>:
+    ///         </term>
+    ///         <description>Number of records written to the result table.
+    ///         Present only when <see
+    ///         cref="AggregateGroupByRequest.Options.RESULT_TABLE">RESULT_TABLE</see>
+    ///         was given.  Unlike <see
+    ///         cref="RawAggregateGroupByResponse.total_number_of_records" />,
+    ///         this is the post-limit/offset count, i.e. the number of records
+    ///         the result table actually holds.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="RawAggregateGroupByResponse.Info.QUALIFIED_RESULT_TABLE_NAME">QUALIFIED_RESULT_TABLE_NAME</see>:
     ///         </term>
     ///         <description>The fully qualified name of the table (i.e.
@@ -2348,6 +2390,15 @@ public class AggregateGroupByResponse : KineticaData
     /// <remarks><para>Additional information.</para></remarks>
     public struct Info
     {
+        /// <summary>Number of records written to the result table.</summary>
+        /// <remarks><para> Present only when <see
+        /// cref="AggregateGroupByRequest.Options.RESULT_TABLE">RESULT_TABLE</see>
+        /// was given.  Unlike <see
+        /// cref="AggregateGroupByResponse.total_number_of_records" />, this is
+        /// the post-limit/offset count, i.e. the number of records the result
+        /// table actually holds.</para></remarks>
+        public const string COUNT = "count";
+
         /// <summary>The fully qualified name of the table (i.e. including the
         /// schema) used to store the results.</summary>
         public const string QUALIFIED_RESULT_TABLE_NAME = "qualified_result_table_name";
@@ -2369,6 +2420,17 @@ public class AggregateGroupByResponse : KineticaData
 
     /// <summary>Additional information.</summary>
     /// <remarks><list type="bullet">
+    ///     <item>
+    ///         <term><see
+    ///         cref="AggregateGroupByResponse.Info.COUNT">COUNT</see>:</term>
+    ///         <description>Number of records written to the result table.
+    ///         Present only when <see
+    ///         cref="AggregateGroupByRequest.Options.RESULT_TABLE">RESULT_TABLE</see>
+    ///         was given.  Unlike <see
+    ///         cref="AggregateGroupByResponse.total_number_of_records" />,
+    ///         this is the post-limit/offset count, i.e. the number of records
+    ///         the result table actually holds.</description>
+    ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="AggregateGroupByResponse.Info.QUALIFIED_RESULT_TABLE_NAME">QUALIFIED_RESULT_TABLE_NAME</see>:

@@ -248,30 +248,30 @@ public partial class Kinetica : IDisposable
         public ILoggerFactory? LoggerFactory { get; set; } = null;
 
         /// <summary>
-        /// Optional client application name to include in the User-Agent HTTP header.
+        /// Optional client application name to include in the X-Kinetica-Client HTTP header.
         /// </summary>
         /// <remarks>
         /// <para>
-        /// When set, this value is included in the User-Agent header sent with all HTTP
-        /// requests to the Kinetica server. This helps identify the client application
-        /// making requests for logging and debugging purposes.
+        /// When set, this value is included in the X-Kinetica-Client header sent with all
+        /// HTTP requests to the Kinetica server, by which the client application and this
+        /// API identify themselves to the server for logging and debugging purposes.
         /// </para>
         /// <para>
-        /// The User-Agent header format is:
-        /// <c>Kinetica C# API/{version} ({runtime}){client_name}/{client_version}</c>
-        /// where the client_name/client_version suffix is only included if these
-        /// properties are set.
+        /// The X-Kinetica-Client header format is:
+        /// <c>{client_name}/{client_version} kinetica-api-cs/{version} ({runtime}; {os}/{os_version}; {arch})</c>
+        /// where the client_name/client_version prefix is only included if both this
+        /// property and <see cref="ClientVersion"/> are set.
         /// </para>
         /// </remarks>
         public string? ClientName { get; set; } = null;
 
         /// <summary>
-        /// Optional client application version to include in the User-Agent HTTP header.
+        /// Optional client application version to include in the X-Kinetica-Client HTTP header.
         /// </summary>
         /// <remarks>
         /// <para>
         /// When set along with <see cref="ClientName"/>, this value is included in the
-        /// User-Agent header sent with all HTTP requests to the Kinetica server.
+        /// X-Kinetica-Client header sent with all HTTP requests to the Kinetica server.
         /// </para>
         /// <para>
         /// This property is only meaningful when <see cref="ClientName"/> is also set.
@@ -391,19 +391,21 @@ public partial class Kinetica : IDisposable
     private Dictionary<Type, KineticaType> kineticaTypeLookup = [];
 
     /// <summary>
-    /// The User-Agent string sent with all HTTP requests.
+    /// The X-Kinetica-Client header value sent with all HTTP requests, by which the
+    /// client application and this API identify themselves to the server.
     /// </summary>
-    private readonly string _userAgent;
+    private readonly string _clientHeader;
 
     /// <summary>
-    /// Regex pattern for characters NOT allowed in User-Agent tokens.
+    /// Regex pattern for characters NOT allowed in X-Kinetica-Client product tokens.
     /// Matches any character that is not a word character, dot, or hyphen.
     /// </summary>
-    private static readonly System.Text.RegularExpressions.Regex UserAgentDisallowedChars =
+    private static readonly System.Text.RegularExpressions.Regex HeaderTokenDisallowedChars =
         new(@"[^\w.\-]", System.Text.RegularExpressions.RegexOptions.Compiled);
 
     /// <summary>
-    /// Sanitizes a User-Agent token by replacing disallowed characters with underscores.
+    /// Sanitizes a product token of the X-Kinetica-Client header by replacing
+    /// disallowed characters with underscores.
     /// </summary>
     /// <remarks>
     /// Allowed characters are: word characters (a-zA-Z0-9_), dots (.), and hyphens (-).
@@ -411,17 +413,19 @@ public partial class Kinetica : IDisposable
     /// </remarks>
     /// <param name="value">The value to sanitize</param>
     /// <returns>The sanitized value</returns>
-    private static string SanitizeUserAgentToken(string value)
+    private static string SanitizeHeaderToken(string value)
     {
-        return UserAgentDisallowedChars.Replace(value, "_");
+        return HeaderTokenDisallowedChars.Replace(value, "_");
     }
 
     /// <summary>
-    /// Builds the User-Agent string for HTTP requests.
+    /// Builds the value of the X-Kinetica-Client header sent with every HTTP request,
+    /// by which the client application and this API identify themselves to the server.
     /// </summary>
     /// <remarks>
     /// <para>
-    /// The format is: <c>[{client_name}/{client_version} ]kinetica-api-cs/{version} ({runtime}; {os}/{os_version}; {arch})</c>
+    /// The value is written as an HTTP User-Agent value is. The format is:
+    /// <c>[{client_name}/{client_version} ]kinetica-api-cs/{version} ({runtime}; {os}/{os_version}; {arch})</c>
     /// where the client prefix is only included if both <see cref="Options.ClientName"/> and
     /// <see cref="Options.ClientVersion"/> are provided.
     /// </para>
@@ -432,8 +436,8 @@ public partial class Kinetica : IDisposable
     /// </para>
     /// </remarks>
     /// <param name="options">Connection options (may be null)</param>
-    /// <returns>The User-Agent string to use for HTTP requests</returns>
-    private static string BuildUserAgentString(Options? options)
+    /// <returns>The X-Kinetica-Client header value to send with HTTP requests</returns>
+    private static string BuildClientHeader(Options? options)
     {
         // Get runtime, OS, and architecture info (similar to Python's platform module)
         var runtime = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription;
@@ -445,20 +449,20 @@ public partial class Kinetica : IDisposable
         var osName = GetOSName();
         var osVersion = GetOSVersion(osDescription);
 
-        // Base User-Agent: "kinetica-api-cs/{version} ({runtime}; {os}/{os_version}; {arch})"
-        var baseUserAgent = $"kinetica-api-cs/{API_VERSION} ({runtime}; {osName}/{osVersion}; {arch})";
+        // Base value: "kinetica-api-cs/{version} ({runtime}; {os}/{os_version}; {arch})"
+        var baseHeader = $"kinetica-api-cs/{API_VERSION} ({runtime}; {osName}/{osVersion}; {arch})";
 
         // Prepend client identification if BOTH client_name and client_version are provided
         if (options != null &&
             !string.IsNullOrEmpty(options.ClientName) &&
             !string.IsNullOrEmpty(options.ClientVersion))
         {
-            var sanitizedName = SanitizeUserAgentToken(options.ClientName);
-            var sanitizedVersion = SanitizeUserAgentToken(options.ClientVersion);
-            return $"{sanitizedName}/{sanitizedVersion} {baseUserAgent}";
+            var sanitizedName = SanitizeHeaderToken(options.ClientName);
+            var sanitizedVersion = SanitizeHeaderToken(options.ClientVersion);
+            return $"{sanitizedName}/{sanitizedVersion} {baseHeader}";
         }
 
-        return baseUserAgent;
+        return baseHeader;
     }
 
     /// <summary>
@@ -526,8 +530,8 @@ public partial class Kinetica : IDisposable
         // Use the provided transport (for testing)
         _transport = transport;
 
-        // Build and store the User-Agent string
-        _userAgent = BuildUserAgentString(options);
+        // Build and store the X-Kinetica-Client header value
+        _clientHeader = BuildClientHeader(options);
 
         // Set up logging (no-op factory when the caller supplies none)
         _loggerFactory = options.LoggerFactory ?? NullLoggerFactory.Instance;
@@ -615,8 +619,8 @@ public partial class Kinetica : IDisposable
             options.PooledConnectionIdleTimeout,
             connectTimeout);
 
-        // Build and store the User-Agent string
-        _userAgent = BuildUserAgentString(options);
+        // Build and store the X-Kinetica-Client header value
+        _clientHeader = BuildClientHeader(options);
 
         // Set up logging (no-op factory when the caller supplies none)
         _loggerFactory = options.LoggerFactory ?? NullLoggerFactory.Instance;
@@ -1639,7 +1643,7 @@ public partial class Kinetica : IDisposable
                 bodyBytes,
                 contentType,
                 Authorization,
-                _userAgent,
+                _clientHeader,
                 System.Threading.CancellationToken.None);
 
             // Decode the response
@@ -1746,7 +1750,7 @@ public partial class Kinetica : IDisposable
 
             // Use the HTTP transport layer to send the request asynchronously
             var responseBytes = await _transport
-                .PostAsync(url, bodyBytes, contentType, Authorization, _userAgent, cancellationToken)
+                .PostAsync(url, bodyBytes, contentType, Authorization, _clientHeader, cancellationToken)
                 .ConfigureAwait(false);
 
             // Decode the response

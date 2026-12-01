@@ -11,7 +11,9 @@ namespace kinetica;
 /// <summary>A set of parameters for <see
 /// cref="Kinetica.grantPermissionTable(GrantPermissionTableRequest)">Kinetica.grantPermissionTable</see>.
 /// </summary>
-/// <remarks><para>Grants a table-level permission to a user or role.</para>
+/// <remarks><para>[DEPRECATED--please use <see
+/// cref="Kinetica.grantPermission(GrantPermissionRequest)">Kinetica.grantPermission</see>
+/// instead]  Grants a table-level permission to a user or role.</para>
 /// </remarks>
 public class GrantPermissionTableRequest : KineticaData
 {

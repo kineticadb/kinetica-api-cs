@@ -41,9 +41,10 @@ public class GetRecordsByColumnRequest : KineticaData
 {
     /// <summary>A set of string constants for the parameter <see
     /// cref="GetRecordsByColumnRequest.encoding" />.</summary>
-    /// <remarks><para>Specifies the encoding for returned records; either <see
-    /// cref="GetRecordsByColumnRequest.Encoding.BINARY">BINARY</see> or <see
-    /// cref="GetRecordsByColumnRequest.Encoding.JSON">JSON</see>.</para>
+    /// <remarks><para>Specifies the encoding for returned records; one of <see
+    /// cref="GetRecordsByColumnRequest.Encoding.BINARY">BINARY</see>, <see
+    /// cref="GetRecordsByColumnRequest.Encoding.JSON">JSON</see> or <see
+    /// cref="GetRecordsByColumnRequest.Encoding.ARROW">ARROW</see>.</para>
     /// </remarks>
     public struct Encoding
     {
@@ -54,6 +55,11 @@ public class GetRecordsByColumnRequest : KineticaData
         /// <summary>A constant for the <see
         /// cref="GetRecordsByColumnRequest.Encoding" /> options.</summary>
         public const string JSON = "json";
+
+        /// <summary>Indicates that the returned records should be encoded as
+        /// an Arrow IPC stream, returned in <see
+        /// cref="GetRecordsByColumnResponse.data">data</see>.</summary>
+        public const string ARROW = "arrow";
     } // end struct Encoding
 
     /// <summary>A set of string constants for the parameter <see
@@ -185,9 +191,10 @@ public class GetRecordsByColumnRequest : KineticaData
     /// of results. The default value is -9999.</para></remarks>
     public long limit { get; set; } = -9999;
 
-    /// <summary>Specifies the encoding for returned records; either <see
-    /// cref="GetRecordsByColumnRequest.Encoding.BINARY">BINARY</see> or <see
-    /// cref="GetRecordsByColumnRequest.Encoding.JSON">JSON</see>.</summary>
+    /// <summary>Specifies the encoding for returned records; one of <see
+    /// cref="GetRecordsByColumnRequest.Encoding.BINARY">BINARY</see>, <see
+    /// cref="GetRecordsByColumnRequest.Encoding.JSON">JSON</see> or <see
+    /// cref="GetRecordsByColumnRequest.Encoding.ARROW">ARROW</see>.</summary>
     /// <remarks><para>Supported values:</para>
     /// <list type="bullet">
     ///     <item>
@@ -199,6 +206,15 @@ public class GetRecordsByColumnRequest : KineticaData
     ///         <term><see
     ///         cref="GetRecordsByColumnRequest.Encoding.JSON">JSON</see>
     ///         </term>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="GetRecordsByColumnRequest.Encoding.ARROW">ARROW</see>:
+    ///         </term>
+    ///         <description>Indicates that the returned records should be
+    ///         encoded as an Arrow IPC stream, returned in <see
+    ///         cref="GetRecordsByColumnResponse.data">data</see>.
+    ///         </description>
     ///     </item>
     /// </list>
     /// <para>The default value is <see
@@ -470,10 +486,10 @@ public class GetRecordsByColumnRequest : KineticaData
     /// to see if more records exist in the result to be fetched, and <paramref
     /// name="offset" /> and <paramref name="limit" /> to request subsequent
     /// pages of results. The default value is -9999.</param>
-    /// <param name="encoding">Specifies the encoding for returned records;
-    /// either <see
-    /// cref="GetRecordsByColumnRequest.Encoding.BINARY">BINARY</see> or <see
-    /// cref="GetRecordsByColumnRequest.Encoding.JSON">JSON</see>.
+    /// <param name="encoding">Specifies the encoding for returned records; one
+    /// of <see cref="GetRecordsByColumnRequest.Encoding.BINARY">BINARY</see>,
+    /// <see cref="GetRecordsByColumnRequest.Encoding.JSON">JSON</see> or <see
+    /// cref="GetRecordsByColumnRequest.Encoding.ARROW">ARROW</see>.
     /// Supported values:
     /// <list type="bullet">
     ///     <item>
@@ -485,6 +501,15 @@ public class GetRecordsByColumnRequest : KineticaData
     ///         <term><see
     ///         cref="GetRecordsByColumnRequest.Encoding.JSON">JSON</see>
     ///         </term>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="GetRecordsByColumnRequest.Encoding.ARROW">ARROW</see>:
+    ///         </term>
+    ///         <description>Indicates that the returned records should be
+    ///         encoded as an Arrow IPC stream, returned in <see
+    ///         cref="GetRecordsByColumnResponse.data">data</see>.
+    ///         </description>
     ///     </item>
     /// </list>
     /// The default value is <see

@@ -11,7 +11,9 @@ namespace kinetica;
 /// <summary>A set of parameters for <see
 /// cref="Kinetica.revokePermissionProc(RevokePermissionProcRequest)">Kinetica.revokePermissionProc</see>.
 /// </summary>
-/// <remarks><para>Revokes a proc-level permission from a user or role.</para>
+/// <remarks><para>[DEPRECATED--please use <see
+/// cref="Kinetica.revokePermission(RevokePermissionRequest)">Kinetica.revokePermission</see>
+/// instead]  Revokes a proc-level permission from a user or role.</para>
 /// </remarks>
 public class RevokePermissionProcRequest : KineticaData
 {

@@ -11,7 +11,9 @@ namespace kinetica;
 /// <summary>A set of parameters for <see
 /// cref="Kinetica.grantPermissionProc(GrantPermissionProcRequest)">Kinetica.grantPermissionProc</see>.
 /// </summary>
-/// <remarks><para>Grants a proc-level permission to a user or role.</para>
+/// <remarks><para>[DEPRECATED--please use <see
+/// cref="Kinetica.grantPermission(GrantPermissionRequest)">Kinetica.grantPermission</see>
+/// instead]  Grants a proc-level permission to a user or role.</para>
 /// </remarks>
 public class GrantPermissionProcRequest : KineticaData
 {

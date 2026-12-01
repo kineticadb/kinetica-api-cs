@@ -11,7 +11,9 @@ namespace kinetica;
 /// <summary>A set of parameters for <see
 /// cref="Kinetica.revokePermissionCredential(RevokePermissionCredentialRequest)">Kinetica.revokePermissionCredential</see>.
 /// </summary>
-/// <remarks><para>Revokes a <a
+/// <remarks><para>[DEPRECATED--please use <see
+/// cref="Kinetica.revokePermission(RevokePermissionRequest)">Kinetica.revokePermission</see>
+/// instead]  Revokes a <a
 /// href="../../../security/sec_concepts/#security-concepts-permissions-credential"
 /// target="_top">credential-level permission</a> from a user or role.</para>
 /// </remarks>

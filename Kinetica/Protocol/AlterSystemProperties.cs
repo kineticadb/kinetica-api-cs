@@ -102,6 +102,24 @@ public class AlterSystemPropertiesRequest : KineticaData
         /// </remarks>
         public const string MAX_GET_RECORDS_SIZE = "max_get_records_size";
 
+        /// <summary>Number of minutes after its last request that a client
+        /// session is automatically dropped, along with its session temp
+        /// tables (tables named #name in SQL).</summary>
+        /// <remarks><para> Use 0 to keep sessions until they are explicitly
+        /// dropped with <see
+        /// cref="Kinetica.dropSession(DropSessionRequest)">Kinetica.dropSession</see>.
+        /// The default value is '60'. The minimum allowed value is '0'.</para>
+        /// </remarks>
+        public const string SQL_SESSION_IDLE_TIMEOUT = "sql_session_idle_timeout";
+
+        /// <summary>Accept additional date formats when ingesting and casting
+        /// strings to dates, datetimes, and timestamps: 'YYYYMMDD',
+        /// 'YYYY/MM/DD', and month-name forms like 'Aug 20 2026' or '20 August
+        /// 2026', each optionally followed by a time of day.</summary>
+        /// <remarks><para> Explicit formats given to TO_DATE(), etc. are
+        /// unaffected. The default value is 'false'.</para></remarks>
+        public const string ALLOW_ALTERNATE_DATE_FORMATS = "allow_alternate_date_formats";
+
         /// <summary>Enable or disable auditing.</summary>
         public const string ENABLE_AUDIT = "enable_audit";
 
@@ -118,18 +136,38 @@ public class AlterSystemPropertiesRequest : KineticaData
         /// </summary>
         public const string AUDIT_RESPONSE = "audit_response";
 
-        /// <summary>Size of the shadow aggregate chunk cache in bytes.
+        /// <summary>[DEPRECATED--use <see
+        /// cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>
+        /// instead] Size of the shadow aggregate chunk cache in bytes.
         /// </summary>
-        /// <remarks><para>The default value is '10000000'. The minimum allowed
-        /// value is '0'. The maximum allowed value is '2147483647'.</para>
-        /// </remarks>
+        /// <remarks><para>The minimum allowed value is '0'. The maximum
+        /// allowed value is '16000000000'.</para></remarks>
         public const string SHADOW_AGG_SIZE = "shadow_agg_size";
 
-        /// <summary>Size of the shadow filter chunk cache in bytes.</summary>
-        /// <remarks><para>The default value is '10000000'. The minimum allowed
-        /// value is '0'. The maximum allowed value is '2147483647'.</para>
-        /// </remarks>
+        /// <summary>[DEPRECATED--use <see
+        /// cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>
+        /// instead] Size of the shadow filter chunk cache in bytes.</summary>
+        /// <remarks><para>The minimum allowed value is '0'. The maximum
+        /// allowed value is '16000000000'.</para></remarks>
         public const string SHADOW_FILTER_SIZE = "shadow_filter_size";
+
+        /// <summary>Size of the shadow cube chunk cache in bytes, shared by
+        /// aggregate and filter responses.</summary>
+        /// <remarks><para>Replaces the deprecated <see
+        /// cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_AGG_SIZE">SHADOW_AGG_SIZE</see>
+        /// / <see
+        /// cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_FILTER_SIZE">SHADOW_FILTER_SIZE</see>
+        /// options. The default value is '1000000000'. The minimum allowed
+        /// value is '0'. The maximum allowed value is '32000000000'.</para>
+        /// </remarks>
+        public const string SHADOW_CUBE_SIZE = "shadow_cube_size";
+
+        /// <summary>Shadow cube probation segment memory ceiling, as a percent
+        /// of the protected byte budget; the probation entry cap is derived
+        /// from it.</summary>
+        /// <remarks><para>The default value is '5'. The minimum allowed value
+        /// is '1'. The maximum allowed value is '10'.</para></remarks>
+        public const string SHADOW_CUBE_PROBATION_PERCENT = "shadow_cube_probation_percent";
 
         /// <summary>Enable overlapped-equi-join filter.</summary>
         /// <remarks><para>The default value is 'true'.</para></remarks>
@@ -159,24 +197,24 @@ public class AlterSystemPropertiesRequest : KineticaData
         /// is '1'. The maximum allowed value is '120'.</para></remarks>
         public const string KAFKA_WAIT_TIME = "kafka_wait_time";
 
-        /// <summary>Enable caching of Iceberg table metadata.</summary>
-        public const string ICEBERG_TABLE_METADATA_CACHE_ENABLED = "iceberg_table_metadata_cache_enabled";
+        /// <summary>Enable caching of datalake table metadata.</summary>
+        public const string DATALAKE_TABLE_METADATA_CACHE_ENABLED = "datalake_table_metadata_cache_enabled";
 
-        /// <summary>Maximum number of Iceberg table metadata entries to cache.
-        /// </summary>
-        public const string ICEBERG_TABLE_METADATA_CACHE_SIZE = "iceberg_table_metadata_cache_size";
+        /// <summary>Maximum number of datalake table metadata entries to
+        /// cache.</summary>
+        public const string DATALAKE_TABLE_METADATA_CACHE_SIZE = "datalake_table_metadata_cache_size";
 
-        /// <summary>Time-to-live (seconds) for cached Iceberg table metadata
+        /// <summary>Time-to-live (seconds) for cached datalake table metadata
         /// entries.</summary>
-        public const string ICEBERG_TABLE_METADATA_CACHE_TTL = "iceberg_table_metadata_cache_ttl";
+        public const string DATALAKE_TABLE_METADATA_CACHE_TTL = "datalake_table_metadata_cache_ttl";
 
-        /// <summary>When enabled, check the current Iceberg snapshot on cache
+        /// <summary>When enabled, check the current datalake snapshot on cache
         /// hits and invalidate entries that have changed.</summary>
-        public const string ICEBERG_TABLE_METADATA_CACHE_SNAPSHOT_CHECK = "iceberg_table_metadata_cache_snapshot_check";
+        public const string DATALAKE_TABLE_METADATA_CACHE_SNAPSHOT_CHECK = "datalake_table_metadata_cache_snapshot_check";
 
-        /// <summary>Maximum number of cached Iceberg REST catalog connections.
-        /// </summary>
-        public const string ICEBERG_CATALOG_CONNECTION_CACHE_SIZE = "iceberg_catalog_connection_cache_size";
+        /// <summary>Maximum number of cached datalake REST catalog
+        /// connections.</summary>
+        public const string DATALAKE_CATALOG_CONNECTION_CACHE_SIZE = "datalake_catalog_connection_cache_size";
 
         /// <summary>Enable caching of parsed Iceberg manifest and
         /// manifest-list files.</summary>
@@ -228,13 +266,16 @@ public class AlterSystemPropertiesRequest : KineticaData
         /// allowed value is '200000'.</para></remarks>
         public const string EGRESS_SINGLE_FILE_MAX_SIZE = "egress_single_file_max_size";
 
-        /// <summary>Sets the max_concurrent_kernels value of the conf.
+        /// <summary>Sets the <a href="../../../config/#config-main-general"
+        /// target="_top">max_concurrent_kernels</a> value of the conf.
         /// </summary>
         /// <remarks><para>The minimum allowed value is '0'. The maximum
         /// allowed value is '256'.</para></remarks>
         public const string MAX_CONCURRENT_KERNELS = "max_concurrent_kernels";
 
-        /// <summary>Sets the system_metadata.retention_period value of the
+        /// <summary>Sets the <a
+        /// href="../../../config/#config-main-external-files"
+        /// target="_top">system_metadata.retention_period</a> value of the
         /// conf.</summary>
         /// <remarks><para>The minimum allowed value is '1'.</para></remarks>
         public const string SYSTEM_METADATA_RETENTION_PERIOD = "system_metadata_retention_period";
@@ -304,12 +345,27 @@ public class AlterSystemPropertiesRequest : KineticaData
         /// seconds.</summary>
         public const string TELM_FORCE_METRICS_DURATION = "telm_force_metrics_duration";
 
+        /// <summary>Maximum number of telemetry meters a single query may hold
+        /// per rank; once reached, the query's further workers run unmetered,
+        /// so its metrics are incomplete.</summary>
+        /// <remarks><para>Use 0 for no limit. The default value is '100000'.
+        /// The minimum allowed value is '0'.</para></remarks>
+        public const string TELM_MAX_METERS_PER_QUERY = "telm_max_meters_per_query";
+
         /// <summary>Idle connection timeout in seconds.</summary>
         public const string POSTGRES_PROXY_IDLE_CONNECTION_TIMEOUT = "postgres_proxy_idle_connection_timeout";
 
-        /// <summary>Enable postgres proxy keep alive.</summary>
+        /// <summary>Enable PostgreSQL proxy keep alive.</summary>
         /// <remarks><para>The default value is 'false'.</para></remarks>
         public const string POSTGRES_PROXY_KEEP_ALIVE = "postgres_proxy_keep_alive";
+
+        /// <summary>Maximum number of PostgreSQL proxy connections queued
+        /// while waiting for a server thread; connections arriving while the
+        /// queue is full are refused.</summary>
+        /// <remarks><para> Takes effect immediately for new connections. The
+        /// default value is '64'. The minimum allowed value is '1'.</para>
+        /// </remarks>
+        public const string POSTGRES_PROXY_MAX_QUEUED_CONNECTIONS = "postgres_proxy_max_queued_connections";
 
         /// <summary>The default maximum capacity to apply when creating a KiFS
         /// directory (bytes).</summary>
@@ -494,6 +550,29 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SQL_SESSION_IDLE_TIMEOUT">SQL_SESSION_IDLE_TIMEOUT</see>:
+    ///         </term>
+    ///         <description>Number of minutes after its last request that a
+    ///         client session is automatically dropped, along with its session
+    ///         temp tables (tables named #name in SQL).  Use 0 to keep
+    ///         sessions until they are explicitly dropped with <see
+    ///         cref="Kinetica.dropSession(DropSessionRequest)">Kinetica.dropSession</see>.
+    ///         The default value is '60'. The minimum allowed value is '0'.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ALLOW_ALTERNATE_DATE_FORMATS">ALLOW_ALTERNATE_DATE_FORMATS</see>:
+    ///         </term>
+    ///         <description>Accept additional date formats when ingesting and
+    ///         casting strings to dates, datetimes, and timestamps:
+    ///         'YYYYMMDD', 'YYYY/MM/DD', and month-name forms like 'Aug 20
+    ///         2026' or '20 August 2026', each optionally followed by a time
+    ///         of day.  Explicit formats given to TO_DATE(), etc. are
+    ///         unaffected. The default value is 'false'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ENABLE_AUDIT">ENABLE_AUDIT</see>:
     ///         </term>
     ///         <description>Enable or disable auditing.</description>
@@ -530,17 +609,45 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_AGG_SIZE">SHADOW_AGG_SIZE</see>:
     ///         </term>
-    ///         <description>Size of the shadow aggregate chunk cache in bytes.
-    ///         The default value is '10000000'. The minimum allowed value is
-    ///         '0'. The maximum allowed value is '2147483647'.</description>
+    ///         <description>[DEPRECATED--use <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>
+    ///         instead] Size of the shadow aggregate chunk cache in bytes. The
+    ///         minimum allowed value is '0'. The maximum allowed value is
+    ///         '16000000000'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_FILTER_SIZE">SHADOW_FILTER_SIZE</see>:
     ///         </term>
-    ///         <description>Size of the shadow filter chunk cache in bytes.
-    ///         The default value is '10000000'. The minimum allowed value is
-    ///         '0'. The maximum allowed value is '2147483647'.</description>
+    ///         <description>[DEPRECATED--use <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>
+    ///         instead] Size of the shadow filter chunk cache in bytes. The
+    ///         minimum allowed value is '0'. The maximum allowed value is
+    ///         '16000000000'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>:
+    ///         </term>
+    ///         <description>Size of the shadow cube chunk cache in bytes,
+    ///         shared by aggregate and filter responses. Replaces the
+    ///         deprecated <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_AGG_SIZE">SHADOW_AGG_SIZE</see>
+    ///         / <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_FILTER_SIZE">SHADOW_FILTER_SIZE</see>
+    ///         options. The default value is '1000000000'. The minimum allowed
+    ///         value is '0'. The maximum allowed value is '32000000000'.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_PROBATION_PERCENT">SHADOW_CUBE_PROBATION_PERCENT</see>:
+    ///         </term>
+    ///         <description>Shadow cube probation segment memory ceiling, as a
+    ///         percent of the protected byte budget; the probation entry cap
+    ///         is derived from it. The default value is '5'. The minimum
+    ///         allowed value is '1'. The maximum allowed value is '10'.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -585,38 +692,38 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_ENABLED">ICEBERG_TABLE_METADATA_CACHE_ENABLED</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_ENABLED">DATALAKE_TABLE_METADATA_CACHE_ENABLED</see>:
     ///         </term>
-    ///         <description>Enable caching of Iceberg table metadata.
+    ///         <description>Enable caching of datalake table metadata.
     ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_SIZE">ICEBERG_TABLE_METADATA_CACHE_SIZE</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_SIZE">DATALAKE_TABLE_METADATA_CACHE_SIZE</see>:
     ///         </term>
-    ///         <description>Maximum number of Iceberg table metadata entries
+    ///         <description>Maximum number of datalake table metadata entries
     ///         to cache.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_TTL">ICEBERG_TABLE_METADATA_CACHE_TTL</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_TTL">DATALAKE_TABLE_METADATA_CACHE_TTL</see>:
     ///         </term>
-    ///         <description>Time-to-live (seconds) for cached Iceberg table
+    ///         <description>Time-to-live (seconds) for cached datalake table
     ///         metadata entries.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_SNAPSHOT_CHECK">ICEBERG_TABLE_METADATA_CACHE_SNAPSHOT_CHECK</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_SNAPSHOT_CHECK">DATALAKE_TABLE_METADATA_CACHE_SNAPSHOT_CHECK</see>:
     ///         </term>
-    ///         <description>When enabled, check the current Iceberg snapshot
+    ///         <description>When enabled, check the current datalake snapshot
     ///         on cache hits and invalidate entries that have changed.
     ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_CATALOG_CONNECTION_CACHE_SIZE">ICEBERG_CATALOG_CONNECTION_CACHE_SIZE</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_CATALOG_CONNECTION_CACHE_SIZE">DATALAKE_CATALOG_CONNECTION_CACHE_SIZE</see>:
     ///         </term>
-    ///         <description>Maximum number of cached Iceberg REST catalog
+    ///         <description>Maximum number of cached datalake REST catalog
     ///         connections.</description>
     ///     </item>
     ///     <item>
@@ -666,16 +773,20 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.MAX_CONCURRENT_KERNELS">MAX_CONCURRENT_KERNELS</see>:
     ///         </term>
-    ///         <description>Sets the max_concurrent_kernels value of the conf.
-    ///         The minimum allowed value is '0'. The maximum allowed value is
+    ///         <description>Sets the <a
+    ///         href="../../../config/#config-main-general"
+    ///         target="_top">max_concurrent_kernels</a> value of the conf. The
+    ///         minimum allowed value is '0'. The maximum allowed value is
     ///         '256'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SYSTEM_METADATA_RETENTION_PERIOD">SYSTEM_METADATA_RETENTION_PERIOD</see>:
     ///         </term>
-    ///         <description>Sets the system_metadata.retention_period value of
-    ///         the conf. The minimum allowed value is '1'.</description>
+    ///         <description>Sets the <a
+    ///         href="../../../config/#config-main-external-files"
+    ///         target="_top">system_metadata.retention_period</a> value of the
+    ///         conf. The minimum allowed value is '1'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -783,6 +894,16 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.TELM_MAX_METERS_PER_QUERY">TELM_MAX_METERS_PER_QUERY</see>:
+    ///         </term>
+    ///         <description>Maximum number of telemetry meters a single query
+    ///         may hold per rank; once reached, the query's further workers
+    ///         run unmetered, so its metrics are incomplete. Use 0 for no
+    ///         limit. The default value is '100000'. The minimum allowed value
+    ///         is '0'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.POSTGRES_PROXY_IDLE_CONNECTION_TIMEOUT">POSTGRES_PROXY_IDLE_CONNECTION_TIMEOUT</see>:
     ///         </term>
     ///         <description>Idle connection timeout in seconds.</description>
@@ -791,8 +912,18 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.POSTGRES_PROXY_KEEP_ALIVE">POSTGRES_PROXY_KEEP_ALIVE</see>:
     ///         </term>
-    ///         <description>Enable postgres proxy keep alive. The default
+    ///         <description>Enable PostgreSQL proxy keep alive. The default
     ///         value is 'false'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.POSTGRES_PROXY_MAX_QUEUED_CONNECTIONS">POSTGRES_PROXY_MAX_QUEUED_CONNECTIONS</see>:
+    ///         </term>
+    ///         <description>Maximum number of PostgreSQL proxy connections
+    ///         queued while waiting for a server thread; connections arriving
+    ///         while the queue is full are refused.  Takes effect immediately
+    ///         for new connections. The default value is '64'. The minimum
+    ///         allowed value is '1'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -997,6 +1128,29 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SQL_SESSION_IDLE_TIMEOUT">SQL_SESSION_IDLE_TIMEOUT</see>:
+    ///         </term>
+    ///         <description>Number of minutes after its last request that a
+    ///         client session is automatically dropped, along with its session
+    ///         temp tables (tables named #name in SQL).  Use 0 to keep
+    ///         sessions until they are explicitly dropped with <see
+    ///         cref="Kinetica.dropSession(DropSessionRequest)">Kinetica.dropSession</see>.
+    ///         The default value is '60'. The minimum allowed value is '0'.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ALLOW_ALTERNATE_DATE_FORMATS">ALLOW_ALTERNATE_DATE_FORMATS</see>:
+    ///         </term>
+    ///         <description>Accept additional date formats when ingesting and
+    ///         casting strings to dates, datetimes, and timestamps:
+    ///         'YYYYMMDD', 'YYYY/MM/DD', and month-name forms like 'Aug 20
+    ///         2026' or '20 August 2026', each optionally followed by a time
+    ///         of day.  Explicit formats given to TO_DATE(), etc. are
+    ///         unaffected. The default value is 'false'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ENABLE_AUDIT">ENABLE_AUDIT</see>:
     ///         </term>
     ///         <description>Enable or disable auditing.</description>
@@ -1033,17 +1187,45 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_AGG_SIZE">SHADOW_AGG_SIZE</see>:
     ///         </term>
-    ///         <description>Size of the shadow aggregate chunk cache in bytes.
-    ///         The default value is '10000000'. The minimum allowed value is
-    ///         '0'. The maximum allowed value is '2147483647'.</description>
+    ///         <description>[DEPRECATED--use <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>
+    ///         instead] Size of the shadow aggregate chunk cache in bytes. The
+    ///         minimum allowed value is '0'. The maximum allowed value is
+    ///         '16000000000'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_FILTER_SIZE">SHADOW_FILTER_SIZE</see>:
     ///         </term>
-    ///         <description>Size of the shadow filter chunk cache in bytes.
-    ///         The default value is '10000000'. The minimum allowed value is
-    ///         '0'. The maximum allowed value is '2147483647'.</description>
+    ///         <description>[DEPRECATED--use <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>
+    ///         instead] Size of the shadow filter chunk cache in bytes. The
+    ///         minimum allowed value is '0'. The maximum allowed value is
+    ///         '16000000000'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_SIZE">SHADOW_CUBE_SIZE</see>:
+    ///         </term>
+    ///         <description>Size of the shadow cube chunk cache in bytes,
+    ///         shared by aggregate and filter responses. Replaces the
+    ///         deprecated <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_AGG_SIZE">SHADOW_AGG_SIZE</see>
+    ///         / <see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_FILTER_SIZE">SHADOW_FILTER_SIZE</see>
+    ///         options. The default value is '1000000000'. The minimum allowed
+    ///         value is '0'. The maximum allowed value is '32000000000'.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SHADOW_CUBE_PROBATION_PERCENT">SHADOW_CUBE_PROBATION_PERCENT</see>:
+    ///         </term>
+    ///         <description>Shadow cube probation segment memory ceiling, as a
+    ///         percent of the protected byte budget; the probation entry cap
+    ///         is derived from it. The default value is '5'. The minimum
+    ///         allowed value is '1'. The maximum allowed value is '10'.
+    ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -1088,38 +1270,38 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_ENABLED">ICEBERG_TABLE_METADATA_CACHE_ENABLED</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_ENABLED">DATALAKE_TABLE_METADATA_CACHE_ENABLED</see>:
     ///         </term>
-    ///         <description>Enable caching of Iceberg table metadata.
+    ///         <description>Enable caching of datalake table metadata.
     ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_SIZE">ICEBERG_TABLE_METADATA_CACHE_SIZE</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_SIZE">DATALAKE_TABLE_METADATA_CACHE_SIZE</see>:
     ///         </term>
-    ///         <description>Maximum number of Iceberg table metadata entries
+    ///         <description>Maximum number of datalake table metadata entries
     ///         to cache.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_TTL">ICEBERG_TABLE_METADATA_CACHE_TTL</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_TTL">DATALAKE_TABLE_METADATA_CACHE_TTL</see>:
     ///         </term>
-    ///         <description>Time-to-live (seconds) for cached Iceberg table
+    ///         <description>Time-to-live (seconds) for cached datalake table
     ///         metadata entries.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_TABLE_METADATA_CACHE_SNAPSHOT_CHECK">ICEBERG_TABLE_METADATA_CACHE_SNAPSHOT_CHECK</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_TABLE_METADATA_CACHE_SNAPSHOT_CHECK">DATALAKE_TABLE_METADATA_CACHE_SNAPSHOT_CHECK</see>:
     ///         </term>
-    ///         <description>When enabled, check the current Iceberg snapshot
+    ///         <description>When enabled, check the current datalake snapshot
     ///         on cache hits and invalidate entries that have changed.
     ///         </description>
     ///     </item>
     ///     <item>
     ///         <term><see
-    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.ICEBERG_CATALOG_CONNECTION_CACHE_SIZE">ICEBERG_CATALOG_CONNECTION_CACHE_SIZE</see>:
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.DATALAKE_CATALOG_CONNECTION_CACHE_SIZE">DATALAKE_CATALOG_CONNECTION_CACHE_SIZE</see>:
     ///         </term>
-    ///         <description>Maximum number of cached Iceberg REST catalog
+    ///         <description>Maximum number of cached datalake REST catalog
     ///         connections.</description>
     ///     </item>
     ///     <item>
@@ -1169,16 +1351,20 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.MAX_CONCURRENT_KERNELS">MAX_CONCURRENT_KERNELS</see>:
     ///         </term>
-    ///         <description>Sets the max_concurrent_kernels value of the conf.
-    ///         The minimum allowed value is '0'. The maximum allowed value is
+    ///         <description>Sets the <a
+    ///         href="../../../config/#config-main-general"
+    ///         target="_top">max_concurrent_kernels</a> value of the conf. The
+    ///         minimum allowed value is '0'. The maximum allowed value is
     ///         '256'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.SYSTEM_METADATA_RETENTION_PERIOD">SYSTEM_METADATA_RETENTION_PERIOD</see>:
     ///         </term>
-    ///         <description>Sets the system_metadata.retention_period value of
-    ///         the conf. The minimum allowed value is '1'.</description>
+    ///         <description>Sets the <a
+    ///         href="../../../config/#config-main-external-files"
+    ///         target="_top">system_metadata.retention_period</a> value of the
+    ///         conf. The minimum allowed value is '1'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see
@@ -1286,6 +1472,16 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///     </item>
     ///     <item>
     ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.TELM_MAX_METERS_PER_QUERY">TELM_MAX_METERS_PER_QUERY</see>:
+    ///         </term>
+    ///         <description>Maximum number of telemetry meters a single query
+    ///         may hold per rank; once reached, the query's further workers
+    ///         run unmetered, so its metrics are incomplete. Use 0 for no
+    ///         limit. The default value is '100000'. The minimum allowed value
+    ///         is '0'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.POSTGRES_PROXY_IDLE_CONNECTION_TIMEOUT">POSTGRES_PROXY_IDLE_CONNECTION_TIMEOUT</see>:
     ///         </term>
     ///         <description>Idle connection timeout in seconds.</description>
@@ -1294,8 +1490,18 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///         <term><see
     ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.POSTGRES_PROXY_KEEP_ALIVE">POSTGRES_PROXY_KEEP_ALIVE</see>:
     ///         </term>
-    ///         <description>Enable postgres proxy keep alive. The default
+    ///         <description>Enable PostgreSQL proxy keep alive. The default
     ///         value is 'false'.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AlterSystemPropertiesRequest.PropertyUpdatesMap.POSTGRES_PROXY_MAX_QUEUED_CONNECTIONS">POSTGRES_PROXY_MAX_QUEUED_CONNECTIONS</see>:
+    ///         </term>
+    ///         <description>Maximum number of PostgreSQL proxy connections
+    ///         queued while waiting for a server thread; connections arriving
+    ///         while the queue is full are refused.  Takes effect immediately
+    ///         for new connections. The default value is '64'. The minimum
+    ///         allowed value is '1'.</description>
     ///     </item>
     ///     <item>
     ///         <term><see

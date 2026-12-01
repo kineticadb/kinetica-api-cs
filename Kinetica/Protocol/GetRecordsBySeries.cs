@@ -9,7 +9,7 @@ using System.Collections.Generic;
 namespace kinetica;
 
 /// <summary>A set of parameters for <see
-/// cref="Kinetica.getRecordsBySeries">Kinetica.getRecordsBySeries</see>.
+/// cref="GetRecordsBySeriesRequest">Kinetica.getRecordsBySeries</see>.
 /// </summary>
 /// <remarks><para>Retrieves the complete series/track records from the given
 /// <see cref="GetRecordsBySeriesRequest.world_table_name" /> based on the
@@ -19,7 +19,7 @@ namespace kinetica;
 /// cref="GetRecordsBySeriesRequest.offset" /> and <see
 /// cref="GetRecordsBySeriesRequest.limit" /> parameters.</para>
 /// <para>In contrast to <see
-/// cref="Kinetica.getRecords">Kinetica.getRecords</see> this returns records
+/// cref="GetRecordsRequest">Kinetica.getRecords</see> this returns records
 /// grouped by series/track. So if <see cref="GetRecordsBySeriesRequest.offset"
 /// /> is 0 and <see cref="GetRecordsBySeriesRequest.limit" /> is 5 this
 /// operation would return the first 5 series/tracks in <see
@@ -209,7 +209,7 @@ public class GetRecordsBySeriesRequest : KineticaData
 } // end class GetRecordsBySeriesRequest
 
 /// <summary>A set of results returned by <see
-/// cref="Kinetica.getRecordsBySeries">Kinetica.getRecordsBySeries</see>.
+/// cref="GetRecordsBySeriesRequest">Kinetica.getRecordsBySeries</see>.
 /// </summary>
 public class RawGetRecordsBySeriesResponse : KineticaData
 {
@@ -242,7 +242,7 @@ public class RawGetRecordsBySeriesResponse : KineticaData
 } // end class RawGetRecordsBySeriesResponse
 
 /// <summary>A set of results returned by <see
-/// cref="Kinetica.getRecordsBySeries">Kinetica.getRecordsBySeries</see>.
+/// cref="GetRecordsBySeriesRequest">Kinetica.getRecordsBySeries</see>.
 /// </summary>
 ///
 /// <typeparam name="T">The type of object being processed.</typeparam>

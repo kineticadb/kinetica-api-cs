@@ -11,9 +11,10 @@ namespace kinetica;
 /// <summary>A set of parameters for <see
 /// cref="Kinetica.revokePermissionDirectory(RevokePermissionDirectoryRequest)">Kinetica.revokePermissionDirectory</see>.
 /// </summary>
-/// <remarks><para>Revokes a <a href="../../../tools/kifs/"
-/// target="_top">KiFS</a> directory-level permission from a user or role.
-/// </para></remarks>
+/// <remarks><para>[DEPRECATED--please use <see
+/// cref="Kinetica.revokePermission(RevokePermissionRequest)">Kinetica.revokePermission</see>
+/// instead]  Revokes a <a href="../../../tools/kifs/" target="_top">KiFS</a>
+/// directory-level permission from a user or role.</para></remarks>
 public class RevokePermissionDirectoryRequest : KineticaData
 {
     /// <summary>A set of string constants for the parameter <see

@@ -122,8 +122,8 @@ public class FilterBySeriesRequest : KineticaData
     /// href="../../../concepts/tables/#table-name-resolution"
     /// target="_top">name resolution rules</a>.</summary>
     /// <remarks><para>Must be a currently existing table with a <a
-    /// href="../../../geospatial/geo_objects/" target="_top">track</a>
-    /// present.</para></remarks>
+    /// href="../../../location_intelligence/geo_objects/"
+    /// target="_top">track</a> present.</para></remarks>
     public string table_name { get; set; }
 
     /// <summary>If provided, then this will be the name of the view containing
@@ -248,7 +248,7 @@ public class FilterBySeriesRequest : KineticaData
     /// operation will be performed, in [schema_name.]table_name format, using
     /// standard <a href="../../../concepts/tables/#table-name-resolution"
     /// target="_top">name resolution rules</a>. Must be a currently existing
-    /// table with a <a href="../../../geospatial/geo_objects/"
+    /// table with a <a href="../../../location_intelligence/geo_objects/"
     /// target="_top">track</a> present.</param>
     /// <param name="view_name">If provided, then this will be the name of the
     /// view containing the results, in [schema_name.]view_name format, using

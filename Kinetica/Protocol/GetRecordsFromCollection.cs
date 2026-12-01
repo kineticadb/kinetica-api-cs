@@ -9,7 +9,7 @@ using System.Collections.Generic;
 namespace kinetica;
 
 /// <summary>A set of parameters for <see
-/// cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>.
+/// cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>.
 /// </summary>
 /// <remarks><para>Retrieves records from a collection. The operation can
 /// optionally return the record IDs which can be used in certain queries such
@@ -332,7 +332,7 @@ public class GetRecordsFromCollectionRequest : KineticaData
 } // end class GetRecordsFromCollectionRequest
 
 /// <summary>A set of results returned by <see
-/// cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>.
+/// cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>.
 /// </summary>
 public class RawGetRecordsFromCollectionResponse : KineticaData
 {
@@ -436,7 +436,7 @@ public class RawGetRecordsFromCollectionResponse : KineticaData
 } // end class RawGetRecordsFromCollectionResponse
 
 /// <summary>A set of results returned by <see
-/// cref="Kinetica.getRecordsFromCollection">Kinetica.getRecordsFromCollection</see>.
+/// cref="GetRecordsFromCollectionRequest">Kinetica.getRecordsFromCollection</see>.
 /// </summary>
 ///
 /// <typeparam name="T">The type of object being processed.</typeparam>

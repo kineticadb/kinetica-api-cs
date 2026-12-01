@@ -127,16 +127,55 @@ public sealed class RecordKey
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void AddFloat(float value)
     {
-        var bits = BitConverter.SingleToInt32Bits(value);
-        AddInt(bits);
+        AddInt(CanonicalFloatKeyBits(value));
     }
 
     /// <summary>Adds a 64-bit double to the key.</summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void AddDouble(double value)
     {
-        var bits = BitConverter.DoubleToInt64Bits(value);
-        AddLong(bits);
+        AddLong(CanonicalFloatKeyBits(value));
+    }
+
+    /// <summary>
+    /// The canonical quiet NaN encodings, written as bit patterns on purpose:
+    /// this runtime's float.NaN and double.NaN carry the sign bit
+    /// (0xFFC00000 / 0xFFF8000000000000), which is not what the server
+    /// canonicalizes to, so using those constants here would route NaN keys to
+    /// a different shard than the server places them on. Do not replace these
+    /// with float.NaN / double.NaN.
+    /// </summary>
+    private const int CanonicalNaNBitsSingle = unchecked((int)0x7FC00000);
+    private const long CanonicalNaNBitsDouble = unchecked((long)0x7FF8000000000000);
+
+    /// <summary>
+    /// Returns the bits of one representative encoding per floating point
+    /// value: -0.0 becomes +0.0 and every NaN becomes one quiet NaN, matching
+    /// what the server does when it builds a shard key. The key's bytes are
+    /// hashed to pick a shard, so two values that compare equal have to produce
+    /// the same bytes or they are routed to different shards. Infinities have a
+    /// single encoding each and pass through unchanged.
+    /// </summary>
+    private static int CanonicalFloatKeyBits(float value)
+    {
+        if (value == 0.0f)  // catches -0.0 and +0.0, returns the positive one
+            return 0;
+
+        if (float.IsNaN(value))
+            return CanonicalNaNBitsSingle;
+
+        return BitConverter.SingleToInt32Bits(value);
+    }
+
+    private static long CanonicalFloatKeyBits(double value)
+    {
+        if (value == 0.0)
+            return 0L;
+
+        if (double.IsNaN(value))
+            return CanonicalNaNBitsDouble;
+
+        return BitConverter.DoubleToInt64Bits(value);
     }
 
     /// <summary>Adds a string to the key (via MurmurHash3).</summary>

@@ -55,6 +55,11 @@ public class AggregateUniqueRequest : KineticaData
         /// <summary>Indicates that the returned records should be
         /// JSON-encoded.</summary>
         public const string JSON = "json";
+
+        /// <summary>Indicates that the returned records should be encoded as
+        /// an Arrow IPC stream, returned in <see
+        /// cref="AggregateUniqueResponse.data">data</see>.</summary>
+        public const string ARROW = "arrow";
     } // end struct Encoding
 
     /// <summary>A set of string constants for the parameter <see
@@ -325,6 +330,14 @@ public class AggregateUniqueRequest : KineticaData
     ///         cref="AggregateUniqueRequest.Encoding.JSON">JSON</see>:</term>
     ///         <description>Indicates that the returned records should be
     ///         JSON-encoded.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AggregateUniqueRequest.Encoding.ARROW">ARROW</see>:
+    ///         </term>
+    ///         <description>Indicates that the returned records should be
+    ///         encoded as an Arrow IPC stream, returned in <see
+    ///         cref="AggregateUniqueResponse.data">data</see>.</description>
     ///     </item>
     /// </list>
     /// <para>The default value is <see
@@ -903,6 +916,14 @@ public class AggregateUniqueRequest : KineticaData
     ///         cref="AggregateUniqueRequest.Encoding.JSON">JSON</see>:</term>
     ///         <description>Indicates that the returned records should be
     ///         JSON-encoded.</description>
+    ///     </item>
+    ///     <item>
+    ///         <term><see
+    ///         cref="AggregateUniqueRequest.Encoding.ARROW">ARROW</see>:
+    ///         </term>
+    ///         <description>Indicates that the returned records should be
+    ///         encoded as an Arrow IPC stream, returned in <see
+    ///         cref="AggregateUniqueResponse.data">data</see>.</description>
     ///     </item>
     /// </list>
     /// The default value is <see

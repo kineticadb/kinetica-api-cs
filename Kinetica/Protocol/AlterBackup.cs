@@ -282,6 +282,10 @@ public class AlterBackupResponse : KineticaData
     /// <summary>Total size of files affected by the alter operation.</summary>
     public long total_bytes { get; set; }
 
+    /// <summary>Total number of files affected by the alter operation.
+    /// </summary>
+    public long total_files { get; set; }
+
     /// <summary>Total number of records affected by the alter operation.
     /// </summary>
     public long total_number_of_records { get; set; }
