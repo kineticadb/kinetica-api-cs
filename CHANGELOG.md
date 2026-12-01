@@ -3,6 +3,13 @@
 
 ## Version 7.2
 
+### Version 7.2.3.7 - 2026-12-01
+
+#### Fixed
+
+- The README rendering on NuGet.org
+
+
 ### Version 7.2.3.6 - 2026-12-01
 
 #### Changed

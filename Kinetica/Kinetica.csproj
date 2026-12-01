@@ -56,6 +56,8 @@
     <PackageProjectUrl>https://github.com/kineticadb/kinetica-api-cs</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- The file packed as README.md.  A publish may hand in a README generated for nuget.org. -->
+    <PackageReadmeSource Condition="'$(PackageReadmeSource)' == ''">../README.md</PackageReadmeSource>
     <RepositoryUrl>https://github.com/kineticadb/kinetica-api-cs.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
@@ -87,7 +89,7 @@
 
   <!-- Include README in package -->
   <ItemGroup>
-    <None Include="../README.md" Pack="true" PackagePath="/" />
+    <None Include="$(PackageReadmeSource)" Pack="true" PackagePath="/" />
   </ItemGroup>
 
 </Project>
