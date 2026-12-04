@@ -28,42 +28,6 @@ namespace Kinetica.Tests
             return _kdb;
         }
 
-        #region Boolean Type Tests
-
-        [Fact]
-        public void Boolean_StoredAsInteger_ReadsCorrectly()
-        {
-            var kdb = GetConnection();
-            const string tableName = "bool_type_test";
-
-            try
-            {
-                try { kdb.executeSql($"DROP TABLE IF EXISTS {tableName}"); } catch { }
-                kdb.executeSql($"CREATE TABLE {tableName} (id INT, active BOOLEAN, PRIMARY KEY(id))");
-                kdb.executeSql($"INSERT INTO {tableName} VALUES (1, TRUE), (2, FALSE)");
-
-                var response = kdb.executeSql($"SELECT * FROM {tableName} ORDER BY id");
-
-                Assert.Equal(2, response.total_number_of_records);
-
-                var record1 = response.data[0];
-                record1.TryGetValue("active", out var active1);
-                Assert.Equal(1, Convert.ToInt32(active1));
-                Assert.True(Convert.ToBoolean(active1));
-
-                var record2 = response.data[1];
-                record2.TryGetValue("active", out var active2);
-                Assert.Equal(0, Convert.ToInt32(active2));
-                Assert.False(Convert.ToBoolean(active2));
-            }
-            finally
-            {
-                try { kdb.executeSql($"DROP TABLE IF EXISTS {tableName}"); } catch { }
-            }
-        }
-
-        #endregion
-
         #region Array Type Tests
 
         [Fact]

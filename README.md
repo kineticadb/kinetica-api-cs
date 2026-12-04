@@ -4,9 +4,9 @@
 <h5 align="center" style="margin:0px">
 	<a href="https://www.kinetica.com/">Website</a>
 	|
-	<a href="https://docs.kinetica.com/7.2/">Docs</a>
+	<a href="https://docs.kinetica.com/">Docs</a>
 	|
-	<a href="https://docs.kinetica.com/7.2/api/csharp/">API Docs</a>
+	<a href="https://docs.kinetica.com/content/api/cs/">API Docs</a>
 	|
 	<a href="https://join.slack.com/t/kinetica-community/shared_invite/zt-1bt9x3mvr-uMKrXlSDXfy3oU~sKi84qg">Community Slack</a>
 </h5>
@@ -137,7 +137,7 @@ var options = new Kinetica.Options
     Username = "admin",
     Password = "secret"
 };
-var kinetica = new Kinetica("http://localhost:9191", options);
+using var kinetica = new Kinetica("http://localhost:9191", options);
 
 // Create a table using Type Builder
 var type = Type.Builder("example_table")
@@ -149,6 +149,11 @@ var type = Type.Builder("example_table")
 string tableName = "my_schema.my_table";
 kinetica.createTable(tableName, type);
 ```
+
+Each `Kinetica` object is its own session for SQL `#name` temp tables: disposing
+it drops the temp tables it created. To share one session's temp tables among
+several `Kinetica` objects, give them the same `Options.SessionId`, and drop that
+session yourself with `dropSession()` when you are done with it.
 
 ### High-Performance Bulk Insert with GenericRecord
 

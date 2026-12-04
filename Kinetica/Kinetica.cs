@@ -26,7 +26,7 @@ using kinetica.Utils;
 //!
 //! <br/>
 //!
-//! The Example project contains a short example <see cref="Example.Example">here</see>.  The user
+//! The Example project contains a short example <a href="https://github.com/kineticadb/kinetica-api-cs/blob/master/Example/Example.cs" target="_top">here</a>.  The user
 //! needs to specify the hostname of a database server (e.g. "127.0.0.1:9191") in the property
 //! to properly run it.
 //!
@@ -279,6 +279,25 @@ public partial class Kinetica : IDisposable
         /// </para>
         /// </remarks>
         public string? ClientVersion { get; set; } = null;
+
+        /// <summary>
+        /// Optional session id for SQL "#name" temp tables, so that several
+        /// <see cref="Kinetica"/> objects can share one session's temp tables.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The caller must drop that session, by calling
+        /// <see cref="Kinetica.dropSession(DropSessionRequest)"/> on a <see cref="Kinetica"/>
+        /// object given the same session id; <see cref="Kinetica.Dispose()"/> does not.
+        /// If <c>null</c> or empty (the default), each <see cref="Kinetica"/> object has its
+        /// own session, which its <see cref="Kinetica.Dispose()"/> drops.
+        /// </para>
+        /// <para>
+        /// A session id may contain only letters, digits and <c>-</c>, as a UUID does;
+        /// the server refuses any other.
+        /// </para>
+        /// </remarks>
+        public string? SessionId { get; set; } = null;
     }
 
     /// <summary>
@@ -395,6 +414,19 @@ public partial class Kinetica : IDisposable
     /// client application and this API identify themselves to the server.
     /// </summary>
     private readonly string _clientHeader;
+
+    // Session temp tables: every request carries this object's session id, so
+    // the SQL "#name" temp tables it creates are its own.  A minted session is
+    // dropped when this object is disposed; a caller-supplied one is the caller's to drop.
+    private readonly string _sessionId;
+    private readonly bool _ownsSession;
+    private readonly SessionCleanup _sessionCleanup;
+
+    /// <summary>
+    /// The key in a response's <c>info</c> map by which the server reports that the
+    /// request used the client's session, so that the session must be dropped.
+    /// </summary>
+    private const string ResponseInfoSessionIdUsed = "session_id_used";
 
     /// <summary>
     /// Regex pattern for characters NOT allowed in X-Kinetica-Client product tokens.
@@ -537,6 +569,11 @@ public partial class Kinetica : IDisposable
         _loggerFactory = options.LoggerFactory ?? NullLoggerFactory.Instance;
         _logger = _loggerFactory.CreateLogger("Kinetica");
 
+        // Mint a session of this object's own unless the caller named one to share
+        _ownsSession = string.IsNullOrEmpty(options.SessionId);
+        _sessionId = _ownsSession ? Guid.NewGuid().ToString() : options.SessionId!;
+        _sessionCleanup = new SessionCleanup(_sessionId, _logger);
+
         // Initialize other properties from options
         Username = options.Username;
         Password = options.Password;
@@ -625,6 +662,11 @@ public partial class Kinetica : IDisposable
         // Set up logging (no-op factory when the caller supplies none)
         _loggerFactory = options.LoggerFactory ?? NullLoggerFactory.Instance;
         _logger = _loggerFactory.CreateLogger("Kinetica");
+
+        // Mint a session of this object's own unless the caller named one to share
+        _ownsSession = string.IsNullOrEmpty(options.SessionId);
+        _sessionId = _ownsSession ? Guid.NewGuid().ToString() : options.SessionId!;
+        _sessionCleanup = new SessionCleanup(_sessionId, _logger);
 
         Username = options.Username;
         Password = options.Password;
@@ -942,8 +984,22 @@ public partial class Kinetica : IDisposable
     }
 
     /// <summary>
-    /// Disposes the Kinetica client and releases HTTP resources.
+    /// Disposes this connection: drops the SQL "#name" temp tables it created, if any,
+    /// and releases its HTTP resources.  The object cannot be used afterwards.
+    /// Disposing an already-disposed connection does nothing.
     /// </summary>
+    /// <remarks>
+    /// <para>
+    /// A session id given by <see cref="Options.SessionId"/> is not dropped: the caller
+    /// drops it with <see cref="dropSession(DropSessionRequest)"/>.
+    /// </para>
+    /// <para>
+    /// A connection that is never disposed still has its temp tables dropped when it is
+    /// garbage collected, on a best-effort basis; failing that, the server reclaims them
+    /// on its own once the session has been idle for its configured timeout.  Disposing
+    /// it is what makes the drop prompt.
+    /// </para>
+    /// </remarks>
     public void Dispose()
     {
         Dispose(true);
@@ -960,6 +1016,22 @@ public partial class Kinetica : IDisposable
         {
             if (disposing)
             {
+                // Drop through the full client, with fail-over, rather than leaving it
+                // to the best-effort collection-time path
+                if (_sessionCleanup.IsArmed)
+                {
+                    try
+                    {
+                        SubmitRequest<DropSessionResponse>("/drop/session",
+                            new DropSessionRequest(new Dictionary<string, string>()), false);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogWarning("Unable to drop session <{SessionId}>: {Message}", _sessionId, ex.Message);
+                    }
+                }
+                _sessionCleanup.Disarm();
+
                 // Dispose managed resources
                 if (_transport is IDisposable disposable)
                 {
@@ -968,6 +1040,110 @@ public partial class Kinetica : IDisposable
             }
 
             _disposed = true;
+        }
+    }
+
+    /// <summary>
+    /// Notes whether a response reports this connection's session as used, in which
+    /// case <see cref="Dispose()"/> (or collection) must drop it.  Once set, it stays
+    /// set: a spurious drop costs one round trip, a missed one strands tables until
+    /// the server reclaims them.
+    /// </summary>
+    private void NoteSessionUsed(object? response)
+    {
+        if (!_ownsSession || _sessionCleanup.IsArmed)
+            return;
+        if (response is not KineticaData record || record.Schema is not Avro.RecordSchema schema)
+            return;
+        if (!schema.TryGetField("info", out var infoField))
+            return;
+        if (record.Get(infoField.Pos) is not IDictionary<string, string> info)
+            return;
+        if (!info.TryGetValue(ResponseInfoSessionIdUsed, out var used) || used != "true")
+            return;
+
+        try
+        {
+            byte[] body = AvroEncode(new DropSessionRequest(new Dictionary<string, string>()));
+            _sessionCleanup.Arm(Url + "/drop/session", Authorization, _clientHeader, body);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning("Unable to prepare the drop of session <{SessionId}>: {Message}", _sessionId, ex.Message);
+        }
+    }
+
+    /// <summary>
+    /// The collection-time drop of a <see cref="Kinetica"/> object's session, run by
+    /// this object's finalizer.  It must not reference the connection it cleans up (or
+    /// the connection would never become collectable), so it holds a snapshot of what
+    /// the request needs, taken when the server first reports the session used, and
+    /// sends it with its own minimal HTTP client: one best-effort POST with a short
+    /// timeout and no fail-over.  <see cref="Kinetica.Dispose()"/> disarms it after
+    /// dropping the session itself, and suppresses its finalizer.
+    /// </summary>
+    private sealed class SessionCleanup
+    {
+        private static readonly TimeSpan DropTimeout = TimeSpan.FromSeconds(10);
+
+        private readonly string _sessionId;
+        private readonly ILogger _logger;
+        private volatile string? _dropUrl;
+        private string? _authorization;
+        private string? _clientHeader;
+        private byte[]? _dropBody;
+
+        public SessionCleanup(string sessionId, ILogger logger)
+        {
+            _sessionId = sessionId;
+            _logger = logger;
+        }
+
+        ~SessionCleanup()
+        {
+            Run();
+        }
+
+        public bool IsArmed => _dropUrl != null;
+
+        public void Arm(string url, string? authorization, string? clientHeader, byte[] body)
+        {
+            _authorization = authorization;
+            _clientHeader = clientHeader;
+            _dropBody = body;
+            _dropUrl = url;     // last, so that IsArmed implies the rest is set
+        }
+
+        public void Disarm()
+        {
+            _dropUrl = null;
+            GC.SuppressFinalize(this);
+        }
+
+        public void Run()
+        {
+            var url = _dropUrl;
+            if (url == null)
+                return;
+            _dropUrl = null;
+            try
+            {
+                using var transport = new HttpClientTransport(DropTimeout, connectTimeout: DropTimeout);
+                transport.Post(url, _dropBody!, "application/octet-stream",
+                    _authorization, _clientHeader, _sessionId, System.Threading.CancellationToken.None);
+            }
+            catch (Exception ex)
+            {
+                // Best effort: the server reclaims the session on its own
+                try
+                {
+                    _logger.LogDebug("Unable to drop session <{SessionId}> at collection: {Message}", _sessionId, ex.Message);
+                }
+                catch
+                {
+                    // The logger may be gone by the time the finalizer runs
+                }
+            }
         }
     }
 
@@ -1546,15 +1722,18 @@ public partial class Kinetica : IDisposable
     /// </summary>
     private TResponse DecodeResponse<TResponse>(RawKineticaResponse kineticaResponse, bool avroEncoding) where TResponse : new()
     {
+        TResponse response;
         if (avroEncoding)
         {
-            return AvroDecode<TResponse>(kineticaResponse.data);
+            response = AvroDecode<TResponse>(kineticaResponse.data);
         }
         else // JSON
         {
             kineticaResponse.data_str = kineticaResponse.data_str.Replace("\\U", "\\u");
-            return JsonConvert.DeserializeObject<TResponse>(kineticaResponse.data_str);
+            response = JsonConvert.DeserializeObject<TResponse>(kineticaResponse.data_str);
         }
+        NoteSessionUsed(response);
+        return response;
     }
 
     /// <summary>
@@ -1644,6 +1823,7 @@ public partial class Kinetica : IDisposable
                 contentType,
                 Authorization,
                 _clientHeader,
+                _sessionId,
                 System.Threading.CancellationToken.None);
 
             // Decode the response
@@ -1750,7 +1930,7 @@ public partial class Kinetica : IDisposable
 
             // Use the HTTP transport layer to send the request asynchronously
             var responseBytes = await _transport
-                .PostAsync(url, bodyBytes, contentType, Authorization, _clientHeader, cancellationToken)
+                .PostAsync(url, bodyBytes, contentType, Authorization, _clientHeader, _sessionId, cancellationToken)
                 .ConfigureAwait(false);
 
             // Decode the response

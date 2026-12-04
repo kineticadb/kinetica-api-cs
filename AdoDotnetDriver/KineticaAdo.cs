@@ -151,10 +151,22 @@ namespace KineticaAdo
 
                 if (_pooled && _connectionString != null && _kineticaClient != null)
                 {
+                    // A pooled client lives on, and so does its session: the SQL "#name"
+                    // temp tables it holds stay until the pool discards it
                     _connectionPool.ReturnConnection(_connectionString, _kineticaClient);
                 }
-                // Note: Kinetica client doesn't implement IDisposable, so we just release the reference
-                // The client will be garbage collected when no longer referenced
+                else
+                {
+                    // Disposing the client drops the SQL "#name" temp tables of its session
+                    try
+                    {
+                        _kineticaClient?.Dispose();
+                    }
+                    catch
+                    {
+                        // Ignore errors during close
+                    }
+                }
                 _kineticaClient = null;
                 _state = ConnectionState.Closed;
             }
@@ -2671,8 +2683,7 @@ namespace KineticaAdo
                         {
                             return pooledConnection.Connection;
                         }
-                        // Note: Kinetica doesn't implement IDisposable, just release the reference
-                        Interlocked.Decrement(ref _currentCount);
+                        Discard(pooledConnection);
                     }
 
                     // Create a new connection with authentication
@@ -2746,14 +2757,30 @@ namespace KineticaAdo
                     }
                     else
                     {
-                        // Note: Kinetica doesn't implement IDisposable, just release the reference
-                        Interlocked.Decrement(ref _currentCount);
+                        Discard(pooledConnection);
                     }
                 }
 
                 foreach (var connection in activeConnections)
                 {
                     _connections.Enqueue(connection);
+                }
+            }
+
+            /// <summary>
+            /// Drops a pooled client from the pool and disposes it, which drops the SQL
+            /// "#name" temp tables of its session.
+            /// </summary>
+            private void Discard(PooledConnection pooledConnection)
+            {
+                Interlocked.Decrement(ref _currentCount);
+                try
+                {
+                    pooledConnection.Connection.Dispose();
+                }
+                catch
+                {
+                    // Best effort: the server reclaims the session on its own
                 }
             }
 
@@ -4201,7 +4228,7 @@ namespace KineticaAdo
             table.Columns.Add("MAXIMUM_SCALE", typeof(short));
 
             // Kinetica supported data types
-            // See: https://docs.kinetica.com/7.2/concepts/types/
+            // See: https://docs.kinetica.com/content/concepts/types/
 
             // Integer types
             table.Rows.Add("int", (int)DbType.Int32, 10, null, null, true, false, true, false, true, false, (short)0, (short)0);

@@ -104,7 +104,7 @@ public class AlterSystemPropertiesRequest : KineticaData
 
         /// <summary>Number of minutes after its last request that a client
         /// session is automatically dropped, along with its session temp
-        /// tables (tables named #name in SQL).</summary>
+        /// tables (tables named "#name" in SQL).</summary>
         /// <remarks><para> Use 0 to keep sessions until they are explicitly
         /// dropped with <see
         /// cref="Kinetica.dropSession(DropSessionRequest)">Kinetica.dropSession</see>.
@@ -554,7 +554,7 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///         </term>
     ///         <description>Number of minutes after its last request that a
     ///         client session is automatically dropped, along with its session
-    ///         temp tables (tables named #name in SQL).  Use 0 to keep
+    ///         temp tables (tables named "#name" in SQL).  Use 0 to keep
     ///         sessions until they are explicitly dropped with <see
     ///         cref="Kinetica.dropSession(DropSessionRequest)">Kinetica.dropSession</see>.
     ///         The default value is '60'. The minimum allowed value is '0'.
@@ -1132,7 +1132,7 @@ public class AlterSystemPropertiesRequest : KineticaData
     ///         </term>
     ///         <description>Number of minutes after its last request that a
     ///         client session is automatically dropped, along with its session
-    ///         temp tables (tables named #name in SQL).  Use 0 to keep
+    ///         temp tables (tables named "#name" in SQL).  Use 0 to keep
     ///         sessions until they are explicitly dropped with <see
     ///         cref="Kinetica.dropSession(DropSessionRequest)">Kinetica.dropSession</see>.
     ///         The default value is '60'. The minimum allowed value is '0'.
