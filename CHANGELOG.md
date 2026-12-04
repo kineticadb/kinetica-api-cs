@@ -3,6 +3,33 @@
 
 ## Version 7.2
 
+### Version 7.2.3.8 - 2026-12-04
+
+#### Added
+
+- `Kinetica.Options.SessionId`, so several `Kinetica` objects can share one
+  session's SQL `#name` temp tables.
+- Each `Kinetica` object is its own session for SQL `#name` temp tables: two
+  `Kinetica` objects for the same user no longer share one `#name`.  Disposing a
+  `Kinetica` object drops the temp tables it created; one that is never disposed
+  has them dropped when it is garbage collected, on a best-effort basis.
+
+#### Changed
+
+- The ADO.NET driver disposes the client behind a connection when the
+  connection closes, or when the pool discards it, which drops the SQL
+  `#name` temp tables of that connection's session.
+
+#### Notes
+
+- The collection-time drop of an undisposed `Kinetica` object's temp tables
+  runs from a finalizer, which .NET does not run when the process exits.  A
+  process that exits without disposing its `Kinetica` objects leaves its temp
+  tables to the server, which drops them once the session has been idle for its
+  `sql_session_idle_timeout`.  Dispose the object, or use a `using` declaration,
+  to have them dropped promptly.
+
+
 ### Version 7.2.3.7 - 2026-12-01
 
 #### Fixed

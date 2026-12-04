@@ -15,7 +15,7 @@ public partial class Kinetica
 {
     // Kinetica Version
     /// <summary>The version of this Kinetica API binding.</summary>
-    public const string API_VERSION = "7.2.3.7";
+    public const string API_VERSION = "7.2.3.8";
 
     /// <summary>Adds a host to an existing cluster.</summary>
     /// <remarks><para>This method should be used for on-premise deployments
@@ -11655,7 +11655,7 @@ public partial class Kinetica
     ///         </term>
     ///         <description>Number of minutes after its last request that a
     ///         client session is automatically dropped, along with its session
-    ///         temp tables (tables named #name in SQL).  Use 0 to keep
+    ///         temp tables (tables named "#name" in SQL).  Use 0 to keep
     ///         sessions until they are explicitly dropped with <see
     ///         cref="dropSession(DropSessionRequest)">dropSession</see>. The
     ///         default value is '60'. The minimum allowed value is '0'.
@@ -12239,7 +12239,7 @@ public partial class Kinetica
     ///         </term>
     ///         <description>Number of minutes after its last request that a
     ///         client session is automatically dropped, along with its session
-    ///         temp tables (tables named #name in SQL).  Use 0 to keep
+    ///         temp tables (tables named "#name" in SQL).  Use 0 to keep
     ///         sessions until they are explicitly dropped with <see
     ///         cref="dropSession(DropSessionRequest)">dropSession</see>. The
     ///         default value is '60'. The minimum allowed value is '0'.
@@ -33980,7 +33980,7 @@ public partial class Kinetica
 
     /// <summary>Ends the client session named by the X-Kinetica-Session HTTP
     /// header of this request, dropping every session temp table (a table
-    /// created in SQL as #name) that belongs to it.</summary>
+    /// created in SQL as "#name") that belongs to it.</summary>
     /// <remarks><para> Objects outside the session that depend on those tables
     /// are invalidated, not dropped.</para>
     /// <para>A client sends its session ID in the X-Kinetica-Session HTTP
@@ -34003,7 +34003,7 @@ public partial class Kinetica
 
     /// <summary>Ends the client session named by the X-Kinetica-Session HTTP
     /// header of this request, dropping every session temp table (a table
-    /// created in SQL as #name) that belongs to it. (async)</summary>
+    /// created in SQL as "#name") that belongs to it. (async)</summary>
     /// <remarks><para> Objects outside the session that depend on those tables
     /// are invalidated, not dropped.</para>
     /// <para>A client sends its session ID in the X-Kinetica-Session HTTP
@@ -34029,7 +34029,7 @@ public partial class Kinetica
 
     /// <summary>Ends the client session named by the X-Kinetica-Session HTTP
     /// header of this request, dropping every session temp table (a table
-    /// created in SQL as #name) that belongs to it.</summary>
+    /// created in SQL as "#name") that belongs to it.</summary>
     /// <remarks><para> Objects outside the session that depend on those tables
     /// are invalidated, not dropped.</para>
     /// <para>A client sends its session ID in the X-Kinetica-Session HTTP
@@ -34050,7 +34050,7 @@ public partial class Kinetica
 
     /// <summary>Ends the client session named by the X-Kinetica-Session HTTP
     /// header of this request, dropping every session temp table (a table
-    /// created in SQL as #name) that belongs to it. (async)</summary>
+    /// created in SQL as "#name") that belongs to it. (async)</summary>
     /// <remarks><para> Objects outside the session that depend on those tables
     /// are invalidated, not dropped.</para>
     /// <para>A client sends its session ID in the X-Kinetica-Session HTTP

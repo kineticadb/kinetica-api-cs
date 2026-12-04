@@ -182,7 +182,7 @@ namespace Kinetica.Tests.UnitTests
             public HashSet<string> UnreachableHosts { get; } = new();
             public List<string> PostedUrls { get; } = new();
 
-            public byte[] Post(string url, byte[] body, string contentType, string? authorization, string? clientHeader, CancellationToken cancellationToken)
+            public byte[] Post(string url, byte[] body, string contentType, string? authorization, string? clientHeader, string? sessionId, CancellationToken cancellationToken)
             {
                 PostedUrls.Add(url);
                 var uri = new Uri(url);
@@ -201,8 +201,8 @@ namespace Kinetica.Tests.UnitTests
                 return WrapResponse(statusResponse);
             }
 
-            public Task<byte[]> PostAsync(string url, byte[] body, string contentType, string? authorization, string? clientHeader, CancellationToken cancellationToken)
-                => Task.FromResult(Post(url, body, contentType, authorization, clientHeader, cancellationToken));
+            public Task<byte[]> PostAsync(string url, byte[] body, string contentType, string? authorization, string? clientHeader, string? sessionId, CancellationToken cancellationToken)
+                => Task.FromResult(Post(url, body, contentType, authorization, clientHeader, sessionId, cancellationToken));
         }
 
         /// <summary>Minimal <see cref="ILoggerFactory"/> that records every log entry for assertions.</summary>

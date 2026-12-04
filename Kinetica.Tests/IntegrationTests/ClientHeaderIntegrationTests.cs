@@ -134,7 +134,7 @@ namespace Kinetica.Tests.IntegrationTests
         {
             public string? CapturedClientHeader { get; private set; }
 
-            public byte[] Post(string url, byte[] body, string contentType, string? authorization, string? clientHeader, CancellationToken cancellationToken)
+            public byte[] Post(string url, byte[] body, string contentType, string? authorization, string? clientHeader, string? sessionId, CancellationToken cancellationToken)
             {
                 CapturedClientHeader = clientHeader;
 
@@ -142,9 +142,9 @@ namespace Kinetica.Tests.IntegrationTests
                 throw new System.Net.Http.HttpRequestException("Simulated connection failure for X-Kinetica-Client test");
             }
 
-            public Task<byte[]> PostAsync(string url, byte[] body, string contentType, string? authorization, string? clientHeader, CancellationToken cancellationToken)
+            public Task<byte[]> PostAsync(string url, byte[] body, string contentType, string? authorization, string? clientHeader, string? sessionId, CancellationToken cancellationToken)
             {
-                return Task.FromResult(Post(url, body, contentType, authorization, clientHeader, cancellationToken));
+                return Task.FromResult(Post(url, body, contentType, authorization, clientHeader, sessionId, cancellationToken));
             }
         }
 

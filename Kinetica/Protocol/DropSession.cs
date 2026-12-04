@@ -13,7 +13,7 @@ namespace kinetica;
 /// </summary>
 /// <remarks><para>Ends the client session named by the X-Kinetica-Session HTTP
 /// header of this request, dropping every session temp table (a table created
-/// in SQL as #name) that belongs to it.  Objects outside the session that
+/// in SQL as "#name") that belongs to it.  Objects outside the session that
 /// depend on those tables are invalidated, not dropped.</para>
 /// <para>A client sends its session ID in the X-Kinetica-Session HTTP header
 /// to every endpoint (e.g., /execute/sql), and needs to call this endpoint

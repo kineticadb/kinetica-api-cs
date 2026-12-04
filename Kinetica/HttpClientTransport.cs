@@ -15,6 +15,12 @@ internal sealed class HttpClientTransport : IHttpTransport, IDisposable
     /// </summary>
     internal const string HeaderClient = "X-Kinetica-Client";
 
+    /// <summary>
+    /// The HTTP header naming the client session that owns the SQL "#name" temp
+    /// tables a request creates or reads.
+    /// </summary>
+    internal const string HeaderSession = "X-Kinetica-Session";
+
     private readonly HttpClient _client;
     private readonly bool _ownsClient;
 
@@ -80,9 +86,10 @@ internal sealed class HttpClientTransport : IHttpTransport, IDisposable
         string contentType,
         string? authorization,
         string? clientHeader,
+        string? sessionId,
         CancellationToken cancellationToken)
     {
-        using var request = BuildRequest(url, body, contentType, authorization, clientHeader);
+        using var request = BuildRequest(url, body, contentType, authorization, clientHeader, sessionId);
         using var response = _client.Send(request, cancellationToken);
         return ReadOrThrow(response, cancellationToken);
     }
@@ -96,9 +103,10 @@ internal sealed class HttpClientTransport : IHttpTransport, IDisposable
         string contentType,
         string? authorization,
         string? clientHeader,
+        string? sessionId,
         CancellationToken cancellationToken)
     {
-        using var request = BuildRequest(url, body, contentType, authorization, clientHeader);
+        using var request = BuildRequest(url, body, contentType, authorization, clientHeader, sessionId);
         using var response = await _client
             .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
             .ConfigureAwait(false);
@@ -118,7 +126,8 @@ internal sealed class HttpClientTransport : IHttpTransport, IDisposable
         byte[] body,
         string contentType,
         string? authorization,
-        string? clientHeader)
+        string? clientHeader,
+        string? sessionId)
     {
         var request = new HttpRequestMessage(HttpMethod.Post, url)
         {
@@ -150,6 +159,11 @@ internal sealed class HttpClientTransport : IHttpTransport, IDisposable
         if (!string.IsNullOrEmpty(clientHeader))
         {
             request.Headers.TryAddWithoutValidation(HeaderClient, clientHeader);
+        }
+
+        if (!string.IsNullOrEmpty(sessionId))
+        {
+            request.Headers.TryAddWithoutValidation(HeaderSession, sessionId);
         }
 
         return request;

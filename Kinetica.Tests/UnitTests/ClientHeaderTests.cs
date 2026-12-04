@@ -265,9 +265,9 @@ namespace Kinetica.Tests.UnitTests
             var clientHeader = "my-app/1.0.0 kinetica-api-cs/0.0.0.0 (test; os/1; arch)";
 
             transport.Post("http://127.0.0.1:59999/show/system/status", new byte[] { 1 },
-                "application/octet-stream", null, clientHeader, CancellationToken.None);
+                "application/octet-stream", null, clientHeader, null, CancellationToken.None);
             await transport.PostAsync("http://127.0.0.1:59999/show/system/status", new byte[] { 1 },
-                "application/octet-stream", null, clientHeader, CancellationToken.None);
+                "application/octet-stream", null, clientHeader, null, CancellationToken.None);
 
             Assert.Equal(2, handler.Requests.Count);
             foreach (var request in handler.Requests)
@@ -312,7 +312,7 @@ namespace Kinetica.Tests.UnitTests
         {
             public string? CapturedClientHeader { get; private set; }
 
-            public byte[] Post(string url, byte[] body, string contentType, string? authorization, string? clientHeader, CancellationToken cancellationToken)
+            public byte[] Post(string url, byte[] body, string contentType, string? authorization, string? clientHeader, string? sessionId, CancellationToken cancellationToken)
             {
                 CapturedClientHeader = clientHeader;
 
@@ -320,9 +320,9 @@ namespace Kinetica.Tests.UnitTests
                 throw new System.Net.Http.HttpRequestException("Simulated connection failure for X-Kinetica-Client test");
             }
 
-            public Task<byte[]> PostAsync(string url, byte[] body, string contentType, string? authorization, string? clientHeader, CancellationToken cancellationToken)
+            public Task<byte[]> PostAsync(string url, byte[] body, string contentType, string? authorization, string? clientHeader, string? sessionId, CancellationToken cancellationToken)
             {
-                return Task.FromResult(Post(url, body, contentType, authorization, clientHeader, cancellationToken));
+                return Task.FromResult(Post(url, body, contentType, authorization, clientHeader, sessionId, cancellationToken));
             }
         }
 
